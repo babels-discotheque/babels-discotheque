@@ -1,0 +1,147 @@
+:root{
+  --bg:#0b0b0b;
+  --acc:#ffffff;
+  --fonte-titulo:"Quicksand",system-ui,sans-serif;
+  --texto:#ffffff;
+  --texto-suave:rgba(255,255,255,.62);
+}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{
+  font-family:"Quicksand",system-ui,sans-serif;
+  font-weight:400;
+  color:var(--texto);
+  background:var(--bg);
+  min-height:100vh;
+  transition:background-color .5s ease;
+}
+body::before{
+  content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:
+    radial-gradient(circle at 15% 10%,rgba(255,255,255,.08),transparent 40%),
+    radial-gradient(circle at 85% 85%,rgba(255,255,255,.06),transparent 45%);
+}
+h1,h2{font-family:var(--fonte-titulo);color:var(--acc);font-weight:600;margin:0 0 .4em;letter-spacing:.01em}
+h1{font-size:clamp(28px,4vw,44px)}
+h2{font-size:20px}
+a{color:inherit;text-decoration:none}
+p{margin:0 0 12px}
+
+/* cabeçalho */
+.topo{
+  display:flex;align-items:center;gap:16px;flex-wrap:wrap;
+  padding:16px 24px;position:sticky;top:0;z-index:5;
+  backdrop-filter:blur(16px) saturate(160%);-webkit-backdrop-filter:blur(16px) saturate(160%);
+  background:rgba(255,255,255,.04);
+  border-bottom:1px solid rgba(255,255,255,.08);
+}
+.marca{font-weight:300;font-size:20px;letter-spacing:.08em}
+main{max-width:1100px;margin:0 auto;padding:28px 20px 80px}
+.vazio{color:var(--texto-suave);text-align:center;padding:40px 0}
+
+/* liquid glass */
+.glass{
+  background:linear-gradient(160deg,rgba(255,255,255,.16),rgba(255,255,255,.04) 60%,rgba(255,255,255,.07));
+  backdrop-filter:blur(22px) saturate(170%);-webkit-backdrop-filter:blur(22px) saturate(170%);
+  border:1px solid rgba(255,255,255,.18);
+  border-radius:24px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.28),inset 0 -1px 0 rgba(255,255,255,.06),0 14px 40px rgba(0,0,0,.35);
+}
+
+/* botões: a cor complementar do álbum entra aqui */
+.btn,.btn-fantasma{
+  display:inline-flex;align-items:center;gap:8px;
+  font:inherit;font-weight:600;font-size:14px;
+  border-radius:999px;padding:10px 18px;cursor:pointer;
+  border:1px solid transparent;transition:transform .15s,opacity .15s;
+}
+.btn{background:var(--acc);color:var(--bg)}
+.btn-fantasma{background:rgba(255,255,255,.08);color:var(--texto);border-color:rgba(255,255,255,.18);backdrop-filter:blur(10px)}
+.btn:hover,.btn-fantasma:hover{transform:translateY(-1px)}
+.btn:disabled{opacity:.4;cursor:default}
+
+/* acervo principal: preto e branco, só as capas têm cor */
+.grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:24px}
+.card-album{display:block;padding:14px;transition:transform .25s ease}
+.card-album:hover{transform:translateY(-4px)}
+.capa{aspect-ratio:1;border-radius:16px;overflow:hidden;background:rgba(255,255,255,.06)}
+.capa img{width:100%;height:100%;object-fit:cover;display:block}
+.card-album h2{font-size:17px;color:var(--texto);margin:12px 0 2px;font-weight:600}
+.card-album p{margin:0;color:var(--texto-suave);font-size:14px}
+
+/* página do álbum */
+.album{display:grid;grid-template-columns:minmax(200px,320px) 1fr;gap:28px;padding:28px;margin-bottom:22px}
+.album .meta{color:var(--texto-suave);margin:0 0 16px}
+.intro p{line-height:1.7}
+.bloco{padding:24px 26px;margin-bottom:22px}
+.faixa{
+  display:flex;justify-content:space-between;align-items:center;gap:12px;
+  padding:14px 16px;border-radius:14px;margin:4px 0;transition:background .2s;
+}
+.faixa:hover{background:rgba(255,255,255,.08)}
+.faixa.fora{opacity:.45;pointer-events:none}
+.faixa small{color:var(--texto-suave)}
+
+/* página da faixa: letra à esquerda, player e notas à direita */
+.janela-faixa{
+  display:grid;grid-template-columns:1fr 1fr;
+  grid-template-rows:minmax(260px,1fr) minmax(220px,1fr);
+  gap:16px;height:calc(100vh - 150px);min-height:560px;
+}
+.quad{padding:20px 22px;overflow:auto;min-height:0}
+.letra{grid-row:1 / span 2}
+.player{padding:0;overflow:hidden;position:relative}
+#player{position:absolute;inset:0}
+#player iframe{width:100%;height:100%;border:0;border-radius:24px}
+.rot{font-size:13px;color:var(--texto-suave);margin:0 0 10px;letter-spacing:.04em}
+.par{padding:10px 12px;border-radius:14px;margin:0 0 6px;cursor:pointer;transition:background .25s}
+.par:hover{background:rgba(255,255,255,.06)}
+.par .pt{font-size:18px;font-weight:600;line-height:1.5}
+.par .en{font-size:15px;color:var(--texto-suave);font-style:italic;line-height:1.5}
+.par.ativa{background:rgba(255,255,255,.12)}
+.par.ativa .pt{color:var(--acc)}
+.nota{
+  display:none;padding:12px 14px;border-radius:16px;margin:0 0 12px;
+  background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);
+  font-size:15px;line-height:1.55;
+}
+.nota.on{display:block}
+.nota b{color:var(--acc);margin-right:6px}
+.ctl{font-size:13px;color:var(--texto-suave);display:block;margin-bottom:12px}
+.vazio-n{font-size:13px;color:var(--texto-suave)}
+
+/* página de administração */
+.admin label{display:flex;flex-direction:column;gap:6px;font-size:14px;color:var(--texto-suave)}
+.admin input,.admin textarea,.admin select{
+  font:inherit;color:var(--texto);background:rgba(255,255,255,.07);
+  border:1px solid rgba(255,255,255,.16);border-radius:12px;padding:9px 12px;outline:none;
+}
+.admin input[type=color]{padding:2px;height:40px;width:100%}
+.admin textarea{resize:vertical;width:100%}
+.admin select option{background:#111}
+.admin input:focus,.admin textarea:focus,.admin select:focus{border-color:var(--acc)}
+.grid-form{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;margin-bottom:14px}
+.largo{margin-bottom:14px}
+.linha-botoes{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.cabeca{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.faixa-admin{padding:18px;margin-bottom:16px}
+.tempo-linha{
+  display:grid;grid-template-columns:30px 1fr 90px auto auto;gap:8px;align-items:center;
+  padding:6px 0;border-bottom:1px solid rgba(255,255,255,.07);font-size:14px;
+}
+.tempo-linha .txt{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--texto-suave)}
+.tempo-linha input{padding:6px 8px;border-radius:10px}
+.tempo-linha .btn-fantasma{padding:6px 12px;font-size:13px}
+.barra{position:sticky;bottom:16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 18px;z-index:4}
+.barra #status{flex:1;font-size:14px;color:var(--texto-suave);min-width:200px}
+.player-admin{position:fixed;right:18px;bottom:96px;width:300px;height:170px;padding:8px;z-index:6;border-radius:20px;overflow:hidden}
+.player-admin>div{width:100%;height:100%}
+.player-admin iframe{width:100%;height:100%;border:0;border-radius:14px}
+
+@media (max-width:760px){
+  .album{grid-template-columns:1fr}
+  .janela-faixa{grid-template-columns:1fr;grid-template-rows:auto;height:auto}
+  .letra{grid-row:auto}
+  .player{height:240px}
+  .player-admin{width:220px;height:124px}
+}
