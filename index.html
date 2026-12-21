@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Babel's Dicotheque</title>
+<link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+<header class="topo">
+  <a href="index.html" class="marca">Babel's Dicotheque</a>
+</header>
+
+<main>
+  <div id="grade" class="grade"></div>
+  <p id="vazio" class="vazio" hidden>Nenhum álbum cadastrado ainda.</p>
+</main>
+
+<script src="js/comum.js"></script>
+<script>
+  carregarFontes();
+  (async () => {
+    const albuns = await carregarAlbuns();
+    const grade = document.getElementById("grade");
+    if (!albuns.length) {
+      document.getElementById("vazio").hidden = false;
+      return;
+    }
+    albuns.forEach(a => {
+      const el = document.createElement("a");
+      el.href = "album.html?id=" + encodeURIComponent(a.id);
+      el.className = "card-album glass";
+      el.innerHTML = `
+        <div class="capa">${a.capa ? `<img src="${esc(a.capa)}" alt="Capa de ${esc(a.titulo)}">` : ""}</div>
+        <h2>${esc(a.titulo)}</h2>
+        <p>${esc(a.artista || "")}${a.ano ? " · " + esc(a.ano) : ""}</p>`;
+      grade.appendChild(el);
+    });
+  })();
+</script>
+</body>
+</html>

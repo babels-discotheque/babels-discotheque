@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Administração · Babel's Dicotheque</title>
+<link rel="stylesheet" href="css/estilo.css">
+</head>
+<body class="admin">
+<header class="topo">
+  <a href="index.html" class="btn-fantasma">← Acervo</a>
+  <strong style="font-weight:600">Administração</strong>
+</header>
+
+<main>
+  <section class="glass bloco">
+    <h2>Álbuns</h2>
+    <div class="linha-botoes">
+      <select id="seletor" style="min-width:240px"></select>
+      <button class="btn" id="novo">Novo álbum</button>
+      <label class="btn-fantasma" style="cursor:pointer">
+        Importar albums.json
+        <input type="file" id="importar" accept=".json,application/json" hidden>
+      </label>
+      <button class="btn-fantasma" id="excluir">Excluir álbum</button>
+    </div>
+  </section>
+
+  <div id="area">
+    <section class="glass bloco">
+      <h2>Dados do álbum</h2>
+      <div class="grid-form">
+        <label>Título<input id="a-titulo"></label>
+        <label>Endereço (ID, sem espaços)<input id="a-id"></label>
+        <label>Artista<input id="a-artista"></label>
+        <label>Ano<input id="a-ano"></label>
+        <label>Capa (caminho da imagem no repositório)<input id="a-capa" placeholder="imagens/acabou-chorare.jpg"></label>
+        <label>Cor de fundo<input type="color" id="a-fundo"></label>
+        <label>Cor complementar (títulos e botões)<input type="color" id="a-acc"></label>
+        <label>Fonte dos títulos<select id="a-fonte"></select></label>
+      </div>
+      <label class="largo">Introdução (parágrafos separados por linha em branco)<textarea id="a-intro" rows="6"></textarea></label>
+      <label class="largo">Notas técnicas (parágrafos separados por linha em branco)<textarea id="a-notas" rows="5"></textarea></label>
+    </section>
+
+    <section class="glass bloco">
+      <div class="cabeca">
+        <h2>Faixas</h2>
+        <button class="btn" id="add-faixa">Adicionar faixa</button>
+      </div>
+      <p class="vazio-n" style="margin:8px 0 16px">
+        Para marcar os tempos: carregue o vídeo no painel, toque a música e clique em “marcar” na linha certa,
+        ou pressione <b>M</b> para marcar a próxima linha sem tempo no momento atual.
+      </p>
+      <div id="faixas"></div>
+    </section>
+  </div>
+
+  <div class="barra glass">
+    <span id="status"></span>
+    <button class="btn-fantasma" id="salvar">Salvar rascunho</button>
+    <button class="btn" id="baixar">Baixar albums.json</button>
+  </div>
+</main>
+
+<div class="player-admin glass"><div id="player-admin"></div></div>
+
+<script src="js/comum.js"></script>
+<script src="https://www.youtube.com/iframe_api"></script>
+<script src="js/admin.js"></script>
+</body>
+</html>

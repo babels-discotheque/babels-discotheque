@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Álbum · Babel's Dicotheque</title>
+<link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+<header class="topo">
+  <a href="index.html" class="btn-fantasma">← Acervo</a>
+  <a href="index.html" class="marca">Babel's Dicotheque</a>
+</header>
+
+<main id="conteudo"></main>
+
+<script src="js/comum.js"></script>
+<script>
+  carregarFontes();
+  (async () => {
+    const id = new URLSearchParams(location.search).get("id");
+    const albuns = await carregarAlbuns();
+    const a = albuns.find(x => x.id === id);
+    const main = document.getElementById("conteudo");
+
+    if (!a) {
+      main.innerHTML = '<p class="vazio">Álbum não encontrado.</p>';
+      return;
+    }
+
+    aplicarTema(a);
+    document.title = a.titulo + " · Babel's Dicotheque";
+
+    const paragrafos = texto => (texto || "")
+      .split(/\n\s*\n/).filter(Boolean).map(p => `<p>${esc(p)}</p>`).join("");
+
+    const faixas = (a.faixas || []).map((f, i) => {
+      const pronta = f.youtubeId && f.linhas && f.linhas.length;
+      const href = pronta ? `faixa.html?album=${encodeURIComponent(a.id)}&faixa=${i}` : "#";
+      return `<a class="faixa ${pronta ? "" : "fora"}" href="${href}">
+                <span>${i + 1}. ${esc(f.titulo)}</span>
+                <small>${esc(f.duracao || "")}</small>
+              </a>`;
+    }).join("");
+
+    main.innerHTML = `
+      <section class="album glass">
+        <div class="capa">${a.capa ? `<img src="${esc(a.capa)}" alt="Capa de ${esc(a.titulo)}">` : ""}</div>
+        <div>
+          <h1>${esc(a.titulo)}</h1>
+          <p class="meta">${esc(a.artista || "")}${a.ano ? " · " + esc(a.ano) : ""}</p>
+          <div class="intro">${paragrafos(a.intro)}</div>
+        </div>
+      </section>
+
+      <section class="glass bloco">
+        <h2>Faixas</h2>
+        ${faixas || '<p class="vazio">Nenhuma faixa cadastrada ainda.</p>'}
+      </section>
+
+      ${a.notasTecnicas ? `
+      <section class="glass bloco nota-tec">
+        <h2>Notas técnicas</h2>
+        <div class="intro">${paragrafos(a.notasTecnicas)}</div>
+      </section>` : ""}`;
+  })();
+</script>
+</body>
+</html>
