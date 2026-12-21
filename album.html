@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Álbum · Babel's Dicotheque</title>
+<title>Álbum · Babel's Discotheque</title>
 <link rel="stylesheet" href="css/estilo.css">
 </head>
 <body>
 <header class="topo">
   <a href="index.html" class="btn-fantasma">← Acervo</a>
-  <a href="index.html" class="marca">Babel's Dicotheque</a>
+  <a href="index.html" class="marca">Babel's Discotheque</a>
 </header>
 
 <main id="conteudo"></main>
@@ -29,11 +29,13 @@
     }
 
     aplicarTema(a);
-    document.title = a.titulo + " · Babel's Dicotheque";
+    document.title = a.titulo + " · Babel's Discotheque";
 
-    const paragrafos = texto => (texto || "")
-      .split(/\n\s*\n/).filter(Boolean).map(p => `<p>${esc(p)}</p>`).join("");
+    // Linha de dados: artista · ano · gravadora · cidade, país
+    const local = [a.cidade, a.pais].filter(Boolean).join(", ");
+    const meta = [a.artista, a.ano, a.gravadora, local].filter(Boolean).map(esc).join(" · ");
 
+    // Faixas
     const faixas = (a.faixas || []).map((f, i) => {
       const pronta = f.youtubeId && f.linhas && f.linhas.length;
       const href = pronta ? `faixa.html?album=${encodeURIComponent(a.id)}&faixa=${i}` : "#";
@@ -43,13 +45,29 @@
               </a>`;
     }).join("");
 
+    // Ficha técnica: agrupa por grupo, na ordem em que os grupos aparecem
+    const grupos = {};
+    (a.ficha || []).forEach(p => {
+      const g = (p.grupo || "Outros").trim();
+      (grupos[g] = grupos[g] || []).push(p);
+    });
+    const ficha = Object.entries(grupos).map(([g, pessoas]) => `
+      <div class="ficha-grupo">
+        <h3>${esc(g)}</h3>
+        ${pessoas.map(p => `
+          <div class="ficha-pessoa">
+            <strong>${esc(p.nome)}</strong>
+            <span>${(p.funcoes || []).map(esc).join(" · ")}</span>
+          </div>`).join("")}
+      </div>`).join("");
+
     main.innerHTML = `
       <section class="album glass">
         <div class="capa">${a.capa ? `<img src="${esc(a.capa)}" alt="Capa de ${esc(a.titulo)}">` : ""}</div>
         <div>
           <h1>${esc(a.titulo)}</h1>
-          <p class="meta">${esc(a.artista || "")}${a.ano ? " · " + esc(a.ano) : ""}</p>
-          <div class="intro">${paragrafos(a.intro)}</div>
+          <p class="meta">${meta}</p>
+          <div class="intro inline">${paragrafos(a.intro)}</div>
         </div>
       </section>
 
@@ -58,10 +76,16 @@
         ${faixas || '<p class="vazio">Nenhuma faixa cadastrada ainda.</p>'}
       </section>
 
+      ${ficha ? `
+      <section class="glass bloco">
+        <h2>Ficha técnica</h2>
+        ${ficha}
+      </section>` : ""}
+
       ${a.notasTecnicas ? `
-      <section class="glass bloco nota-tec">
+      <section class="glass bloco inline">
         <h2>Notas técnicas</h2>
-        <div class="intro">${paragrafos(a.notasTecnicas)}</div>
+        ${paragrafos(a.notasTecnicas)}
       </section>` : ""}`;
   })();
 </script>

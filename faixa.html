@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Faixa · Babel's Dicotheque</title>
+<title>Faixa · Babel's Discotheque</title>
 <link rel="stylesheet" href="css/estilo.css">
 </head>
 <body>
@@ -14,7 +14,7 @@
 
 <main>
   <div class="janela-faixa">
-    <section class="quad glass letra" id="letra">
+    <section class="quad glass letra inline" id="letra">
       <p class="rot">Letra</p>
       <div id="blocos"></div>
     </section>
@@ -23,7 +23,7 @@
       <div id="player"></div>
     </section>
 
-    <section class="quad glass" id="notas">
+    <section class="quad glass inline" id="notas">
       <p class="rot">Notas de rodapé</p>
       <label class="ctl"><input type="checkbox" id="auto" checked> rolagem automática</label>
       <div id="lista-notas"></div>
@@ -68,13 +68,14 @@
       const d = document.createElement("div");
       d.className = "par";
       d.dataset.i = i;
-      d.innerHTML = `<div class="pt">${esc(l.pt)}</div><div class="en">${esc(l.en)}</div>`;
+      d.innerHTML = `<div class="pt">${renderInline(l.pt)}</div>` +
+                    (l.en ? `<div class="en">${renderInline(l.en)}</div>` : "");
       d.onclick = () => { if (player && l.t != null) player.seekTo(l.t, true); };
       blocos.appendChild(d);
     });
   }
 
-  // Cada nota vai da linha indicada até 15 s depois, ou até a próxima nota, o que vier primeiro.
+  // Cada nota aparece no tempo da linha indicada e fica até 15 s depois, ou até a próxima nota.
   function montarNotas() {
     const lista = document.getElementById("lista-notas");
     notasPreparadas = (faixa.notas || [])
@@ -86,7 +87,7 @@
       n._fim = i + 1 < notasPreparadas.length ? notasPreparadas[i + 1]._t : Infinity;
       const d = document.createElement("div");
       d.className = "nota";
-      d.innerHTML = `<b>${i + 1}</b>${esc(n.texto)}`;
+      d.innerHTML = `<b>${i + 1}</b>${renderInline(n.texto)}`;
       lista.appendChild(d);
     });
   }
@@ -100,7 +101,7 @@
         events: {
           onReady: () => {
             clearInterval(timer);
-            timer = setInterval(atualizar, 400);
+            timer = setInterval(atualizar, 50);
           }
         }
       });
@@ -113,7 +114,6 @@
     if (!player || !player.getCurrentTime) return;
     const t = player.getCurrentTime();
 
-    // linha atual (PT + EN juntas)
     let ativa = -1;
     faixa.linhas.forEach((l, i) => { if (l.t != null && l.t <= t) ativa = i; });
     if (ativa !== ultimaAtiva) {
@@ -128,7 +128,6 @@
       }
     }
 
-    // notas visíveis neste momento
     let algumaVisivel = false;
     const elementos = document.querySelectorAll("#lista-notas .nota");
     notasPreparadas.forEach((n, i) => {

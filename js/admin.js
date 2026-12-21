@@ -1,10 +1,11 @@
-/* Administração do acervo. Tudo fica salvo no navegador até você baixar o albums.json. */
+/* Administração do acervo. Os dados vêm do servidor e são gravados com "Salvar e publicar". */
 
 const $ = id => document.getElementById(id);
 
 let albuns = [];
-let atual = -1;               // índice do álbum selecionado
-let ctxFaixa = -1;            // faixa cujo vídeo está no painel
+let atual = -1;          // índice do álbum selecionado
+let sujo = false;        // há alterações não publicadas?
+let ctxFaixa = -1;       // faixa cujo vídeo está no painel
 let playerAdmin = null, ytPronto = false, videoPendente = null;
 
 /* ---------- utilidades ---------- */
@@ -12,37 +13,16 @@ function slug(s) {
   return String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "")
     .toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
 }
-function msg(t) { $("status").textContent = t || ""; }
 function alb() { return albuns[atual]; }
-function salvarLocal() { localStorage.setItem("babel-admin-albuns", JSON.stringify(albuns)); }
-
-// Letra: cada bloco separado por linha em branco; 1ª linha = português, 2ª = inglês.
-function textoLetra(f) {
-  return (f.linhas || []).map(l => l.pt + "\n" + l.en).join("\n\n");
+function msg(t, erro = false) {
+  const el = $("status");
+  el.textContent = t || "";
+  el.classList.toggle("erro", !!erro);
 }
-function parseLetra(txt, anteriores) {
-  return txt.split(/\n\s*\n/)
-    .map(b => b.split("\n").map(s => s.trim()).filter(Boolean))
-    .filter(b => b.length)
-    .map((b, i) => ({
-      t: anteriores[i] ? anteriores[i].t : null,   // mantém os tempos já marcados
-      pt: b[0],
-      en: b.slice(1).join(" ")
-    }));
-}
-
-// Notas: uma por linha, "número da linha da letra | texto"
-function textoNotas(f) {
-  return (f.notas || []).map(n => `${n.linha + 1} | ${n.texto}`).join("\n");
-}
-function parseNotas(txt) {
-  const saida = [];
-  txt.split("\n").forEach(linha => {
-    const m = linha.match(/^\s*(\d+)\s*\|\s*(.+)$/);
-    if (m) saida.push({ linha: parseInt(m[1], 10) - 1, texto: m[2].trim() });
-  });
-  return saida;
-}
+function marcarSujo() { sujo = true; }
+window.addEventListener("beforeunload", e => {
+  if (sujo) { e.preventDefault(); e.returnValue = ""; }
+});
 
 /* ---------- vídeo no painel ---------- */
 window.onYouTubeIframeAPIReady = () => {
@@ -51,7 +31,7 @@ window.onYouTubeIframeAPIReady = () => {
 };
 
 function carregarVideo(id, indiceFaixa) {
-  if (!id) { msg("Informe o link ou o ID do YouTube antes de carregar o vídeo."); return; }
+  if (!id) { msg("Informe o link ou o ID do YouTube antes de carregar o vídeo.", true); return; }
   ctxFaixa = indiceFaixa;
   if (!ytPronto) { videoPendente = { id, i: indiceFaixa }; return; }
   if (playerAdmin && playerAdmin.loadVideoById) {
@@ -63,23 +43,30 @@ function carregarVideo(id, indiceFaixa) {
 
 function tempoAtual() {
   if (!playerAdmin || !playerAdmin.getCurrentTime) return null;
-  return Math.round(playerAdmin.getCurrentTime() * 10) / 10;
+  return Math.round(playerAdmin.getCurrentTime() * 100) / 100;
 }
 
-function marcar(f, k, linhaEl) {
-  const t = tempoAtual();
-  if (t == null) { msg("Carregue o vídeo no painel antes de marcar."); return; }
-  f.linhas[k].t = t;
-  const campo = linhaEl.querySelector("[data-t]");
-  if (campo) campo.value = fmtTempo(t);
-  salvarLocal();
-  msg(`Linha ${k + 1} marcada em ${fmtTempo(t)}.`);
+/* ---------- prévias ---------- */
+function atualizarPreviaFonte() {
+  const nome = $("a-fonte").value.trim() || "Quicksand";
+  carregarFonteTitulo(nome);
+  $("previa-fonte").style.fontFamily = `"${nome.replace(/"/g, "")}", Quicksand, sans-serif`;
 }
 
 /* ---------- álbuns ---------- */
-function popularFontes() {
-  const s = $("a-fonte");
-  ["Quicksand"].concat(FONTES_TITULO).forEach(f => s.add(new Option(f, f)));
+function popularListas() {
+  FONTES_SUGERIDAS.forEach(f => $("lista-fontes").appendChild(new Option(f, f)));
+}
+
+function atualizarListasFicha() {
+  const grupos = new Set(GRUPOS_SUGERIDOS);
+  const funcoes = new Set(FUNCOES_SUGERIDAS);
+  albuns.forEach(a => (a.ficha || []).forEach(p => {
+    if (p.grupo) grupos.add(p.grupo);
+    (p.funcoes || []).forEach(f => funcoes.add(f));
+  }));
+  $("lista-grupos").innerHTML = [...grupos].map(g => `<option value="${esc(g)}">`).join("");
+  $("lista-funcoes").innerHTML = [...funcoes].map(f => `<option value="${esc(f)}">`).join("");
 }
 
 function renderSeletor() {
@@ -93,59 +80,199 @@ function carregarForm() {
   renderSeletor();
   const a = alb();
   $("area").style.display = a ? "block" : "none";
-  if (!a) return;
+  if (!a) { $("faixas").innerHTML = ""; $("ficha").innerHTML = ""; return; }
+
   $("a-titulo").value = a.titulo || "";
   $("a-id").value = a.id || "";
   $("a-artista").value = a.artista || "";
   $("a-ano").value = a.ano || "";
-  $("a-capa").value = a.capa || "";
-  $("a-fundo").value = a.corFundo || "#0b0b0b";
-  $("a-acc").value = a.corComplementar || "#ffffff";
+  $("a-gravadora").value = a.gravadora || "";
+  $("a-cidade").value = a.cidade || "";
+  $("a-pais").value = a.pais || "";
   $("a-fonte").value = a.fonteTitulo || "Quicksand";
+  $("a-fundo").value = a.corFundo || "#0b0b0b";
+  $("p-fundo").value = hexValido(a.corFundo) || "#0b0b0b";
+  $("a-acc").value = a.corComplementar || "#ffffff";
+  $("p-acc").value = hexValido(a.corComplementar) || "#ffffff";
+  $("a-capa").value = a.capa || "";
   $("a-intro").value = a.intro || "";
   $("a-notas").value = a.notasTecnicas || "";
+  atualizarPrevia(a.capa);
+  atualizarPreviaFonte();
+  renderFicha();
   renderFaixas();
 }
 
 function novoAlbum() {
   albuns.push({
     id: "novo-album-" + (albuns.length + 1),
-    titulo: "Novo álbum", artista: "", ano: "", capa: "",
-    corFundo: "#0b0b0b", corComplementar: "#ffffff", fonteTitulo: "Quicksand",
-    intro: "", notasTecnicas: "", faixas: []
+    titulo: "Novo álbum", artista: "", ano: "", gravadora: "", cidade: "", pais: "",
+    capa: "", corFundo: "#0b0b0b", corComplementar: "#ffffff", fonteTitulo: "Quicksand",
+    intro: "", notasTecnicas: "", ficha: [], faixas: []
   });
   atual = albuns.length - 1;
-  salvarLocal();
+  marcarSujo();
   carregarForm();
   msg("Álbum criado. Preencha os dados e adicione as faixas.");
 }
 
+// Campos de texto do álbum -> propriedades do objeto
+const CAMPOS_ALBUM = {
+  "a-artista": "artista", "a-ano": "ano",
+  "a-gravadora": "gravadora", "a-cidade": "cidade", "a-pais": "pais",
+  "a-capa": "capa", "a-intro": "intro", "a-notas": "notasTecnicas"
+};
+
 function ligarCampos() {
-  const mapa = {
-    "a-titulo": "titulo", "a-id": "id", "a-artista": "artista", "a-ano": "ano",
-    "a-capa": "capa", "a-fundo": "corFundo", "a-acc": "corComplementar",
-    "a-fonte": "fonteTitulo", "a-intro": "intro", "a-notas": "notasTecnicas"
-  };
-  Object.entries(mapa).forEach(([elId, campo]) => {
+  Object.entries(CAMPOS_ALBUM).forEach(([elId, campo]) => {
     $(elId).addEventListener("input", () => {
       const a = alb();
       if (!a) return;
-      const valor = $(elId).value;
-      if (campo === "titulo") {
-        // o endereço acompanha o título enquanto não foi editado à mão
-        const antigo = slug(a.titulo);
-        if (!a.id || a.id === antigo) {
-          a.id = slug(valor);
-          $("a-id").value = a.id;
-        }
-      }
-      if (campo === "id") a.id = slug(valor);
-      else a[campo] = valor;
-      salvarLocal();
+      a[campo] = $(elId).value;
+      if (campo === "capa") atualizarPrevia(a.capa);
+      marcarSujo();
       renderSeletor();
     });
   });
+
+  // o endereço acompanha o título enquanto não foi editado à mão
+  $("a-titulo").addEventListener("input", () => {
+    const a = alb();
+    if (!a) return;
+    const antigo = slug(a.titulo);          // título antes desta digitação
+    a.titulo = $("a-titulo").value;
+    if (!a.id || a.id === antigo || /^novo-album-\d+$/.test(a.id)) {
+      a.id = slug(a.titulo);
+      $("a-id").value = a.id;
+    }
+    marcarSujo();
+    renderSeletor();
+  });
+  $("a-id").addEventListener("change", () => {
+    const a = alb();
+    if (!a) return;
+    a.id = slug($("a-id").value);
+    $("a-id").value = a.id;
+    marcarSujo();
+  });
+
+  $("a-fonte").addEventListener("input", () => {
+    const a = alb();
+    if (!a) return;
+    a.fonteTitulo = $("a-fonte").value.trim();
+    atualizarPreviaFonte();
+    marcarSujo();
+  });
+
+  // cores: campo de texto e seletor visual sincronizados
+  ligarCor("a-fundo", "p-fundo", "corFundo");
+  ligarCor("a-acc", "p-acc", "corComplementar");
+
+  $("capa-arquivo").addEventListener("change", async e => {
+    const arq = e.target.files[0];
+    const a = alb();
+    if (!arq || !a) return;
+    atualizarPrevia(URL.createObjectURL(arq));
+    msg("Enviando capa para o GitHub…");
+    const fd = new FormData();
+    fd.append("arquivo", arq);
+    fd.append("nome", a.id || "capa");
+    try {
+      const r = await fetch("/api/capa", { method: "POST", body: fd });
+      const d = await r.json().catch(() => ({}));
+      if (!r.ok) throw new Error(d.erro || "falha no envio");
+      a.capa = d.caminho;
+      $("a-capa").value = d.caminho;
+      marcarSujo();
+      msg("Capa enviada. Clique em Salvar e publicar para exibi-la no acervo.");
+    } catch (err) {
+      msg("Não consegui enviar a capa: " + err.message, true);
+    } finally {
+      e.target.value = "";
+    }
+  });
 }
+
+function atualizarPrevia(src) {
+  const img = $("previa-capa");
+  if (src) {
+    img.src = src;
+    img.hidden = false;
+  } else {
+    img.removeAttribute("src");
+    img.hidden = true;
+  }
+}
+
+function ligarCor(textId, pickId, campo) {
+  $(textId).addEventListener("input", () => {
+    const v = hexValido($(textId).value);
+    if (!v) return;
+    $(pickId).value = v;
+    const a = alb();
+    if (a) { a[campo] = v; marcarSujo(); }
+  });
+  $(pickId).addEventListener("input", () => {
+    const v = $(pickId).value;
+    $(textId).value = v;
+    const a = alb();
+    if (a) { a[campo] = v; marcarSujo(); }
+  });
+}
+
+/* ---------- ficha técnica ---------- */
+function renderFicha() {
+  const c = $("ficha");
+  const a = alb();
+  c.innerHTML = "";
+  atualizarListasFicha();
+  (a.ficha || []).forEach((p, i) => {
+    const d = document.createElement("div");
+    d.className = "ficha-linha";
+    d.dataset.i = i;
+    d.innerHTML = `
+      <label>Grupo<input data-f="grupo" list="lista-grupos" value="${esc(p.grupo)}"></label>
+      <label>Nome<input data-f="nome" value="${esc(p.nome)}"></label>
+      <label>Funções<input data-f="funcoes" list="lista-funcoes" value="${esc((p.funcoes || []).join(", "))}" placeholder="voz, violão"></label>
+      <button class="btn-fantasma" data-acao="remover-pessoa">Remover</button>`;
+    c.appendChild(d);
+  });
+  if (!(a.ficha || []).length) c.innerHTML = '<p class="ajuda">Nenhuma pessoa cadastrada.</p>';
+}
+
+$("add-pessoa").addEventListener("click", () => {
+  const a = alb();
+  if (!a) return;
+  a.ficha = a.ficha || [];
+  const ultimo = a.ficha.length ? a.ficha[a.ficha.length - 1].grupo : "Membros da banda";
+  a.ficha.push({ grupo: ultimo, nome: "", funcoes: [] });
+  marcarSujo();
+  renderFicha();
+});
+
+$("ficha").addEventListener("change", e => {
+  const d = e.target.closest(".ficha-linha");
+  if (!d || !e.target.dataset.f) return;
+  const a = alb();
+  const p = a.ficha[parseInt(d.dataset.i, 10)];
+  const campo = e.target.dataset.f;
+  if (campo === "funcoes") {
+    p.funcoes = e.target.value.split(",").map(s => s.trim()).filter(Boolean);
+  } else {
+    p[campo] = e.target.value.trim();
+  }
+  marcarSujo();
+  atualizarListasFicha();
+});
+
+$("ficha").addEventListener("click", e => {
+  const btn = e.target.closest("button[data-acao='remover-pessoa']");
+  if (!btn) return;
+  const i = parseInt(btn.closest(".ficha-linha").dataset.i, 10);
+  alb().ficha.splice(i, 1);
+  marcarSujo();
+  renderFicha();
+});
 
 /* ---------- faixas ---------- */
 function renderFaixas() {
@@ -163,8 +290,8 @@ function renderFaixas() {
         <label>Duração (m:ss)<input data-c="duracao" value="${esc(f.duracao)}"></label>
         <label>Link ou ID do YouTube<input data-c="youtubeId" value="${esc(f.youtubeId)}"></label>
       </div>
-      <label class="largo">Letra: português e tradução em linhas seguidas, pares separados por linha em branco
-        <textarea data-c="letra" rows="7">${esc(textoLetra(f))}</textarea>
+      <label class="largo">Letra (uma linha por verso)
+        <textarea data-c="letra" rows="8">${esc(textoLetra(f.linhas))}</textarea>
       </label>
       <div class="tempos" data-tempos></div>
       <label class="largo" style="margin-top:14px">Notas de rodapé: uma por linha, no formato “número da linha | texto”
@@ -179,23 +306,49 @@ function renderFaixas() {
   });
 }
 
+function textoNotas(f) {
+  return (f.notas || []).map(n => `${n.linha + 1} | ${n.texto}`).join("\n");
+}
+function parseNotas(txt) {
+  const saida = [];
+  txt.split("\n").forEach(linha => {
+    const m = linha.match(/^\s*(\d+)\s*\|\s*(.+)$/);
+    if (m) saida.push({ linha: parseInt(m[1], 10) - 1, texto: m[2].trim() });
+  });
+  return saida;
+}
+
 function renderTempos(d, f) {
   const c = d.querySelector("[data-tempos]");
   if (!(f.linhas || []).length) {
-    c.innerHTML = '<p class="vazio-n">Cole a letra acima para criar as linhas.</p>';
+    c.innerHTML = '<p class="ajuda">Cole a letra acima para criar as linhas.</p>';
     return;
   }
   c.innerHTML = f.linhas.map((l, k) => `
     <div class="tempo-linha" data-k="${k}">
       <span>${k + 1}</span>
       <span class="txt">${esc(l.pt)}</span>
-      <input data-t value="${l.t == null ? "" : fmtTempo(l.t)}" placeholder="m:ss">
+      <input data-t value="${l.t == null ? "" : fmtTempo(l.t)}" placeholder="00:00.00">
       <button class="btn-fantasma" data-acao="marcar">marcar</button>
       <button class="btn-fantasma" data-acao="ir" title="Ir para este tempo">▶</button>
     </div>`).join("");
 }
 
-// Alterações nos campos da faixa
+// Atualiza o texto da letra para refletir os tempos atuais
+function atualizarTextoLetra(d, f) {
+  const ta = d.querySelector("textarea[data-c='letra']");
+  if (ta) ta.value = textoLetra(f.linhas);
+}
+
+function aplicarLetra(d, f, txt) {
+  f.linhas = parseLetra(txt);
+  renderTempos(d, f);
+  const semTempo = f.linhas.filter(l => l.t == null).length;
+  atualizarTextoLetra(d, f);
+  marcarSujo();
+  msg(semTempo ? `${f.linhas.length} linha(s) lidas. ${semTempo} sem tempo ainda.` : `${f.linhas.length} linha(s) lidas com tempo.`);
+}
+
 $("faixas").addEventListener("change", e => {
   const el = e.target;
   const d = el.closest(".faixa-admin");
@@ -207,28 +360,43 @@ $("faixas").addEventListener("change", e => {
   if (el.dataset.c) {
     const c = el.dataset.c;
     if (c === "letra") {
-      f.linhas = parseLetra(el.value, f.linhas || []);
-      renderTempos(d, f);
-    } else if (c === "notas") {
-      f.notas = parseNotas(el.value);
-    } else if (c === "youtubeId") {
-      f.youtubeId = idYouTube(el.value);
-      el.value = f.youtubeId;
-    } else {
-      f[c] = el.value;
+      aplicarLetra(d, f, el.value);
+      return;
     }
-    salvarLocal();
-    msg("Alterações salvas neste navegador.");
+    if (c === "notas") f.notas = parseNotas(el.value);
+    else if (c === "youtubeId") { f.youtubeId = idYouTube(el.value); el.value = f.youtubeId; }
+    else f[c] = el.value;
+    marcarSujo();
   } else if (el.hasAttribute("data-t")) {
     const k = parseInt(el.closest(".tempo-linha").dataset.k, 10);
     const v = lerTempo(el.value);
     f.linhas[k].t = v;
     el.value = v == null ? "" : fmtTempo(v);
-    salvarLocal();
+    atualizarTextoLetra(d, f);
+    marcarSujo();
   }
 });
 
-// Botões de cada faixa
+// Colar na letra também aplica na hora
+$("faixas").addEventListener("paste", e => {
+  const el = e.target;
+  if (!el.matches("textarea[data-c='letra']")) return;
+  const d = el.closest(".faixa-admin");
+  const f = alb().faixas[parseInt(d.dataset.f, 10)];
+  setTimeout(() => aplicarLetra(d, f, el.value), 0);
+});
+
+function marcarLinha(f, k, linhaEl) {
+  const t = tempoAtual();
+  if (t == null) { msg("Carregue o vídeo no painel antes de marcar.", true); return; }
+  f.linhas[k].t = t;
+  const campo = linhaEl.querySelector("[data-t]");
+  if (campo) campo.value = fmtTempo(t);
+  atualizarTextoLetra(linhaEl.closest(".faixa-admin"), f);
+  marcarSujo();
+  msg(`Linha ${k + 1} marcada em ${fmtTempo(t)}.`);
+}
+
 $("faixas").addEventListener("click", e => {
   const btn = e.target.closest("button[data-acao]");
   if (!btn) return;
@@ -241,15 +409,14 @@ $("faixas").addEventListener("click", e => {
   if (acao === "remover") {
     if (confirm("Remover esta faixa?")) {
       a.faixas.splice(i, 1);
-      salvarLocal();
+      marcarSujo();
       renderFaixas();
     }
   } else if (acao === "video") {
     carregarVideo(f.youtubeId, i);
   } else if (acao === "marcar") {
     const linha = btn.closest(".tempo-linha");
-    marcar(f, parseInt(linha.dataset.k, 10), linha);
-    salvarLocal();
+    marcarLinha(f, parseInt(linha.dataset.k, 10), linha);
   } else if (acao === "ir") {
     const k = parseInt(btn.closest(".tempo-linha").dataset.k, 10);
     const t = f.linhas[k].t;
@@ -268,9 +435,17 @@ document.addEventListener("keydown", e => {
   if (k < 0) { msg("Todas as linhas desta faixa já têm tempo."); return; }
   const linhaEl = document.querySelector(`.faixa-admin[data-f="${ctxFaixa}"] .tempo-linha[data-k="${k}"]`);
   if (!linhaEl) return;
-  marcar(f, k, linhaEl);
-  salvarLocal();
+  marcarLinha(f, k, linhaEl);
   linhaEl.scrollIntoView({ block: "center", behavior: "smooth" });
+});
+
+$("add-faixa").addEventListener("click", () => {
+  const a = alb();
+  if (!a) return;
+  a.faixas = a.faixas || [];
+  a.faixas.push({ titulo: "Nova faixa", duracao: "", youtubeId: "", linhas: [], notas: [] });
+  marcarSujo();
+  renderFaixas();
 });
 
 /* ---------- eventos gerais ---------- */
@@ -279,24 +454,19 @@ $("seletor").addEventListener("change", e => {
   ctxFaixa = -1;
   carregarForm();
 });
+
 $("novo").addEventListener("click", novoAlbum);
+
 $("excluir").addEventListener("click", () => {
   const a = alb();
-  if (!a || !confirm(`Excluir o álbum “${a.titulo}”? Isso não pode ser desfeito.`)) return;
+  if (!a || !confirm(`Excluir o álbum “${a.titulo}”? Ele some do site depois de publicar.`)) return;
   albuns.splice(atual, 1);
   atual = albuns.length ? 0 : -1;
-  salvarLocal();
+  marcarSujo();
   carregarForm();
-  msg("Álbum excluído.");
+  msg("Álbum removido da lista. Clique em Salvar e publicar para confirmar.");
 });
-$("add-faixa").addEventListener("click", () => {
-  const a = alb();
-  if (!a) return;
-  a.faixas = a.faixas || [];
-  a.faixas.push({ titulo: "Nova faixa", duracao: "", youtubeId: "", linhas: [], notas: [] });
-  salvarLocal();
-  renderFaixas();
-});
+
 $("importar").addEventListener("change", e => {
   const arq = e.target.files[0];
   if (!arq) return;
@@ -307,36 +477,111 @@ $("importar").addEventListener("change", e => {
       if (!Array.isArray(dados)) throw new Error("formato inválido");
       albuns = dados;
       atual = albuns.length ? 0 : -1;
-      salvarLocal();
+      marcarSujo();
       carregarForm();
-      msg(`${albuns.length} álbum(ns) importado(s).`);
+      msg(`${albuns.length} álbum(ns) importado(s). Clique em Salvar e publicar para aplicar.`);
     } catch (err) {
-      msg("Não foi possível importar: o arquivo precisa ser um albums.json válido.");
+      msg("Não foi possível importar: o arquivo precisa ser um albums.json válido.", true);
     }
   };
   leitor.readAsText(arq);
   e.target.value = "";
 });
-$("salvar").addEventListener("click", () => { salvarLocal(); msg("Rascunho salvo neste navegador."); });
+
 $("baixar").addEventListener("click", () => {
-  const semTempo = albuns.reduce((n, a) =>
-    n + (a.faixas || []).reduce((m, f) => m + (f.linhas || []).filter(l => l.t == null).length, 0), 0);
-  if (semTempo && !confirm(`${semTempo} linha(s) ainda não têm tempo. Essas linhas não vão sincronizar. Baixar mesmo assim?`)) return;
-  salvarLocal();
   const blob = new Blob([JSON.stringify(albuns, null, 2)], { type: "application/json" });
-  const a = document.createElement("a");
-  a.href = URL.createObjectURL(blob);
-  a.download = "albums.json";
-  a.click();
-  msg("Arquivo albums.json gerado. Suba-o em data/ no GitHub.");
+  const link = document.createElement("a");
+  link.href = URL.createObjectURL(blob);
+  link.download = "albums.json";
+  link.click();
+  msg("Cópia baixada. Ela não foi publicada.");
+});
+
+$("recarregar").addEventListener("click", async () => {
+  if (sujo && !confirm("Descartar as alterações que ainda não foram publicadas?")) return;
+  albuns = await carregarAlbuns();
+  atual = albuns.length ? 0 : -1;
+  sujo = false;
+  carregarForm();
+  msg("Dados recarregados do site publicado.");
+});
+
+// Confere os dados antes de publicar
+function validar() {
+  const erros = [];
+  const ids = new Set();
+  albuns.forEach((a, i) => {
+    const nome = a.titulo || `Álbum ${i + 1}`;
+    if (!a.titulo) erros.push(`Álbum ${i + 1}: falta o título.`);
+    if (!a.id) erros.push(`${nome}: falta o endereço da página.`);
+    if (ids.has(a.id)) erros.push(`Endereço repetido: “${a.id}”. Cada álbum precisa de um endereço diferente.`);
+    ids.add(a.id);
+    if (!hexValido(a.corFundo)) erros.push(`${nome}: cor de fundo inválida. Use o formato #rrggbb.`);
+    if (!hexValido(a.corComplementar)) erros.push(`${nome}: cor complementar inválida. Use o formato #rrggbb.`);
+    (a.faixas || []).forEach((f, j) => {
+      if (f.youtubeId && !/^[A-Za-z0-9_-]{11}$/.test(f.youtubeId)) {
+        erros.push(`${nome}, faixa ${j + 1}: o ID do YouTube parece inválido.`);
+      }
+    });
+  });
+  return erros;
+}
+
+function contarSemTempo() {
+  return albuns.reduce((n, a) =>
+    n + (a.faixas || []).reduce((m, f) => m + (f.linhas || []).filter(l => l.t == null).length, 0), 0);
+}
+
+$("validar").addEventListener("click", () => {
+  const erros = validar();
+  if (erros.length) { msg(erros[0], true); alert(erros.join("\n")); return; }
+  const sem = contarSemTempo();
+  msg(sem ? `Tudo certo, mas ${sem} linha(s) ainda sem tempo.` : "Tudo certo para publicar.");
+});
+
+$("publicar").addEventListener("click", async () => {
+  const erros = validar();
+  if (erros.length) { msg(erros[0], true); alert(erros.join("\n")); return; }
+
+  // normaliza cores antes de gravar
+  albuns.forEach(a => {
+    a.corFundo = hexValido(a.corFundo);
+    a.corComplementar = hexValido(a.corComplementar);
+  });
+
+  const sem = contarSemTempo();
+  if (sem && !confirm(`${sem} linha(s) ainda não têm tempo e não vão sincronizar. Publicar mesmo assim?`)) return;
+
+  const botao = $("publicar");
+  botao.disabled = true;
+  msg("Publicando no GitHub…");
+  try {
+    const r = await fetch("/api/publicar", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify(albuns)
+    });
+    const d = await r.json().catch(() => ({}));
+    if (r.status === 401) {
+      msg("Sua sessão expirou. Recarregue a página para entrar de novo.", true);
+      return;
+    }
+    if (!r.ok) throw new Error(d.erro || "falha desconhecida");
+    sujo = false;
+    msg("Publicado. A página pública atualiza em cerca de 1 minuto.");
+  } catch (err) {
+    msg("Não foi possível publicar: " + err.message, true);
+  } finally {
+    botao.disabled = false;
+  }
 });
 
 /* ---------- início ---------- */
 (async () => {
-  popularFontes();
+  carregarFontes();
+  popularListas();
   ligarCampos();
-  const local = localStorage.getItem("babel-admin-albuns");
-  albuns = local ? JSON.parse(local) : await carregarAlbuns();
+  albuns = await carregarAlbuns();
   atual = albuns.length ? 0 : -1;
   carregarForm();
 })();
