@@ -1,14 +1,14 @@
 <!doctype html>
-<html lang="pt-BR">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Álbum · Babel's Discotheque</title>
+<title>Album · Babel's Discotheque</title>
 <link rel="stylesheet" href="css/estilo.css">
 </head>
 <body>
 <header class="topo">
-  <a href="index.html" class="btn-fantasma">← Acervo</a>
+  <a href="index.html" class="btn-fantasma">← Archive</a>
   <a href="index.html" class="marca">Babel's Discotheque</a>
 </header>
 
@@ -23,6 +23,8 @@
 <script>
   carregarFontes();
   ativarLightbox();
+
+  let introExpandida = false;
 
   // Calcula o maior tamanho de fonte que cabe na largura do título em no máximo 2 linhas.
   function ajustarTituloAlbum() {
@@ -67,6 +69,41 @@
     }
   }
 
+  // Verifica se a introdução passa de ~11 linhas e ativa o recolhimento com "See more".
+  function atualizarRecolhimentoIntro() {
+    const intro = document.getElementById("intro-bloco");
+    const corpo = document.getElementById("intro-corpo");
+    const btn = document.getElementById("btn-ver-mais");
+    if (!intro || !corpo || !btn) return;
+
+    const cs = getComputedStyle(corpo);
+    const lh = parseFloat(cs.lineHeight) || 28;
+    const limite = Math.round(lh * 11);
+
+    const estavaRecolhida = intro.classList.contains("recolhida");
+    intro.classList.remove("recolhida");
+    const alturaTotal = corpo.scrollHeight;
+
+    if (alturaTotal > limite + 28) {
+      btn.hidden = false;
+      if (!introExpandida) {
+        intro.classList.add("recolhida");
+        btn.textContent = "See more";
+        btn.setAttribute("aria-expanded", "false");
+      } else {
+        btn.textContent = "See less";
+        btn.setAttribute("aria-expanded", "true");
+      }
+    } else {
+      btn.hidden = true;
+      intro.classList.remove("recolhida");
+    }
+
+    if (estavaRecolhida && !introExpandida && alturaTotal > limite + 28) {
+      intro.classList.add("recolhida");
+    }
+  }
+
   (async () => {
     const id = new URLSearchParams(location.search).get("id");
     const albuns = await carregarAlbuns();
@@ -74,7 +111,7 @@
     const main = document.getElementById("conteudo");
 
     if (!a) {
-      main.innerHTML = '<p class="vazio">Álbum não encontrado.</p>';
+      main.innerHTML = '<p class="vazio">Album not found.</p>';
       return;
     }
 
@@ -95,28 +132,32 @@
               </a>`;
     }).join("");
 
-    // Ficha técnica: agrupa por grupo, na ordem em que os grupos aparecem
+    // Ficha técnica: nome/marca maior à esquerda, linha sutil e função à direita
     const grupos = {};
     (a.ficha || []).forEach(p => {
-      const g = (p.grupo || "Outros").trim();
+      const g = (p.grupo || "Other").trim();
       (grupos[g] = grupos[g] || []).push(p);
     });
     const ficha = Object.entries(grupos).map(([g, pessoas]) => `
       <div class="ficha-grupo">
         <h3>${esc(g)}</h3>
-        ${pessoas.map(p => `
+        ${pessoas.map(p => {
+          const funcoes = (p.funcoes || []).map(esc).join(" · ");
+          return `
           <div class="ficha-pessoa">
             <strong>${esc(p.nome)}</strong>
-            <span>${(p.funcoes || []).map(esc).join(" · ")}</span>
-          </div>`).join("")}
+            ${funcoes ? `<span class="ficha-sep" aria-hidden="true"></span><span>${funcoes}</span>` : ""}
+          </div>`;
+        }).join("")}
       </div>`).join("");
 
     const blocoGravadora = a.gravadora ? `
       <div class="ficha-grupo">
-        <h3>Lançamento</h3>
+        <h3>Release</h3>
         <div class="ficha-pessoa">
-          <strong>Gravadora</strong>
-          <span>${esc(a.gravadora)}</span>
+          <strong>${esc(a.gravadora)}</strong>
+          <span class="ficha-sep" aria-hidden="true"></span>
+          <span>Record Label</span>
         </div>
       </div>` : "";
 
@@ -137,31 +178,57 @@
                 </div>` : ""}
             </div>
           </div>
-          <div class="capa">${a.capa ? `<img src="${esc(a.capa)}" alt="Capa de ${esc(a.titulo)}">` : ""}</div>
+          <div class="capa">${a.capa ? `<img src="${esc(a.capa)}" alt="Cover of ${esc(a.titulo)}">` : ""}</div>
         </div>
 
-        ${a.intro ? `<div class="intro inline">${paragrafos(a.intro)}</div>` : ""}
+        ${a.intro ? `
+          <div class="intro inline" id="intro-bloco">
+            <div class="intro-corpo" id="intro-corpo">${paragrafos(a.intro)}</div>
+            <div class="intro-acoes">
+              <button type="button" class="btn-fantasma btn-ver-mais" id="btn-ver-mais" aria-expanded="false" hidden>See more</button>
+            </div>
+          </div>` : ""}
       </section>
 
       <section class="glass bloco">
-        <h2>Faixas</h2>
-        ${faixas || '<p class="vazio">Nenhuma faixa cadastrada ainda.</p>'}
+        <h2>Tracks</h2>
+        ${faixas || '<p class="vazio">No tracks added yet.</p>'}
       </section>
 
       ${(ficha || blocoGravadora) ? `
       <section class="glass bloco">
-        <h2>Ficha técnica</h2>
+        <h2>Credits</h2>
         ${ficha}
         ${blocoGravadora}
       </section>` : ""}`;
 
-    // Ajusta o título agora, após o carregamento das fontes e quando a tela redimensionar.
-    requestAnimationFrame(ajustarTituloAlbum);
-    if (document.fonts && document.fonts.ready) {
-      document.fonts.ready.then(ajustarTituloAlbum);
+    const introCorpo = document.getElementById("intro-corpo");
+    const btnVerMais = document.getElementById("btn-ver-mais");
+    if (introCorpo) {
+      diagramarMidiasTexto(introCorpo, atualizarRecolhimentoIntro);
     }
-    setTimeout(ajustarTituloAlbum, 350);
-    window.addEventListener("resize", ajustarTituloAlbum);
+    if (btnVerMais) {
+      btnVerMais.addEventListener("click", () => {
+        introExpandida = !introExpandida;
+        atualizarRecolhimentoIntro();
+        if (!introExpandida) {
+          const introBloco = document.getElementById("intro-bloco");
+          if (introBloco) introBloco.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        }
+      });
+    }
+
+    const recalcularLayout = () => {
+      ajustarTituloAlbum();
+      atualizarRecolhimentoIntro();
+    };
+
+    requestAnimationFrame(recalcularLayout);
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(recalcularLayout);
+    }
+    setTimeout(recalcularLayout, 350);
+    window.addEventListener("resize", recalcularLayout);
   })();
 </script>
 </body>

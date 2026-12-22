@@ -77,7 +77,7 @@
 
       <div class="campo-com-midia">
         <div class="campo-topo">
-          <span>Introdução: parágrafos separados por linha em branco. Use <b>**negrito**</b>, <i>*itálico*</i>, <code>&gt; citação</code>, <code>[link](https://...)</code> e <code>![legenda](imagens/foto.jpg)</code>.</span>
+          <span>Introdução: parágrafos separados por linha em branco. Use <b>**negrito**</b>, <i>*itálico*</i>, <code>&gt; citação</code>, <code>[link](https://...)</code> e <code>![legenda](imagens/foto.jpg)</code> (imagens verticais flutuam automaticamente ao lado do texto; você também pode forçar <code>|left</code>, <code>|right</code> ou <code>|center</code> na legenda).</span>
           <button type="button" class="btn-fantasma btn-mini" data-inserir-img="a-intro">+ Inserir imagem</button>
         </div>
         <textarea id="a-intro" rows="6"></textarea>
@@ -90,7 +90,7 @@
         <button class="btn-fantasma" id="add-pessoa">Adicionar pessoa</button>
       </div>
       <p class="ajuda" style="margin-bottom:14px">
-        Grupo é a categoria (ex.: Membros da banda, Equipe técnica, Produção). Funções são as contribuições, separadas por vírgula.
+        Grupo é a categoria (ex.: Band Members, Technical Crew, Production). Funções são as contribuições, separadas por vírgula.
         Você pode digitar qualquer grupo ou função, mesmo que não esteja na lista. A gravadora aparece automaticamente nesta seção.
       </p>
       <div id="ficha"></div>
@@ -99,7 +99,10 @@
     <section class="glass bloco">
       <div class="cabeca">
         <h2>Faixas</h2>
-        <button class="btn" id="add-faixa">Adicionar faixa</button>
+        <div class="linha-botoes">
+          <button type="button" class="btn-fantasma" id="toggle-todas-letras">Recolher todas as letras</button>
+          <button type="button" class="btn" id="add-faixa">Adicionar faixa</button>
+        </div>
       </div>
       <p class="ajuda" style="margin:8px 0 16px">
         Cole a letra no formato <code>[00:02.03] português | inglês</code>, uma linha por verso. Os tempos são lidos automaticamente.
@@ -107,6 +110,9 @@
         ou pressione <b>M</b> para marcar a primeira linha sem tempo no momento atual.
       </p>
       <div id="faixas"></div>
+      <div class="rodape-faixas">
+        <button type="button" class="btn" id="add-faixa-baixo">+ Adicionar faixa</button>
+      </div>
     </section>
   </div>
 

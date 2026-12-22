@@ -8,6 +8,7 @@ let sujo = false;        // há alterações não publicadas?
 let ctxFaixa = -1;       // faixa cujo vídeo está no painel
 let playerAdmin = null, ytPronto = false, videoPendente = null;
 let alvoMidia = null;    // textarea aguardando inserção de imagem ilustrativa
+let letrasRecolhidas = new Set(); // índices das faixas com a letra recolhida
 
 /* ---------- utilidades ---------- */
 function slug(s) {
@@ -138,6 +139,7 @@ function novoAlbum() {
     intro: "", ficha: [], faixas: []
   });
   atual = albuns.length - 1;
+  letrasRecolhidas.clear();
   marcarSujo();
   carregarForm();
   msg("Álbum criado. Preencha os dados e adicione as faixas.");
@@ -296,7 +298,7 @@ function renderFicha() {
     d.innerHTML = `
       <label>Grupo<input data-f="grupo" list="lista-grupos" value="${esc(p.grupo)}"></label>
       <label>Nome<input data-f="nome" value="${esc(p.nome)}"></label>
-      <label>Funções<input data-f="funcoes" list="lista-funcoes" value="${esc((p.funcoes || []).join(", "))}" placeholder="voz, violão"></label>
+      <label>Funções<input data-f="funcoes" list="lista-funcoes" value="${esc((p.funcoes || []).join(", "))}" placeholder="vocals, acoustic guitar"></label>
       <button class="btn-fantasma" data-acao="remover-pessoa">Remover</button>`;
     c.appendChild(d);
   });
@@ -307,7 +309,7 @@ $("add-pessoa").addEventListener("click", () => {
   const a = alb();
   if (!a) return;
   a.ficha = a.ficha || [];
-  const ultimo = a.ficha.length ? a.ficha[a.ficha.length - 1].grupo : "Membros da banda";
+  const ultimo = a.ficha.length ? a.ficha[a.ficha.length - 1].grupo : "Band Members";
   a.ficha.push({ grupo: ultimo, nome: "", funcoes: [] });
   marcarSujo();
   renderFicha();
@@ -338,26 +340,57 @@ $("ficha").addEventListener("click", e => {
 });
 
 /* ---------- faixas ---------- */
+function rotuloToggleLetra(recolhida, qtdLinhas) {
+  const info = qtdLinhas ? ` (${qtdLinhas} ${qtdLinhas === 1 ? "verso" : "versos"})` : "";
+  return (recolhida ? "Expandir letra" : "Recolher letra") + info;
+}
+
+function atualizarBotaoToggleTodas() {
+  const btn = $("toggle-todas-letras");
+  const a = alb();
+  const total = (a && a.faixas) ? a.faixas.length : 0;
+  if (!btn) return;
+  btn.hidden = total === 0;
+  const todasRecolhidas = total > 0 && letrasRecolhidas.size >= total;
+  btn.textContent = todasRecolhidas ? "Expandir todas as letras" : "Recolher todas as letras";
+}
+
 function renderFaixas() {
   const cont = $("faixas");
   cont.innerHTML = "";
   const a = alb();
   if (!a) return;
   (a.faixas || []).forEach((f, i) => {
+    const recolhida = letrasRecolhidas.has(i);
+    const qtd = (f.linhas || []).length;
     const d = document.createElement("div");
     d.className = "faixa-admin glass";
     d.dataset.f = i;
     d.innerHTML = `
+      <div class="faixa-admin-cabeca">
+        <strong>Faixa ${i + 1}${f.titulo ? " · " + esc(f.titulo) : ""}</strong>
+        <button type="button" class="btn-fantasma btn-mini" data-acao="toggle-letra">${rotuloToggleLetra(recolhida, qtd)}</button>
+      </div>
       <div class="grid-form">
         <label>Título da faixa<input data-c="titulo" value="${esc(f.titulo)}"></label>
         <label>Tradução do título (inglês)<input data-c="tituloTraduzido" value="${esc(f.tituloTraduzido || "")}" placeholder="Ex.: Brazil Tambourine"></label>
+        <label>Autores / Compositores<input data-c="autores" value="${esc(f.autores || "")}" placeholder="Ex.: Assis Valente"></label>
         <label>Duração (m:ss)<input data-c="duracao" value="${esc(f.duracao)}"></label>
         <label>Link ou ID do YouTube<input data-c="youtubeId" value="${esc(f.youtubeId)}"></label>
       </div>
-      <label class="largo">Letra (uma linha por verso)
-        <textarea data-c="letra" rows="8">${esc(textoLetra(f.linhas))}</textarea>
-      </label>
-      <div class="tempos" data-tempos></div>
+      <div class="campo-com-midia">
+        <div class="campo-topo">
+          <span>Introdução da faixa (aparece como 1º item em Footnotes, sem vínculo com a letra). Aceita <b>**negrito**</b>, <i>*itálico*</i>, <code>&gt; citação</code>, links e imagens.</span>
+          <button type="button" class="btn-fantasma btn-mini" data-acao="img-intro-faixa">+ Inserir imagem</button>
+        </div>
+        <textarea data-c="intro" rows="3" placeholder="Contexto geral sobre a música…">${esc(f.intro || "")}</textarea>
+      </div>
+      <div class="letra-colapsavel" data-letra-bloco ${recolhida ? "hidden" : ""}>
+        <label class="largo">Letra (uma linha por verso)
+          <textarea data-c="letra" rows="8">${esc(textoLetra(f.linhas))}</textarea>
+        </label>
+        <div class="tempos" data-tempos></div>
+      </div>
       <div class="campo-com-midia" style="margin-top:14px">
         <div class="campo-topo">
           <span>Notas de rodapé: uma por linha, no formato “número da linha | texto”. Aceita <code>![legenda](imagens/foto.jpg)</code>.</span>
@@ -366,12 +399,25 @@ function renderFaixas() {
         <textarea data-c="notas" rows="3">${esc(textoNotas(f))}</textarea>
       </div>
       <div class="linha-botoes">
-        <button class="btn-fantasma" data-acao="video">Carregar vídeo no painel</button>
-        <button class="btn-fantasma" data-acao="remover">Remover faixa</button>
+        <button type="button" class="btn-fantasma" data-acao="video">Carregar vídeo no painel</button>
+        <button type="button" class="btn-fantasma" data-acao="toggle-letra">${rotuloToggleLetra(recolhida, qtd)}</button>
+        <button type="button" class="btn-fantasma" data-acao="remover">Remover faixa</button>
       </div>`;
     cont.appendChild(d);
     renderTempos(d, f);
   });
+  atualizarBotaoToggleTodas();
+}
+
+function atualizarRotulosLetraFaixa(d, i, f) {
+  const recolhida = letrasRecolhidas.has(i);
+  const qtd = (f.linhas || []).length;
+  const bloco = d.querySelector("[data-letra-bloco]");
+  if (bloco) bloco.hidden = recolhida;
+  d.querySelectorAll("button[data-acao='toggle-letra']").forEach(b => {
+    b.textContent = rotuloToggleLetra(recolhida, qtd);
+  });
+  atualizarBotaoToggleTodas();
 }
 
 function textoNotas(f) {
@@ -397,8 +443,8 @@ function renderTempos(d, f) {
       <span>${k + 1}</span>
       <span class="txt">${esc(l.pt)}</span>
       <input data-t value="${l.t == null ? "" : fmtTempo(l.t)}" placeholder="00:00.00">
-      <button class="btn-fantasma" data-acao="marcar">marcar</button>
-      <button class="btn-fantasma" data-acao="ir" title="Ir para este tempo">▶</button>
+      <button type="button" class="btn-fantasma" data-acao="marcar">marcar</button>
+      <button type="button" class="btn-fantasma" data-acao="ir" title="Ir para este tempo">▶</button>
     </div>`).join("");
 }
 
@@ -413,6 +459,7 @@ function aplicarLetra(d, f, txt) {
   renderTempos(d, f);
   const semTempo = f.linhas.filter(l => l.t == null).length;
   atualizarTextoLetra(d, f);
+  atualizarRotulosLetraFaixa(d, parseInt(d.dataset.f, 10), f);
   marcarSujo();
   msg(semTempo ? `${f.linhas.length} linha(s) lidas. ${semTempo} sem tempo ainda.` : `${f.linhas.length} linha(s) lidas com tempo.`);
 }
@@ -433,7 +480,13 @@ $("faixas").addEventListener("change", e => {
     }
     if (c === "notas") f.notas = parseNotas(el.value);
     else if (c === "youtubeId") { f.youtubeId = idYouTube(el.value); el.value = f.youtubeId; }
-    else f[c] = el.value;
+    else {
+      f[c] = el.value;
+      if (c === "titulo") {
+        const cab = d.querySelector(".faixa-admin-cabeca strong");
+        if (cab) cab.textContent = `Faixa ${i + 1}${f.titulo ? " · " + f.titulo : ""}`;
+      }
+    }
     marcarSujo();
   } else if (el.hasAttribute("data-t")) {
     const k = parseInt(el.closest(".tempo-linha").dataset.k, 10);
@@ -477,14 +530,28 @@ $("faixas").addEventListener("click", e => {
   if (acao === "remover") {
     if (confirm("Remover esta faixa?")) {
       a.faixas.splice(i, 1);
+      // Ajusta índices recolhidos após remoção
+      const novoSet = new Set();
+      letrasRecolhidas.forEach(idx => {
+        if (idx < i) novoSet.add(idx);
+        else if (idx > i) novoSet.add(idx - 1);
+      });
+      letrasRecolhidas = novoSet;
       marcarSujo();
       renderFaixas();
     }
+  } else if (acao === "toggle-letra") {
+    if (letrasRecolhidas.has(i)) letrasRecolhidas.delete(i);
+    else letrasRecolhidas.add(i);
+    atualizarRotulosLetraFaixa(d, i, f);
   } else if (acao === "video") {
     carregarVideo(f.youtubeId, i);
   } else if (acao === "img-nota") {
     const ta = d.querySelector("textarea[data-c='notas']");
     if (ta) iniciarUploadMidia(ta, false);
+  } else if (acao === "img-intro-faixa") {
+    const ta = d.querySelector("textarea[data-c='intro']");
+    if (ta) iniciarUploadMidia(ta, true);
   } else if (acao === "marcar") {
     const linha = btn.closest(".tempo-linha");
     marcarLinha(f, parseInt(linha.dataset.k, 10), linha);
@@ -504,25 +571,63 @@ document.addEventListener("keydown", e => {
   const f = a.faixas[ctxFaixa];
   const k = (f.linhas || []).findIndex(l => l.t == null);
   if (k < 0) { msg("Todas as linhas desta faixa já têm tempo."); return; }
+  // Se a letra estiver recolhida, expande para visualizar a marcação
+  if (letrasRecolhidas.has(ctxFaixa)) {
+    letrasRecolhidas.delete(ctxFaixa);
+    const card = document.querySelector(`.faixa-admin[data-f="${ctxFaixa}"]`);
+    if (card) atualizarRotulosLetraFaixa(card, ctxFaixa, f);
+  }
   const linhaEl = document.querySelector(`.faixa-admin[data-f="${ctxFaixa}"] .tempo-linha[data-k="${k}"]`);
   if (!linhaEl) return;
   marcarLinha(f, k, linhaEl);
   linhaEl.scrollIntoView({ block: "center", behavior: "smooth" });
 });
 
-$("add-faixa").addEventListener("click", () => {
+function adicionarNovaFaixa(rolarAteEla = false) {
   const a = alb();
   if (!a) return;
   a.faixas = a.faixas || [];
-  a.faixas.push({ titulo: "Nova faixa", tituloTraduzido: "", duracao: "", youtubeId: "", linhas: [], notas: [] });
+  a.faixas.push({
+    titulo: "Nova faixa",
+    tituloTraduzido: "",
+    autores: "",
+    intro: "",
+    duracao: "",
+    youtubeId: "",
+    linhas: [],
+    notas: []
+  });
   marcarSujo();
   renderFaixas();
+  if (rolarAteEla) {
+    const ultima = document.querySelector(`.faixa-admin[data-f="${a.faixas.length - 1}"]`);
+    if (ultima) ultima.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+}
+
+$("add-faixa").addEventListener("click", () => adicionarNovaFaixa(true));
+$("add-faixa-baixo").addEventListener("click", () => adicionarNovaFaixa(true));
+
+$("toggle-todas-letras").addEventListener("click", () => {
+  const a = alb();
+  if (!a || !(a.faixas || []).length) return;
+  const total = a.faixas.length;
+  const recolherTodas = letrasRecolhidas.size < total;
+  letrasRecolhidas.clear();
+  if (recolherTodas) {
+    for (let i = 0; i < total; i++) letrasRecolhidas.add(i);
+  }
+  document.querySelectorAll("#faixas .faixa-admin").forEach(d => {
+    const i = parseInt(d.dataset.f, 10);
+    atualizarRotulosLetraFaixa(d, i, a.faixas[i]);
+  });
 });
 
 /* ---------- eventos gerais ---------- */
 $("seletor").addEventListener("change", e => {
   atual = parseInt(e.target.value, 10);
   ctxFaixa = -1;
+  letrasRecolhidas.clear();
   carregarForm();
 });
 
@@ -533,6 +638,7 @@ $("excluir").addEventListener("click", () => {
   if (!a || !confirm(`Excluir o álbum “${a.titulo}”? Ele some do site depois de publicar.`)) return;
   albuns.splice(atual, 1);
   atual = albuns.length ? 0 : -1;
+  letrasRecolhidas.clear();
   marcarSujo();
   carregarForm();
   msg("Álbum removido da lista. Clique em Salvar e publicar para confirmar.");
@@ -548,6 +654,7 @@ $("importar").addEventListener("change", e => {
       if (!Array.isArray(dados)) throw new Error("formato inválido");
       albuns = dados;
       atual = albuns.length ? 0 : -1;
+      letrasRecolhidas.clear();
       marcarSujo();
       carregarForm();
       msg(`${albuns.length} álbum(ns) importado(s). Clique em Salvar e publicar para aplicar.`);
@@ -572,6 +679,7 @@ $("recarregar").addEventListener("click", async () => {
   if (sujo && !confirm("Descartar as alterações que ainda não foram publicadas?")) return;
   albuns = await carregarAlbuns();
   atual = albuns.length ? 0 : -1;
+  letrasRecolhidas.clear();
   sujo = false;
   carregarForm();
   msg("Dados recarregados do site publicado.");

@@ -8,14 +8,14 @@ const FONTES_SUGERIDAS = [
 ];
 
 // Sugestões de grupo e função da ficha técnica. O admin aceita qualquer texto além destas.
-const GRUPOS_SUGERIDOS = ["Membros da banda", "Equipe técnica", "Produção", "Direção de arte", "Convidados"];
+const GRUPOS_SUGERIDOS = ["Band Members", "Technical Crew", "Production", "Art Direction", "Guest Musicians"];
 const FUNCOES_SUGERIDAS = [
-  "voz", "violão", "guitarra", "baixo", "bateria", "percussão", "teclado", "craviola",
-  "cavaquinho", "pandeiro", "letra", "composição", "arranjo", "produção", "gravação",
-  "mixagem", "masterização", "direção", "fotografia", "design"
+  "vocals", "acoustic guitar", "electric guitar", "bass", "drums", "percussion", "keyboards", "craviola",
+  "cavaquinho", "pandeiro", "lyrics", "songwriting", "arrangement", "production", "recording",
+  "mixing", "mastering", "art direction", "photography", "design"
 ];
 
-// Carrega Comfortaa (fonte padrão do site) e Outfit (fonte padrão dos títulos em negrito).
+// Carrega Comfortaa (fonte padrão do site) e Outfit (fonte padrão da marca e dos títulos em negrito).
 function carregarFontes() {
   if (document.getElementById("gf-padrao")) return;
   const link = document.createElement("link");
@@ -78,6 +78,19 @@ function urlImagemValida(url) {
   return /^(https?:\/\/|\/?imagens\/)[^\s"'<>]+$/i.test(u);
 }
 
+// Extrai alinhamento opcional no final da legenda: ![Legenda|left](url), |right, |center
+function parseLegendaAlinhamento(altBruto) {
+  const t = String(altBruto || "").trim();
+  const m = t.match(/^(.*?)\s*\|\s*(left|right|center|esquerda|direita|centro)$/i);
+  if (!m) return { legenda: t, alinhamento: "auto" };
+  const mapa = {
+    left: "left", esquerda: "left",
+    right: "right", direita: "right",
+    center: "center", centro: "center"
+  };
+  return { legenda: m[1].trim(), alinhamento: mapa[m[2].toLowerCase()] || "auto" };
+}
+
 // Aplica **negrito** e *itálico* em texto já escapado.
 function formatarEstilos(s) {
   s = s.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
@@ -99,7 +112,7 @@ function renderInline(txt) {
   // Imagens inline: ![legenda](url)
   s = s.replace(/!\[([^\]]*)\]\(([^\s)]+)\)/g, (match, alt, url) => {
     if (!urlImagemValida(url)) return match;
-    const legenda = alt.trim();
+    const { legenda } = parseLegendaAlinhamento(alt);
     return guardar(
       `<span class="midia-inline">` +
         `<img src="${url}" alt="${legenda}" loading="lazy" data-zoom>` +
@@ -121,7 +134,7 @@ function renderInline(txt) {
 }
 
 // Transforma um texto com parágrafos (linha em branco separa parágrafos) em HTML.
-// Suporta: imagens em bloco (![legenda](url)) e citações em bloco (> texto).
+// Suporta: imagens em bloco (![legenda](url) ou ![legenda|right](url)) e citações em bloco (> texto).
 function paragrafos(txt) {
   const blocos = String(txt || "").replace(/\r\n?/g, "\n").split(/\n\s*\n/);
   const html = [];
@@ -130,13 +143,17 @@ function paragrafos(txt) {
     const b = bruto.trim();
     if (!b) continue;
 
-    // Parágrafo composto apenas por uma imagem vira figura em destaque
+    // Parágrafo composto apenas por uma imagem vira figura
     const mImg = b.match(/^!\[([^\]]*)\]\(([^\s)]+)\)$/);
     if (mImg && urlImagemValida(mImg[2])) {
-      const alt = esc(mImg[1].trim());
+      const { legenda, alinhamento } = parseLegendaAlinhamento(mImg[1]);
+      const alt = esc(legenda);
       const url = esc(mImg[2].trim());
+      const clsExtra =
+        alinhamento === "right" ? " flutuar-dir" :
+        alinhamento === "left" ? " flutuar-esq" : "";
       html.push(
-        `<figure class="midia-bloco">` +
+        `<figure class="midia-bloco${clsExtra}" data-align="${alinhamento}">` +
           `<img src="${url}" alt="${alt}" loading="lazy" data-zoom>` +
           (alt ? `<figcaption>${alt}</figcaption>` : "") +
         `</figure>`
@@ -172,6 +189,36 @@ function paragrafos(txt) {
   }
 
   return html.join("");
+}
+
+// Diagrama automaticamente imagens verticais ou quase quadradas ao lado do texto (alternando direita/esquerda).
+function diagramarMidiasTexto(container, aoAtualizar) {
+  if (!container) return;
+  const figuras = [...container.querySelectorAll("figure.midia-bloco")];
+  let contadorAuto = 0;
+
+  figuras.forEach(fig => {
+    const align = fig.dataset.align || "auto";
+    const img = fig.querySelector("img");
+    if (!img) return;
+
+    const aplicar = () => {
+      if (align === "auto" && img.naturalWidth && img.naturalHeight) {
+        const proporcao = img.naturalWidth / img.naturalHeight;
+        // Imagens verticais ou quase quadradas (<= 1.15) flutuam para o lado para o texto preencher o espaço
+        if (proporcao <= 1.15) {
+          const lado = (contadorAuto % 2 === 0) ? "flutuar-dir" : "flutuar-esq";
+          contadorAuto++;
+          fig.classList.remove("flutuar-dir", "flutuar-esq");
+          fig.classList.add(lado);
+        }
+      }
+      if (typeof aoAtualizar === "function") aoAtualizar();
+    };
+
+    if (img.complete && img.naturalWidth) aplicar();
+    else img.addEventListener("load", aplicar, { once: true });
+  });
 }
 
 // Lightbox simples para ampliar imagens ilustrativas ao clicar.

@@ -62,6 +62,7 @@ em{font-style:italic}
 
 /* citações em bloco (> texto) */
 .inline blockquote{
+  display:flow-root;
   margin:20px 0;
   padding:14px 20px;
   border-left:3px solid var(--acc);
@@ -97,6 +98,33 @@ em{font-style:italic}
   color:var(--texto-suave);
   line-height:1.45;
 }
+
+/* diagramação lateral para imagens verticais/quadradas na introdução */
+.intro .midia-bloco.flutuar-dir{
+  float:right;
+  width:min(40%,330px);
+  margin:6px 0 18px 28px;
+  text-align:left;
+}
+.intro .midia-bloco.flutuar-esq{
+  float:left;
+  width:min(40%,330px);
+  margin:6px 28px 18px 0;
+  text-align:left;
+}
+.intro .midia-bloco.flutuar-dir img,
+.intro .midia-bloco.flutuar-esq img{
+  width:100%;
+  max-height:440px;
+  object-fit:cover;
+  margin:0;
+}
+.intro .midia-bloco.flutuar-dir figcaption,
+.intro .midia-bloco.flutuar-esq figcaption{
+  text-align:left;
+  font-size:12px;
+}
+
 .midia-inline{
   display:block;
   margin:12px 0 4px;
@@ -148,7 +176,13 @@ em{font-style:italic}
   background:rgba(255,255,255,.04);
   border-bottom:1px solid rgba(255,255,255,.08);
 }
-.marca{font-weight:300;font-size:19px;letter-spacing:.08em}
+.marca{
+  font-family:"Outfit",system-ui,sans-serif;
+  font-weight:700;
+  font-size:20px;
+  text-transform:uppercase;
+  letter-spacing:.09em;
+}
 main{
   flex:1;
   width:100%;
@@ -207,7 +241,7 @@ main{
 }
 .card-album p{margin:0;color:var(--texto-suave);font-size:13px}
 
-/* página do álbum: capa à direita, título grande + faixa do artista + origem/ano à esquerda, texto abaixo em largura total */
+/* página do álbum: capa à direita, título grande + faixa do artista + origem/ano à esquerda, texto recolhível abaixo */
 .album{padding:32px 34px;margin-bottom:22px}
 .album-topo{
   display:grid;
@@ -275,6 +309,30 @@ main{
   font-size:15.5px;
   line-height:1.8;
 }
+.intro-corpo{
+  display:flow-root;
+}
+.intro-corpo p:last-child{margin-bottom:0}
+.intro.recolhida .intro-corpo{
+  max-height:calc(1.8em * 11);
+  overflow:hidden;
+  -webkit-mask-image:linear-gradient(to bottom,#000 72%,transparent 100%);
+  mask-image:linear-gradient(to bottom,#000 72%,transparent 100%);
+}
+.intro-acoes{
+  display:flex;
+  justify-content:center;
+  margin-top:18px;
+}
+.intro-acoes:has(.btn-ver-mais[hidden]){display:none}
+.btn-ver-mais{
+  padding:8px 22px;
+  font-size:12.5px;
+  letter-spacing:.04em;
+  color:var(--acc);
+  border-color:rgba(255,255,255,.2);
+}
+
 .bloco{padding:24px 28px;margin-bottom:22px}
 .faixa{
   display:flex;justify-content:space-between;align-items:center;gap:12px;
@@ -284,11 +342,33 @@ main{
 .faixa.fora{opacity:.45;pointer-events:none}
 .faixa small{color:var(--texto-suave);font-variant-numeric:tabular-nums}
 
-/* ficha técnica */
-.ficha-grupo{margin-bottom:18px}
+/* ficha técnica: nome/marca maior à esquerda, traço sutil, função à direita */
+.ficha-grupo{margin-bottom:20px}
 .ficha-grupo:last-child{margin-bottom:0}
-.ficha-pessoa{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.07)}
-.ficha-pessoa span{color:var(--texto-suave);font-size:13.5px;text-align:right}
+.ficha-pessoa{
+  display:flex;
+  align-items:center;
+  gap:14px;
+  padding:9px 0;
+  border-bottom:1px solid rgba(255,255,255,.06);
+}
+.ficha-pessoa strong{
+  font-size:15.5px;
+  font-weight:600;
+  color:var(--texto);
+  flex-shrink:0;
+}
+.ficha-sep{
+  flex:1;
+  height:1px;
+  background:rgba(255,255,255,.16);
+  min-width:18px;
+}
+.ficha-pessoa span:last-child{
+  color:var(--texto-suave);
+  font-size:13px;
+  text-align:right;
+}
 
 /* cabeçalho destacado da página da faixa */
 .cabecalho-faixa{
@@ -407,6 +487,27 @@ main{
 .par.ativa .en{color:rgba(255,255,255,.86)}
 .par.ativa .num-verso{color:var(--acc);opacity:.72}
 
+/* autores ao fim da letra */
+.letra-autores{
+  margin:18px 10px 6px 32px;
+  padding-top:14px;
+  border-top:1px solid rgba(255,255,255,.1);
+  display:flex;
+  flex-direction:column;
+  gap:4px;
+}
+.autores-rot{
+  font-size:10.5px;
+  text-transform:uppercase;
+  letter-spacing:.08em;
+  color:var(--texto-suave);
+}
+.autores-nomes{
+  font-size:14px;
+  font-weight:500;
+  color:var(--acc);
+}
+
 /* notas de rodapé: cabeçalho com controle em cápsula glass + cards em pilha */
 .notas-topo{
   display:flex;
@@ -510,6 +611,17 @@ main{
   transition:background .45s ease,border-color .45s ease;
 }
 .nota b{color:var(--acc);margin-right:7px;font-family:var(--fonte-titulo)}
+.nota-tag{
+  display:inline-block;
+  font-family:var(--fonte-titulo);
+  font-size:10.5px;
+  font-weight:700;
+  text-transform:uppercase;
+  letter-spacing:.08em;
+  color:var(--acc);
+  margin-bottom:6px;
+}
+.nota-corpo p:last-child{margin-bottom:0}
 
 .nota-wrap.ativa{
   grid-template-rows:1fr;
@@ -574,6 +686,25 @@ main{
 .linha-botoes{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .cabeca{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
 .faixa-admin{padding:18px;margin-bottom:16px}
+.faixa-admin-cabeca{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  flex-wrap:wrap;
+  margin-bottom:14px;
+  padding-bottom:10px;
+  border-bottom:1px solid rgba(255,255,255,.08);
+}
+.faixa-admin-cabeca strong{
+  font-size:14.5px;
+  color:var(--texto);
+}
+.rodape-faixas{
+  display:flex;
+  justify-content:flex-end;
+  margin-top:10px;
+}
 .tempo-linha{
   display:grid;grid-template-columns:30px 1fr 118px auto auto;gap:8px;align-items:center;
   padding:6px 0;border-bottom:1px solid rgba(255,255,255,.07);font-size:13.5px;
@@ -592,6 +723,15 @@ main{
   .album{padding:22px 20px}
   .album-topo{grid-template-columns:1fr;gap:22px}
   .album-topo .capa{order:-1;max-width:280px;width:100%;margin:0 auto}
+  .intro .midia-bloco.flutuar-dir,
+  .intro .midia-bloco.flutuar-esq{
+    float:none;
+    width:100%;
+    margin:20px auto;
+    text-align:center;
+  }
+  .intro .midia-bloco.flutuar-dir figcaption,
+  .intro .midia-bloco.flutuar-esq figcaption{text-align:center}
   .cabecalho-faixa{align-items:flex-start}
   .janela-faixa{grid-template-columns:1fr;grid-template-rows:auto;height:auto;min-height:0}
   .letra{grid-row:auto;max-height:60vh}

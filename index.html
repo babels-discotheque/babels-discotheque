@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="pt-BR">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -13,7 +13,7 @@
 
 <main>
   <div id="grade" class="grade"></div>
-  <p id="vazio" class="vazio" hidden>Nenhum álbum cadastrado ainda.</p>
+  <p id="vazio" class="vazio" hidden>No albums added yet.</p>
 </main>
 
 <footer class="rodape">
@@ -36,7 +36,7 @@
       el.href = "album.html?id=" + encodeURIComponent(a.id);
       el.className = "card-album glass";
       el.innerHTML = `
-        <div class="capa">${a.capa ? `<img src="${esc(a.capa)}" alt="Capa de ${esc(a.titulo)}">` : ""}</div>
+        <div class="capa">${a.capa ? `<img src="${esc(a.capa)}" alt="Cover of ${esc(a.titulo)}">` : ""}</div>
         <h2>${esc(a.titulo)}</h2>
         <p>${esc(a.artista || "")}${a.ano ? " · " + esc(a.ano) : ""}</p>`;
       grade.appendChild(el);

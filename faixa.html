@@ -1,14 +1,14 @@
 <!doctype html>
-<html lang="pt-BR">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Faixa · Babel's Discotheque</title>
+<title>Track · Babel's Discotheque</title>
 <link rel="stylesheet" href="css/estilo.css">
 </head>
 <body>
 <header class="topo">
-  <a id="voltar" href="index.html" class="btn-fantasma">← Álbum</a>
+  <a id="voltar" href="index.html" class="btn-fantasma">← Album</a>
   <a href="index.html" class="marca">Babel's Discotheque</a>
 </header>
 
@@ -18,16 +18,17 @@
       <h1 id="titulo-faixa" class="titulo-faixa-destaque"></h1>
       <p id="subtitulo-faixa" class="subtitulo-faixa" hidden></p>
     </div>
-    <nav class="nav-faixas" aria-label="Navegação entre faixas">
-      <a id="btn-anterior" class="btn-fantasma btn-nav" href="#">← Anterior</a>
-      <a id="btn-proxima" class="btn-fantasma btn-nav" href="#">Próxima →</a>
+    <nav class="nav-faixas" aria-label="Track navigation">
+      <a id="btn-anterior" class="btn-fantasma btn-nav" href="#">← Previous</a>
+      <a id="btn-proxima" class="btn-fantasma btn-nav" href="#">Next →</a>
     </nav>
   </div>
 
   <div class="janela-faixa">
     <section class="quad glass letra inline" id="letra">
-      <p class="rot">Letra</p>
+      <p class="rot">Lyrics</p>
       <div id="blocos"></div>
+      <div id="autores-faixa" class="letra-autores" hidden></div>
     </section>
 
     <section class="quad glass player">
@@ -36,15 +37,15 @@
 
     <section class="quad glass inline" id="notas">
       <div class="notas-topo">
-        <p class="rot" style="margin:0">Notas de rodapé</p>
-        <label class="switch-ctl" title="Rolagem automática da letra">
-          <span class="switch-texto">Rolagem automática</span>
+        <p class="rot" style="margin:0">Footnotes</p>
+        <label class="switch-ctl" title="Auto-scroll lyrics">
+          <span class="switch-texto">Auto-scroll</span>
           <input type="checkbox" id="auto" checked>
           <span class="switch-trilha" aria-hidden="true"></span>
         </label>
       </div>
       <div id="lista-notas" class="pilha-notas"></div>
-      <p class="vazio-n" id="sem-nota">Nenhuma nota neste trecho.</p>
+      <p class="vazio-n" id="sem-nota">No notes for this section.</p>
     </section>
   </div>
 </main>
@@ -60,9 +61,9 @@
   carregarFontes();
   ativarLightbox();
 
-  const NOTA_DURACAO = 18; // segundos em foco antes de descansar suavemente
+  const NOTA_DURACAO = 18; // seconds in focus before gently fading
   let faixa = null, albumAtual = null, indiceAtual = -1, player = null, timer = null;
-  let ultimaAtiva = -1, notasPreparadas = [];
+  let ultimaAtiva = -1, notasPreparadas = [], temIntroFaixa = false;
   let ultimoEstadoNotas = "";
 
   function faixaPronta(f) {
@@ -77,7 +78,7 @@
     faixa = albumAtual && albumAtual.faixas && albumAtual.faixas[indiceAtual];
 
     if (!albumAtual || !faixaPronta(faixa)) {
-      document.querySelector("main").innerHTML = '<p class="vazio">Faixa não encontrada.</p>';
+      document.querySelector("main").innerHTML = '<p class="vazio">Track not found.</p>';
       return;
     }
 
@@ -153,11 +154,38 @@
       d.onclick = () => { if (player && l.t != null) player.seekTo(l.t, true); };
       blocos.appendChild(d);
     });
+
+    const autores = (faixa.autores || "").trim();
+    const boxAutores = document.getElementById("autores-faixa");
+    if (autores) {
+      boxAutores.innerHTML =
+        `<span class="autores-rot">Written by</span>` +
+        `<span class="autores-nomes">${esc(autores)}</span>`;
+      boxAutores.hidden = false;
+    }
   }
 
-  // Notas em pilha: a nota atual fica em destaque e a imediatamente anterior permanece acima, esmaecida.
+  // Notas em pilha: introdução da faixa (se houver) fica sempre como 1º item; notas da letra sincronizam abaixo.
   function montarNotas() {
     const lista = document.getElementById("lista-notas");
+    const introTexto = (faixa.intro || "").trim();
+    temIntroFaixa = Boolean(introTexto);
+
+    if (temIntroFaixa) {
+      const wrapIntro = document.createElement("div");
+      wrapIntro.className = "nota-wrap nota-intro-wrap ativa";
+      wrapIntro.id = "nota-intro";
+      wrapIntro.innerHTML =
+        `<div class="nota-inner">` +
+          `<div class="nota nota-intro">` +
+            `<span class="nota-tag">About this track</span>` +
+            `<div class="nota-corpo">${paragrafos(introTexto)}</div>` +
+          `</div>` +
+        `</div>`;
+      lista.appendChild(wrapIntro);
+      document.getElementById("sem-nota").classList.add("oculto");
+    }
+
     notasPreparadas = (faixa.notas || [])
       .filter(n => faixa.linhas[n.linha] && faixa.linhas[n.linha].t != null)
       .map(n => ({ texto: n.texto, _t: faixa.linhas[n.linha].t }))
@@ -165,7 +193,7 @@
 
     notasPreparadas.forEach((n, i) => {
       const wrap = document.createElement("div");
-      wrap.className = "nota-wrap";
+      wrap.className = "nota-wrap nota-verso-wrap";
       wrap.innerHTML = `<div class="nota-inner"><div class="nota"><b>${i + 1}</b>${renderInline(n.texto)}</div></div>`;
       lista.appendChild(wrap);
     });
@@ -210,7 +238,7 @@
       }
     }
 
-    // Notas de rodapé: nota atual em foco + nota anterior logo acima esmaecida
+    // Notas de rodapé: introdução como primeiro item + nota atual em foco + nota anterior esmaecida
     let idxAtual = -1;
     for (let i = 0; i < notasPreparadas.length; i++) {
       if (notasPreparadas[i]._t <= t) idxAtual = i;
@@ -221,19 +249,42 @@
     const estado = `${idxAtual}:${descansando ? 1 : 0}`;
     if (estado !== ultimoEstadoNotas) {
       ultimoEstadoNotas = estado;
-      const wraps = document.querySelectorAll("#lista-notas .nota-wrap");
+
+      const wrapIntro = document.getElementById("nota-intro");
+      if (wrapIntro) {
+        wrapIntro.classList.remove("ativa", "anterior");
+        if (idxAtual < 0) wrapIntro.classList.add("ativa");
+        else wrapIntro.classList.add("anterior");
+      }
+
+      const wraps = document.querySelectorAll("#lista-notas .nota-verso-wrap");
+      let alvoAtivo = null;
       wraps.forEach((w, i) => {
         w.classList.remove("ativa", "anterior");
         if (idxAtual < 0) return;
         if (!descansando) {
-          if (i === idxAtual) w.classList.add("ativa");
-          else if (i === idxAtual - 1) w.classList.add("anterior");
+          if (i === idxAtual) {
+            w.classList.add("ativa");
+            alvoAtivo = w;
+          } else if (i === idxAtual - 1) {
+            w.classList.add("anterior");
+          }
         } else {
           if (i === idxAtual) w.classList.add("anterior");
         }
       });
+
       const semNota = document.getElementById("sem-nota");
-      semNota.classList.toggle("oculto", idxAtual >= 0);
+      semNota.classList.toggle("oculto", temIntroFaixa || idxAtual >= 0);
+
+      // Mantém a nota ativa visível dentro da caixa de notas sem mover a rolagem da página inteira
+      if (alvoAtivo) {
+        const box = document.getElementById("notas");
+        setTimeout(() => {
+          const top = alvoAtivo.offsetTop - 20;
+          box.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
+        }, 120);
+      }
     }
   }
 </script>
