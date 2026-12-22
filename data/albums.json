@@ -307,44 +307,40 @@
         ],
         "notas": [
           {
-            "linha": 3,
-            "texto": "**Penha** is a neighborhood and also the **Church of Our Lady of Penha**, located in the north zone of **Rio de Janeiro city**. The ‘Patroness’ is **Our Lady of Peñafrancia**, one of the many titles of Saint Mary, which originates from the province of **Salamanca**, Spain.  ![Basilica Sanctuary of Our Lady of Penha de França, located in Rio de Janeiro, Brazil.](imagens/acabou-chorare-midia-1797908928249.jpg)"
+            "linha": 1,
+            "texto": "[**Church of Our Lady of Penha**](https://en.wikipedia.org/wiki/Igreja_de_Nossa_Senhora_da_Penha), a 15th-century Catholic sanctuary located in the north zone of **Rio de Janeiro**. Built on top of a rock, it's famous for its **382-step staircase** where many the faithful fulfill religious vows by climbing it on foot or on their knees."
           },
           {
-            "linha": 5,
-            "texto": "**Vintém Hill** and **Pindura Saia**, currently known as Vigário Hill, are both geographic elevations in which communities are located in Rio de Janeiro city."
+            "linha": 2,
+            "texto": "**Vintém Hill** and **Pindura Saia**, currently known as **Vigário Hill**, are both geographic elevations in which communities are located in Rio de Janeiro."
+          },
+          {
+            "linha": 3,
+            "texto": "[**Uncle Sam**](https://en.wikipedia.org/wiki/Uncle_Sam) is a common national personification of the **United States of America**. The character's origins date back to the [**War of 1812**](https://en.wikipedia.org/wiki/War_of_1812), but only gained notoriety through the recruitment propaganda during [**World War I**](https://en.wikipedia.org/wiki/World_War_I)."
+          },
+          {
+            "linha": 4,
+            "texto": "*‘Batucada’*, originally, means the gathering of percussions for the performance of services in Afro-Brazilian religions, like [**Candomblé**](https://en.wikipedia.org/wiki/Candombl%C3%A9) and [**Umbanda**](https://en.wikipedia.org/wiki/Umbanda). However, over time, the word became synonymous with group of drums, or simply percussion. So, for better understanding, from now on the term will be adapted as ‘drumming’."
           },
           {
             "linha": 6,
-            "texto": "**Uncle Sam** is a common national personification of the **United States of America**, whether its government or the country itself."
+            "texto": "[**Cuscuz**](https://pt.wikipedia.org/wiki/Cuscuz)  (or couscous)  is a Afro-Brazilian dish made of small steamed granules of semolina, often served with meat or vegetable sauce. [**Acarajé**](https://pt.wikipedia.org/wiki/Acaraj%C3%A9) and [**abará**](https://pt.wikipedia.org/wiki/Abar%C3%A1)  are both a tradicional Bahian bean dumpling, also of African origin; the difference is that acarajé is fried, while abará is boiled."
           },
           {
             "linha": 7,
-            "texto": "*Samba* is a traditional Brazilian music genre originated in the **Afro-Brazilian** communities and a broad term for many of the rhythms that compose the **MPB** (Brazilian Popular Music). *Samba*, in Portuguese, is also used as a verb to describe dancing to this musical genre."
+            "texto": "The **seat of government** of the **United States of America** and **official residence** of the president."
           },
           {
-            "linha": 9,
-            "texto": "*‘Batucada’*, originally, means the gathering of percussions for the performance of services in Afro-Brazilian religions, like **Candomblé** and **Umbanda**. However, over time, the word became synonymous with group of drums, or simply percussion. So, for better understanding, from now on the term will be adapted as ‘drumming’."
-          },
-          {
-            "linha": 12,
-            "texto": "[Inserir aqui a sua nota original nº 6 sobre *molho da baiana*, *cuscuz*, *acarajé* e *abará*]"
-          },
-          {
-            "linha": 13,
-            "texto": "The **official residence** and workplace of the president of the United States of America."
-          },
-          {
-            "linha": 14,
+            "linha": 7,
             "texto": "*‘Ioiô’* (masculine) and *‘Iaiá’* (feminine) was a **form of addressing** used by enslaved black people to refer to the slave owner’s children during the Brazilian colonial and imperial period. However, in the 20th century Bahia, the term evolved to become synonymous with something authentic, referring here to a genuinely Brazilian — or Bahian — drumming."
           },
           {
-            "linha": 16,
-            "texto": "*‘Terreiro’* is how the temples of Afro-Brazilian religions are known."
+            "linha": 9,
+            "texto": "***‘Terreiro’*** is how the temples of Afro-Brazilian religions are known."
           },
           {
-            "linha": 21,
-            "texto": "*“Pastorinhas”* is how female dancers are called in *Pastoril*, a traditional folkloric expression from Brazil's northeast that originated as a Christmas festival, staging with music and dance the shepherds' journey to Bethlehem to celebrate Jesus' birth. Over time, *Pastoril* has evolved into an artistic genre that explores broader themes beyond the religious one."
+            "linha": 13,
+            "texto": "*“Pastorinhas”* is how female dancers are called in [***Pastoril***](https://pt.wikipedia.org/wiki/Pastoril_%28m%C3%BAsica_e_dan%C3%A7a_dram%C3%A1tica%29), a traditional folkloric expression from Brazil's northeast that originated as a Christmas festival, staging with music and dance the shepherds' journey to Bethlehem to celebrate Jesus Christ's birth. Over time, *Pastoril* has evolved into an artistic genre that explores broader themes beyond the religious."
           }
         ]
       }
