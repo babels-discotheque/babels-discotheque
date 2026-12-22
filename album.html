@@ -17,6 +17,51 @@
 <script src="js/comum.js"></script>
 <script>
   carregarFontes();
+  ativarLightbox();
+
+  // Calcula o maior tamanho de fonte que cabe na largura do título em no máximo 2 linhas.
+  function ajustarTituloAlbum() {
+    const el = document.getElementById("titulo-album");
+    if (!el) return;
+    const largura = el.parentElement ? el.parentElement.clientWidth : el.clientWidth;
+    if (!largura) return;
+
+    const capa = document.querySelector(".album-topo .capa");
+    const alturaCapa = capa ? capa.getBoundingClientRect().height : 320;
+    const isMobile = window.innerWidth <= 760;
+    const maxFont = isMobile ? 64 : 136;
+    const minFont = 22;
+    const maxAltura = isMobile ? 150 : Math.max(150, Math.min(230, alturaCapa * 0.66));
+
+    el.style.overflowWrap = "normal";
+    el.style.wordBreak = "normal";
+
+    let lo = minFont, hi = maxFont, melhor = minFont;
+    for (let step = 0; step < 14; step++) {
+      const mid = (lo + hi) / 2;
+      el.style.fontSize = mid + "px";
+      const rect = el.getBoundingClientRect();
+      const cs = getComputedStyle(el);
+      const lh = parseFloat(cs.lineHeight) || (mid * 0.96);
+      const linhas = Math.round(rect.height / lh);
+      const cabeLargura = el.scrollWidth <= largura + 1.5;
+      const cabeLinhas = linhas <= 2;
+      const cabeAltura = rect.height <= maxAltura + 2;
+
+      if (cabeLargura && cabeLinhas && cabeAltura) {
+        melhor = mid;
+        lo = mid;
+      } else {
+        hi = mid;
+      }
+    }
+
+    el.style.fontSize = Math.floor(melhor) + "px";
+    if (el.scrollWidth > largura + 1.5) {
+      el.style.overflowWrap = "break-word";
+    }
+  }
+
   (async () => {
     const id = new URLSearchParams(location.search).get("id");
     const albuns = await carregarAlbuns();
@@ -31,9 +76,9 @@
     aplicarTema(a);
     document.title = a.titulo + " · Babel's Discotheque";
 
-    // Linha de dados: artista · ano · gravadora · cidade, país
+    // Origem: cidade, país + linha + ano (gravadora vai para informações técnicas)
     const local = [a.cidade, a.pais].filter(Boolean).join(", ");
-    const meta = [a.artista, a.ano, a.gravadora, local].filter(Boolean).map(esc).join(" · ");
+    const temLinhaOrigem = Boolean(local && a.ano);
 
     // Faixas
     const faixas = (a.faixas || []).map((f, i) => {
@@ -61,14 +106,36 @@
           </div>`).join("")}
       </div>`).join("");
 
+    const blocoGravadora = a.gravadora ? `
+      <div class="ficha-grupo">
+        <h3>Lançamento</h3>
+        <div class="ficha-pessoa">
+          <strong>Gravadora</strong>
+          <span>${esc(a.gravadora)}</span>
+        </div>
+      </div>` : "";
+
     main.innerHTML = `
       <section class="album glass">
-        <div class="capa">${a.capa ? `<img src="${esc(a.capa)}" alt="Capa de ${esc(a.titulo)}">` : ""}</div>
-        <div>
-          <h1>${esc(a.titulo)}</h1>
-          <p class="meta">${meta}</p>
-          <div class="intro inline">${paragrafos(a.intro)}</div>
+        <div class="album-topo">
+          <div class="album-info">
+            <div class="album-titulo-wrap">
+              <h1 id="titulo-album" class="album-titulo">${esc(a.titulo)}</h1>
+            </div>
+            <div class="album-rodape-info">
+              ${a.artista ? `<div class="artista-faixa">${esc(a.artista)}</div>` : ""}
+              ${(local || a.ano) ? `
+                <div class="album-origem">
+                  ${local ? `<span class="origem-local">${esc(local)}</span>` : ""}
+                  ${temLinhaOrigem ? `<span class="origem-linha" aria-hidden="true"></span>` : ""}
+                  ${a.ano ? `<span class="origem-ano">${esc(a.ano)}</span>` : ""}
+                </div>` : ""}
+            </div>
+          </div>
+          <div class="capa">${a.capa ? `<img src="${esc(a.capa)}" alt="Capa de ${esc(a.titulo)}">` : ""}</div>
         </div>
+
+        ${a.intro ? `<div class="intro inline">${paragrafos(a.intro)}</div>` : ""}
       </section>
 
       <section class="glass bloco">
@@ -76,10 +143,11 @@
         ${faixas || '<p class="vazio">Nenhuma faixa cadastrada ainda.</p>'}
       </section>
 
-      ${ficha ? `
+      ${(ficha || blocoGravadora) ? `
       <section class="glass bloco">
         <h2>Ficha técnica</h2>
         ${ficha}
+        ${blocoGravadora}
       </section>` : ""}
 
       ${a.notasTecnicas ? `
@@ -87,6 +155,14 @@
         <h2>Notas técnicas</h2>
         ${paragrafos(a.notasTecnicas)}
       </section>` : ""}`;
+
+    // Ajusta o título agora, após o carregamento das fontes e quando a tela redimensionar.
+    requestAnimationFrame(ajustarTituloAlbum);
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(ajustarTituloAlbum);
+    }
+    setTimeout(ajustarTituloAlbum, 350);
+    window.addEventListener("resize", ajustarTituloAlbum);
   })();
 </script>
 </body>

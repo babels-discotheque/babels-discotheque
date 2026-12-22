@@ -9,10 +9,21 @@
 <body>
 <header class="topo">
   <a id="voltar" href="index.html" class="btn-fantasma">← Álbum</a>
-  <span id="titulo-faixa" style="font-family:var(--fonte-titulo);color:var(--acc);font-weight:600"></span>
+  <a href="index.html" class="marca">Babel's Discotheque</a>
 </header>
 
 <main>
+  <div class="cabecalho-faixa" id="cabecalho-faixa" hidden>
+    <div class="faixa-identidade">
+      <h1 id="titulo-faixa" class="titulo-faixa-destaque"></h1>
+      <p id="subtitulo-faixa" class="subtitulo-faixa"></p>
+    </div>
+    <nav class="nav-faixas" aria-label="Navegação entre faixas">
+      <a id="btn-anterior" class="btn-fantasma btn-nav" href="#">← Anterior</a>
+      <a id="btn-proxima" class="btn-fantasma btn-nav" href="#">Próxima →</a>
+    </nav>
+  </div>
+
   <div class="janela-faixa">
     <section class="quad glass letra inline" id="letra">
       <p class="rot">Letra</p>
@@ -24,9 +35,15 @@
     </section>
 
     <section class="quad glass inline" id="notas">
-      <p class="rot">Notas de rodapé</p>
-      <label class="ctl"><input type="checkbox" id="auto" checked> rolagem automática</label>
-      <div id="lista-notas"></div>
+      <div class="notas-topo">
+        <p class="rot" style="margin:0">Notas de rodapé</p>
+        <label class="switch-ctl" title="Rolagem automática da letra">
+          <span class="switch-texto">Rolagem automática</span>
+          <input type="checkbox" id="auto" checked>
+          <span class="switch-trilha" aria-hidden="true"></span>
+        </label>
+      </div>
+      <div id="lista-notas" class="pilha-notas"></div>
       <p class="vazio-n" id="sem-nota">Nenhuma nota neste trecho.</p>
     </section>
   </div>
@@ -36,18 +53,25 @@
 <script src="https://www.youtube.com/iframe_api"></script>
 <script>
   carregarFontes();
+  ativarLightbox();
 
-  const NOTA_DURACAO = 15; // segundos que a nota fica na tela, ou até a próxima nota
-  let faixa = null, albumAtual = null, player = null, timer = null;
+  const NOTA_DURACAO = 18; // segundos em foco antes de descansar suavemente
+  let faixa = null, albumAtual = null, indiceAtual = -1, player = null, timer = null;
   let ultimaAtiva = -1, notasPreparadas = [];
+  let ultimoEstadoNotas = "";
+
+  function faixaPronta(f) {
+    return Boolean(f && f.youtubeId && f.linhas && f.linhas.length);
+  }
 
   (async () => {
     const p = new URLSearchParams(location.search);
     const albuns = await carregarAlbuns();
     albumAtual = albuns.find(x => x.id === p.get("album"));
-    faixa = albumAtual && albumAtual.faixas && albumAtual.faixas[parseInt(p.get("faixa"), 10)];
+    indiceAtual = parseInt(p.get("faixa"), 10);
+    faixa = albumAtual && albumAtual.faixas && albumAtual.faixas[indiceAtual];
 
-    if (!albumAtual || !faixa || !faixa.youtubeId || !faixa.linhas || !faixa.linhas.length) {
+    if (!albumAtual || !faixaPronta(faixa)) {
       document.querySelector("main").innerHTML = '<p class="vazio">Faixa não encontrada.</p>';
       return;
     }
@@ -55,12 +79,52 @@
     aplicarTema(albumAtual);
     document.title = faixa.titulo + " · " + albumAtual.titulo;
     document.getElementById("voltar").href = "album.html?id=" + encodeURIComponent(albumAtual.id);
+
+    // Display destacado do título e subtítulo
+    document.getElementById("cabecalho-faixa").hidden = false;
     document.getElementById("titulo-faixa").textContent = faixa.titulo;
 
+    const parteAlbum = albumAtual.titulo + (albumAtual.ano ? ` (${albumAtual.ano})` : "");
+    const subtitulo = [albumAtual.artista, parteAlbum].filter(Boolean).join(" - ");
+    document.getElementById("subtitulo-faixa").textContent = subtitulo;
+
+    configurarNavegacao();
     montarLetra();
     montarNotas();
     criarPlayer(faixa.youtubeId);
   })();
+
+  function configurarNavegacao() {
+    const lista = albumAtual.faixas || [];
+    let prev = -1, next = -1;
+    for (let i = indiceAtual - 1; i >= 0; i--) {
+      if (faixaPronta(lista[i])) { prev = i; break; }
+    }
+    for (let i = indiceAtual + 1; i < lista.length; i++) {
+      if (faixaPronta(lista[i])) { next = i; break; }
+    }
+
+    const btnPrev = document.getElementById("btn-anterior");
+    const btnNext = document.getElementById("btn-proxima");
+
+    if (prev >= 0) {
+      btnPrev.href = `faixa.html?album=${encodeURIComponent(albumAtual.id)}&faixa=${prev}`;
+      btnPrev.title = `${prev + 1}. ${lista[prev].titulo}`;
+    } else {
+      btnPrev.classList.add("desativado");
+      btnPrev.setAttribute("aria-disabled", "true");
+      btnPrev.removeAttribute("href");
+    }
+
+    if (next >= 0) {
+      btnNext.href = `faixa.html?album=${encodeURIComponent(albumAtual.id)}&faixa=${next}`;
+      btnNext.title = `${next + 1}. ${lista[next].titulo}`;
+    } else {
+      btnNext.classList.add("desativado");
+      btnNext.setAttribute("aria-disabled", "true");
+      btnNext.removeAttribute("href");
+    }
+  }
 
   function montarLetra() {
     const blocos = document.getElementById("blocos");
@@ -68,14 +132,18 @@
       const d = document.createElement("div");
       d.className = "par";
       d.dataset.i = i;
-      d.innerHTML = `<div class="pt">${renderInline(l.pt)}</div>` +
-                    (l.en ? `<div class="en">${renderInline(l.en)}</div>` : "");
+      d.innerHTML =
+        `<span class="num-verso">${i + 1}</span>` +
+        `<div class="versos">` +
+          `<div class="pt">${renderInline(l.pt)}</div>` +
+          (l.en ? `<div class="en">${renderInline(l.en)}</div>` : "") +
+        `</div>`;
       d.onclick = () => { if (player && l.t != null) player.seekTo(l.t, true); };
       blocos.appendChild(d);
     });
   }
 
-  // Cada nota aparece no tempo da linha indicada e fica até 15 s depois, ou até a próxima nota.
+  // Notas em pilha: a nota atual fica em destaque e a imediatamente anterior permanece acima, esmaecida.
   function montarNotas() {
     const lista = document.getElementById("lista-notas");
     notasPreparadas = (faixa.notas || [])
@@ -84,11 +152,10 @@
       .sort((a, b) => a._t - b._t);
 
     notasPreparadas.forEach((n, i) => {
-      n._fim = i + 1 < notasPreparadas.length ? notasPreparadas[i + 1]._t : Infinity;
-      const d = document.createElement("div");
-      d.className = "nota";
-      d.innerHTML = `<b>${i + 1}</b>${renderInline(n.texto)}`;
-      lista.appendChild(d);
+      const wrap = document.createElement("div");
+      wrap.className = "nota-wrap";
+      wrap.innerHTML = `<div class="nota-inner"><div class="nota"><b>${i + 1}</b>${renderInline(n.texto)}</div></div>`;
+      lista.appendChild(wrap);
     });
   }
 
@@ -114,11 +181,12 @@
     if (!player || !player.getCurrentTime) return;
     const t = player.getCurrentTime();
 
+    // Letra sincronizada com transição suave
     let ativa = -1;
     faixa.linhas.forEach((l, i) => { if (l.t != null && l.t <= t) ativa = i; });
     if (ativa !== ultimaAtiva) {
       ultimaAtiva = ativa;
-      document.querySelectorAll(".par").forEach(el => el.classList.remove("ativa"));
+      document.querySelectorAll(".par.ativa").forEach(el => el.classList.remove("ativa"));
       const el = document.querySelector(`.par[data-i="${ativa}"]`);
       if (el) {
         el.classList.add("ativa");
@@ -128,14 +196,32 @@
       }
     }
 
-    let algumaVisivel = false;
-    const elementos = document.querySelectorAll("#lista-notas .nota");
-    notasPreparadas.forEach((n, i) => {
-      const on = t >= n._t && t < Math.min(n._t + NOTA_DURACAO, n._fim);
-      if (elementos[i]) elementos[i].classList.toggle("on", on);
-      if (on) algumaVisivel = true;
-    });
-    document.getElementById("sem-nota").style.display = algumaVisivel ? "none" : "block";
+    // Notas de rodapé: nota atual em foco + nota anterior logo acima esmaecida
+    let idxAtual = -1;
+    for (let i = 0; i < notasPreparadas.length; i++) {
+      if (notasPreparadas[i]._t <= t) idxAtual = i;
+      else break;
+    }
+
+    const descansando = idxAtual >= 0 && t >= notasPreparadas[idxAtual]._t + NOTA_DURACAO;
+    const estado = `${idxAtual}:${descansando ? 1 : 0}`;
+    if (estado !== ultimoEstadoNotas) {
+      ultimoEstadoNotas = estado;
+      const wraps = document.querySelectorAll("#lista-notas .nota-wrap");
+      wraps.forEach((w, i) => {
+        w.classList.remove("ativa", "anterior");
+        if (idxAtual < 0) return;
+        if (!descansando) {
+          if (i === idxAtual) w.classList.add("ativa");
+          else if (i === idxAtual - 1) w.classList.add("anterior");
+        } else {
+          // Passado o tempo de destaque, a última nota permanece suavemente esmaecida acima até vir a próxima
+          if (i === idxAtual) w.classList.add("anterior");
+        }
+      });
+      const semNota = document.getElementById("sem-nota");
+      semNota.classList.toggle("oculto", idxAtual >= 0);
+    }
   }
 </script>
 </body>

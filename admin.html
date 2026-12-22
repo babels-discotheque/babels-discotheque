@@ -42,10 +42,10 @@
         <label>Cidade<input id="a-cidade"></label>
         <label>País<input id="a-pais"></label>
         <label>Fonte dos títulos
-          <input id="a-fonte" list="lista-fontes" placeholder="Ex.: Playfair Display">
+          <input id="a-fonte" list="lista-fontes" placeholder="Outfit (padrão)">
         </label>
       </div>
-      <p class="ajuda">Digite o nome de qualquer fonte do Google Fonts. A sugestão aparece na lista, mas você pode escrever outra. Pré-visualização:
+      <p class="ajuda">Padrão: <b>Outfit</b> (negrito e caixa alta). Você pode digitar o nome de qualquer outra fonte do Google Fonts. Pré-visualização:
         <span id="previa-fonte" style="font-size:20px;color:#fff">Babel's Discotheque</span>
       </p>
 
@@ -75,12 +75,21 @@
         </label>
       </div>
 
-      <label class="largo">Introdução: parágrafos separados por linha em branco. Use **negrito**, *itálico* e [texto do link](https://endereco).
+      <div class="campo-com-midia">
+        <div class="campo-topo">
+          <span>Introdução: parágrafos separados por linha em branco. Use <b>**negrito**</b>, <i>*itálico*</i>, <code>[link](https://...)</code> e <code>![legenda](imagens/foto.jpg)</code>.</span>
+          <button type="button" class="btn-fantasma btn-mini" data-inserir-img="a-intro">+ Inserir imagem</button>
+        </div>
         <textarea id="a-intro" rows="6"></textarea>
-      </label>
-      <label class="largo">Notas técnicas em texto livre (opcional). Mesma marcação da introdução.
+      </div>
+
+      <div class="campo-com-midia">
+        <div class="campo-topo">
+          <span>Notas técnicas em texto livre (opcional). Mesma marcação da introdução.</span>
+          <button type="button" class="btn-fantasma btn-mini" data-inserir-img="a-notas">+ Inserir imagem</button>
+        </div>
         <textarea id="a-notas" rows="4"></textarea>
-      </label>
+      </div>
     </section>
 
     <section class="glass bloco">
@@ -90,7 +99,7 @@
       </div>
       <p class="ajuda" style="margin-bottom:14px">
         Grupo é a categoria (ex.: Membros da banda, Equipe técnica, Produção). Funções são as contribuições, separadas por vírgula.
-        Você pode digitar qualquer grupo ou função, mesmo que não esteja na lista.
+        Você pode digitar qualquer grupo ou função, mesmo que não esteja na lista. A gravadora aparece automaticamente nesta seção.
       </p>
       <div id="ficha"></div>
     </section>
@@ -115,6 +124,8 @@
     <button class="btn" id="publicar">Salvar e publicar</button>
   </div>
 </main>
+
+<input type="file" id="midia-arquivo" accept="image/jpeg,image/png,image/webp" hidden>
 
 <datalist id="lista-fontes"></datalist>
 <datalist id="lista-grupos"></datalist>

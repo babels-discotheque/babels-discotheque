@@ -2,7 +2,7 @@
 
 // Fontes que aparecem como sugestão no admin. Qualquer outro nome do Google Fonts também funciona.
 const FONTES_SUGERIDAS = [
-  "Quicksand", "Playfair Display", "Cormorant Garamond", "Cinzel", "Bebas Neue",
+  "Outfit", "Comfortaa", "Playfair Display", "Cormorant Garamond", "Cinzel", "Bebas Neue",
   "Abril Fatface", "Unbounded", "Space Grotesk", "Permanent Marker", "Lobster",
   "Pacifico", "Righteous", "Josefin Sans", "Oswald", "Bodoni Moda", "DM Serif Display"
 ];
@@ -15,25 +15,27 @@ const FUNCOES_SUGERIDAS = [
   "mixagem", "masterização", "direção", "fotografia", "design"
 ];
 
-// Carrega Quicksand, que é a fonte fixa do site.
+// Carrega Comfortaa (fonte padrão do site) e Outfit (fonte padrão dos títulos em negrito).
 function carregarFontes() {
-  if (document.getElementById("gf-quicksand")) return;
+  if (document.getElementById("gf-padrao")) return;
   const link = document.createElement("link");
-  link.id = "gf-quicksand";
+  link.id = "gf-padrao";
   link.rel = "stylesheet";
-  link.href = "https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;500;600&display=swap";
+  link.href = "https://fonts.googleapis.com/css2?family=Comfortaa:wght@300;400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap";
   document.head.appendChild(link);
 }
 
 // Carrega qualquer fonte do Google Fonts pelo nome. Nomes com caracteres estranhos são ignorados.
 function carregarFonteTitulo(nome) {
-  if (!nome || !/^[A-Za-z0-9 ]{2,60}$/.test(nome)) return;
-  const id = "gf-" + nome.replace(/ /g, "-");
+  const limpa = String(nome || "").trim();
+  if (!limpa || limpa.toLowerCase() === "outfit" || limpa.toLowerCase() === "comfortaa") return;
+  if (!/^[A-Za-z0-9 ]{2,60}$/.test(limpa)) return;
+  const id = "gf-" + limpa.replace(/ /g, "-").toLowerCase();
   if (document.getElementById(id)) return;
   const link = document.createElement("link");
   link.id = id;
   link.rel = "stylesheet";
-  link.href = "https://fonts.googleapis.com/css2?family=" + nome.trim().replace(/ /g, "+") + "&display=swap";
+  link.href = "https://fonts.googleapis.com/css2?family=" + limpa.replace(/ /g, "+") + "&display=swap";
   document.head.appendChild(link);
 }
 
@@ -46,13 +48,20 @@ function hexValido(h) {
 }
 
 // Aplica as cores e a fonte de título do álbum à página.
+// Se nenhuma fonte for especificada (ou for Outfit), usa Outfit em negrito e caixa alta.
 function aplicarTema(album) {
   const s = document.documentElement.style;
   s.setProperty("--bg", hexValido(album.corFundo) || "#0b0b0b");
   s.setProperty("--acc", hexValido(album.corComplementar) || "#ffffff");
-  const fonte = (album.fonteTitulo || "Quicksand").trim();
+
+  const fonteInformada = (album.fonteTitulo || "").trim();
+  const fonte = fonteInformada || "Outfit";
+  const ehOutfit = fonte.toLowerCase() === "outfit";
+
   carregarFonteTitulo(fonte);
-  s.setProperty("--fonte-titulo", `"${fonte.replace(/"/g, "")}", Quicksand, sans-serif`);
+  s.setProperty("--fonte-titulo", `"${fonte.replace(/"/g, "")}", Outfit, Comfortaa, sans-serif`);
+  s.setProperty("--titulo-transform", ehOutfit ? "uppercase" : "none");
+  s.setProperty("--titulo-peso", ehOutfit ? "800" : "700");
 }
 
 // Escapa texto antes de colocá-lo no HTML.
@@ -62,28 +71,99 @@ function esc(s) {
   }[c]));
 }
 
-// Marcação aceita no texto: **negrito**, *itálico* e [texto](https://endereco).
+// Aceita URL http(s) ou caminho local dentro de imagens/.
+function urlImagemValida(url) {
+  const u = String(url || "").trim();
+  if (!u || /\.\./.test(u)) return false;
+  return /^(https?:\/\/|\/?imagens\/)[^\s"'<>]+$/i.test(u);
+}
+
+// Marcação aceita no texto: **negrito**, *itálico*, [texto](https://endereco) e ![legenda](imagens/foto.jpg).
 // O texto é escapado primeiro, então nenhum HTML digitado é executado.
 function renderInline(txt) {
   let s = esc(txt);
-  s = s.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+|mailto:[^\s)]+)\)/g,
-    (_, texto, url) => `<a href="${url}" target="_blank" rel="noopener">${texto}</a>`);
+  const tokens = [];
+  const guardar = html => {
+    const idx = tokens.length;
+    tokens.push(html);
+    return `\u0000T${idx}\u0000`;
+  };
+
+  // Imagens inline: ![legenda](url)
+  s = s.replace(/!\[([^\]]*)\]\(([^\s)]+)\)/g, (match, alt, url) => {
+    if (!urlImagemValida(url)) return match;
+    const legenda = alt.trim();
+    return guardar(
+      `<span class="midia-inline">` +
+        `<img src="${url}" alt="${legenda}" loading="lazy" data-zoom>` +
+        (legenda ? `<span class="midia-legenda">${legenda}</span>` : "") +
+      `</span>`
+    );
+  });
+
+  // Links: [texto](url)
+  s = s.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+|mailto:[^\s)]+)\)/g, (_, texto, url) =>
+    guardar(`<a href="${url}" target="_blank" rel="noopener">${texto}</a>`)
+  );
+
+  // Negrito e itálico
   s = s.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
   s = s.replace(/\*([^*]+)\*/g, "<em>$1</em>");
-  return s;
+
+  // Restaura tokens preservados
+  return s.replace(/\u0000T(\d+)\u0000/g, (_, i) => tokens[Number(i)]);
 }
 
 // Transforma um texto com parágrafos (linha em branco separa parágrafos) em HTML.
+// Parágrafos compostos apenas por ![legenda](url) viram figuras em destaque.
 function paragrafos(txt) {
   return String(txt || "")
     .split(/\n\s*\n/)
     .map(p => p.trim())
     .filter(Boolean)
-    .map(p => `<p>${renderInline(p).replace(/\n/g, "<br>")}</p>`)
+    .map(p => {
+      const mImg = p.match(/^!\[([^\]]*)\]\(([^\s)]+)\)$/);
+      if (mImg && urlImagemValida(mImg[2])) {
+        const alt = esc(mImg[1].trim());
+        const url = esc(mImg[2].trim());
+        return `<figure class="midia-bloco">` +
+          `<img src="${url}" alt="${alt}" loading="lazy" data-zoom>` +
+          (alt ? `<figcaption>${alt}</figcaption>` : "") +
+        `</figure>`;
+      }
+      return `<p>${renderInline(p).replace(/\n/g, "<br>")}</p>`;
+    })
     .join("");
 }
 
-// Lê data/albums.json. Se não existir ou estiver inválido, devolve lista vazia.
+// Lightbox simples para ampliar imagens ilustrativas ao clicar.
+function ativarLightbox() {
+  if (document.getElementById("lightbox")) return;
+  const box = document.createElement("div");
+  box.id = "lightbox";
+  box.className = "lightbox";
+  box.innerHTML = `<div class="lightbox-conteudo"><img alt=""><p class="lightbox-legenda"></p></div>`;
+  document.body.appendChild(box);
+
+  const img = box.querySelector("img");
+  const leg = box.querySelector(".lightbox-legenda");
+
+  const fechar = () => box.classList.remove("aberto");
+  box.addEventListener("click", fechar);
+  document.addEventListener("keydown", e => { if (e.key === "Escape") fechar(); });
+
+  document.addEventListener("click", e => {
+    const alvo = e.target.closest("img[data-zoom]");
+    if (!alvo) return;
+    img.src = alvo.src;
+    img.alt = alvo.alt || "";
+    leg.textContent = alvo.alt || "";
+    leg.hidden = !alvo.alt;
+    box.classList.add("aberto");
+  });
+}
+
+// Lê /data/albums.json. Se não existir ou estiver inválido, devolve lista vazia.
 async function carregarAlbuns() {
   try {
     const r = await fetch("/data/albums.json?v=" + Date.now(), { cache: "no-store" });

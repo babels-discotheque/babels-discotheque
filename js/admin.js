@@ -7,6 +7,7 @@ let atual = -1;          // índice do álbum selecionado
 let sujo = false;        // há alterações não publicadas?
 let ctxFaixa = -1;       // faixa cujo vídeo está no painel
 let playerAdmin = null, ytPronto = false, videoPendente = null;
+let alvoMidia = null;    // textarea aguardando inserção de imagem ilustrativa
 
 /* ---------- utilidades ---------- */
 function slug(s) {
@@ -23,6 +24,24 @@ function marcarSujo() { sujo = true; }
 window.addEventListener("beforeunload", e => {
   if (sujo) { e.preventDefault(); e.returnValue = ""; }
 });
+
+/* ---------- inserção de imagem ilustrativa em textos e notas ---------- */
+function iniciarUploadMidia(textarea, emBloco = true) {
+  if (!alb()) return;
+  alvoMidia = { textarea, emBloco };
+  $("midia-arquivo").click();
+}
+
+function inserirNoCursor(ta, trecho) {
+  const inicio = ta.selectionStart ?? ta.value.length;
+  const fim = ta.selectionEnd ?? ta.value.length;
+  ta.value = ta.value.slice(0, inicio) + trecho + ta.value.slice(fim);
+  const pos = inicio + trecho.length;
+  ta.focus();
+  ta.setSelectionRange(pos, pos);
+  ta.dispatchEvent(new Event("input", { bubbles: true }));
+  ta.dispatchEvent(new Event("change", { bubbles: true }));
+}
 
 /* ---------- vídeo no painel ---------- */
 window.onYouTubeIframeAPIReady = () => {
@@ -48,9 +67,13 @@ function tempoAtual() {
 
 /* ---------- prévias ---------- */
 function atualizarPreviaFonte() {
-  const nome = $("a-fonte").value.trim() || "Quicksand";
+  const nome = $("a-fonte").value.trim() || "Outfit";
+  const ehOutfit = nome.toLowerCase() === "outfit";
   carregarFonteTitulo(nome);
-  $("previa-fonte").style.fontFamily = `"${nome.replace(/"/g, "")}", Quicksand, sans-serif`;
+  const el = $("previa-fonte");
+  el.style.fontFamily = `"${nome.replace(/"/g, "")}", Outfit, Comfortaa, sans-serif`;
+  el.style.fontWeight = ehOutfit ? "800" : "700";
+  el.style.textTransform = ehOutfit ? "uppercase" : "none";
 }
 
 /* ---------- álbuns ---------- */
@@ -89,7 +112,7 @@ function carregarForm() {
   $("a-gravadora").value = a.gravadora || "";
   $("a-cidade").value = a.cidade || "";
   $("a-pais").value = a.pais || "";
-  $("a-fonte").value = a.fonteTitulo || "Quicksand";
+  $("a-fonte").value = a.fonteTitulo || "Outfit";
   $("a-fundo").value = a.corFundo || "#0b0b0b";
   $("p-fundo").value = hexValido(a.corFundo) || "#0b0b0b";
   $("a-acc").value = a.corComplementar || "#ffffff";
@@ -107,7 +130,7 @@ function novoAlbum() {
   albuns.push({
     id: "novo-album-" + (albuns.length + 1),
     titulo: "Novo álbum", artista: "", ano: "", gravadora: "", cidade: "", pais: "",
-    capa: "", corFundo: "#0b0b0b", corComplementar: "#ffffff", fonteTitulo: "Quicksand",
+    capa: "", corFundo: "#0b0b0b", corComplementar: "#ffffff", fonteTitulo: "Outfit",
     intro: "", notasTecnicas: "", ficha: [], faixas: []
   });
   atual = albuns.length - 1;
@@ -135,11 +158,47 @@ function ligarCampos() {
     });
   });
 
+  // Botões de inserir imagem ilustrativa na introdução e notas técnicas
+  document.querySelectorAll("button[data-inserir-img]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const ta = $(btn.dataset.inserirImg);
+      if (ta) iniciarUploadMidia(ta, true);
+    });
+  });
+
+  // Upload de imagem ilustrativa para o GitHub
+  $("midia-arquivo").addEventListener("change", async e => {
+    const arq = e.target.files[0];
+    const a = alb();
+    const alvo = alvoMidia;
+    alvoMidia = null;
+    e.target.value = "";
+    if (!arq || !a || !alvo) return;
+
+    const legenda = prompt("Legenda da imagem (opcional):", "") ?? "";
+    msg("Enviando imagem ilustrativa para o GitHub…");
+    const fd = new FormData();
+    fd.append("arquivo", arq);
+    fd.append("nome", `${a.id || "album"}-midia-${Date.now()}`);
+
+    try {
+      const r = await fetch("/api/capa", { method: "POST", body: fd });
+      const d = await r.json().catch(() => ({}));
+      if (!r.ok) throw new Error(d.erro || "falha no envio");
+      const md = `![${legenda.trim()}](${d.caminho})`;
+      const trecho = alvo.emBloco ? `\n\n${md}\n\n` : ` ${md}`;
+      inserirNoCursor(alvo.textarea, trecho);
+      msg("Imagem inserida no texto. Clique em Salvar e publicar para aplicar.");
+    } catch (err) {
+      msg("Não consegui enviar a imagem: " + err.message, true);
+    }
+  });
+
   // o endereço acompanha o título enquanto não foi editado à mão
   $("a-titulo").addEventListener("input", () => {
     const a = alb();
     if (!a) return;
-    const antigo = slug(a.titulo);          // título antes desta digitação
+    const antigo = slug(a.titulo);
     a.titulo = $("a-titulo").value;
     if (!a.id || a.id === antigo || /^novo-album-\d+$/.test(a.id)) {
       a.id = slug(a.titulo);
@@ -294,9 +353,13 @@ function renderFaixas() {
         <textarea data-c="letra" rows="8">${esc(textoLetra(f.linhas))}</textarea>
       </label>
       <div class="tempos" data-tempos></div>
-      <label class="largo" style="margin-top:14px">Notas de rodapé: uma por linha, no formato “número da linha | texto”
+      <div class="campo-com-midia" style="margin-top:14px">
+        <div class="campo-topo">
+          <span>Notas de rodapé: uma por linha, no formato “número da linha | texto”. Aceita <code>![legenda](imagens/foto.jpg)</code>.</span>
+          <button type="button" class="btn-fantasma btn-mini" data-acao="img-nota">+ Inserir imagem na nota</button>
+        </div>
         <textarea data-c="notas" rows="3">${esc(textoNotas(f))}</textarea>
-      </label>
+      </div>
       <div class="linha-botoes">
         <button class="btn-fantasma" data-acao="video">Carregar vídeo no painel</button>
         <button class="btn-fantasma" data-acao="remover">Remover faixa</button>
@@ -414,6 +477,9 @@ $("faixas").addEventListener("click", e => {
     }
   } else if (acao === "video") {
     carregarVideo(f.youtubeId, i);
+  } else if (acao === "img-nota") {
+    const ta = d.querySelector("textarea[data-c='notas']");
+    if (ta) iniciarUploadMidia(ta, false);
   } else if (acao === "marcar") {
     const linha = btn.closest(".tempo-linha");
     marcarLinha(f, parseInt(linha.dataset.k, 10), linha);
