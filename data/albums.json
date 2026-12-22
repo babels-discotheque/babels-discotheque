@@ -56,78 +56,43 @@
         "linhas": [
           {
             "t": 19.73,
-            "pt": "Chegou a hora",
-            "en": "It’s time"
-          },
-          {
-            "t": 20.64,
-            "pt": "Dessa gente bronzeada mostrar seu valor",
-            "en": "For these tanned people to show their worth"
+            "pt": "Chegou a hora dessa gente bronzeada mostrar seu valor",
+            "en": "It’s time for these tanned people to show their worth"
           },
           {
             "t": 24.87,
-            "pt": "Eu fui à Penha",
-            "en": "I went to *Penha*"
-          },
-          {
-            "t": 25.67,
-            "pt": "Fui pedir à Padroeira para me ajudar",
-            "en": "I went to ask help to the Patroness"
+            "pt": "Eu fui à Penha, dui pedir à Padroeira para me ajudar",
+            "en": "I went to Penha, I went to ask help to the Patroness"
           },
           {
             "t": 29.89,
-            "pt": "Salve o Morro do Vintém",
-            "en": "Hail *Vintém Hill*"
-          },
-          {
-            "t": 32.08,
-            "pt": "Pindura Saia, eu quero ver",
-            "en": "*Pindura Saia*, I want to see"
+            "pt": "Salve o Morro do Vintém! Pindura Saia, eu quero ver",
+            "en": "Hail Vintém Hill! Pindura Saia, I want to see"
           },
           {
             "t": 35.02,
-            "pt": "Eu quero ver o Tio Sam",
-            "en": "I want to see Uncle Sam³"
-          },
-          {
-            "t": 36.22,
-            "pt": "Tocar pandeiro para o mundo sambar",
-            "en": "Play tambourine so the world can dance *samba*"
+            "pt": "Eu quero ver o Tio Sam tocar pandeiro para o mundo sambar",
+            "en": "I want to see Uncle Sam play tambourine so the world can dance [samba]"
           },
           {
             "t": 39.99,
-            "pt": "O Tio Sam está querendo conhecer",
-            "en": "The Uncle Sam wants to know"
-          },
-          {
-            "t": 41.98,
-            "pt": "A nossa batucada",
-            "en": "Our drumming"
+            "pt": "O Tio Sam está querendo conhecer a nossa batucada",
+            "en": "The Uncle Sam wants to know our drumming"
           },
           {
             "t": 45.01,
-            "pt": "Anda dizendo que o molho da baiana",
-            "en": "He’s been saying that the *baiana’s* sauce"
-          },
-          {
-            "t": 47.1,
-            "pt": "Melhorou seu prato",
-            "en": "Improved his dish"
+            "pt": "Anda dizendo que o molho da baiana melhorou seu prato",
+            "en": "He’s been saying that the baiana’s sauce improved his dish"
           },
           {
             "t": 50.26,
             "pt": "Vai entrar no cuscuz, acarajé e abará",
-            "en": "He’ll dig into *cuscuz*, *acarajé* and *abará*"
+            "en": "He’ll dig into cuscuz, acarajé and abará"
           },
           {
             "t": 55.34,
-            "pt": "Na Casa Branca já dançou",
-            "en": "In the White House, they already danced"
-          },
-          {
-            "t": 56.57,
-            "pt": "A batucada de Ioiô, Iaiá",
-            "en": "The *Ioiô-Iaiá* drumming"
+            "pt": "Na Casa Branca já dançou a batucada de Ioiô, Iaiá",
+            "en": "In the White House, they already danced the Ioiô-Iaiá drumming"
           },
           {
             "t": 60.32,
@@ -156,18 +121,13 @@
           },
           {
             "t": 80.06,
-            "pt": "Batucada, reúne vossos valores",
-            "en": "Drumming, gather your virtues"
+            "pt": "Batucada, reúne vossos valores; pastorinhas",
+            "en": "Drumming, gather your virtues; pastorinhas"
           },
           {
-            "t": 83.47,
-            "pt": "Pastorinhas e cantores",
-            "en": "*Pastorinhas* [dancers] and singers"
-          },
-          {
-            "t": 85.96000000000001,
-            "pt": "Expressão que não tem par, ó meu Brasil",
-            "en": "Expressions without comparison, oh my Brazil"
+            "t": 84.41,
+            "pt": "E contores; expressão que não tem par, ó meu Brasil",
+            "en": "And singuers; expressions without comparison, oh my Brazil"
           },
           {
             "t": 89.92,
@@ -201,33 +161,18 @@
           },
           {
             "t": 116.2,
-            "pt": "Chegou a hora",
-            "en": "It’s time"
-          },
-          {
-            "t": 116.72,
-            "pt": "Dessa gente bronzeada mostrar seu valor",
-            "en": "For these tanned people to show their worth"
+            "pt": "Chegou a hora dessa gente bronzeada mostrar seu valor",
+            "en": "It’s time for these tanned people to show their worth"
           },
           {
             "t": 121.29,
-            "pt": "Eu fui à Penha",
-            "en": "I went to *Penha*"
-          },
-          {
-            "t": 121.63,
-            "pt": "Fui pedir à Padroeira para me ajudar",
-            "en": "I went to ask help to the Patroness"
+            "pt": "Eu fui à Penha, dui pedir à Padroeira para me ajudar",
+            "en": "I went to Penha, I went to ask help to the Patroness"
           },
           {
             "t": 125.79,
-            "pt": "Salve o Morro do Vintém",
-            "en": "Hail *Vintém Hill*"
-          },
-          {
-            "t": 127.96,
-            "pt": "Pindura Saia, eu quero ver",
-            "en": "*Pindura Saia*, I want to see"
+            "pt": "Salve o Morro do Vintém! Pindura Saia, eu quero ver",
+            "en": "Hail Vintém Hill! Pindura Saia, I want to see"
           },
           {
             "t": 130.73,
@@ -241,23 +186,13 @@
           },
           {
             "t": 135.68,
-            "pt": "O Tio Sam está querendo conhecer",
-            "en": "The Uncle Sam wants to know"
-          },
-          {
-            "t": 137.45,
-            "pt": "A nossa batucada",
-            "en": "Our drumming"
+            "pt": "O Tio Sam está querendo conhecer a nossa batucada",
+            "en": "The Uncle Sam wants to know our drumming"
           },
           {
             "t": 140.67000000000002,
-            "pt": "Anda dizendo que o molho da baiana",
-            "en": "He’s been saying that the *baiana’s* sauce"
-          },
-          {
-            "t": 142.37,
-            "pt": "Melhorou seu prato",
-            "en": "Improved his dish"
+            "pt": "Anda dizendo que o molho da baiana melhorou seu prato",
+            "en": "He’s been saying that the baiana’s sauce improved his dish"
           },
           {
             "t": 145.56,
@@ -266,13 +201,8 @@
           },
           {
             "t": 150.47,
-            "pt": "Na Casa Branca já dançou",
-            "en": "In the White House, they already danced"
-          },
-          {
-            "t": 151.52,
-            "pt": "A batucada de Ioiô, Iaiá",
-            "en": "The *Ioiô-Iaiá* drumming"
+            "pt": "Na Casa Branca já dançou a batucada de Ioiô, Iaiá",
+            "en": "In the White House, they already danced the Ioiô-Iaiá drumming"
           },
           {
             "t": 155.5,
@@ -301,18 +231,13 @@
           },
           {
             "t": 174.73,
-            "pt": "Batucada, reúne vossos valores",
-            "en": "Drumming, gather your virtues"
+            "pt": "Batucada, reúne vossos valores; pastorinhas",
+            "en": "Drumming, gather your virtues; pastorinhas"
           },
           {
-            "t": 178.12,
-            "pt": "Pastorinhas e cantores",
-            "en": "*Pastorinhas* and singers"
-          },
-          {
-            "t": 180.64,
-            "pt": "Expressão que não tem par, ó meu Brasil",
-            "en": "Expressions without comparison, oh my Brazil"
+            "t": 179.11,
+            "pt": "E contores; expressão que não tem par, ó meu Brasil",
+            "en": "And singuers; expressions without comparison, oh my Brazil"
           },
           {
             "t": 184.5,
@@ -383,7 +308,7 @@
         "notas": [
           {
             "linha": 3,
-            "texto": "**Penha** is a neighborhood and also the **Church of Our Lady of Penha**, located in the north zone of **Rio de Janeiro city**. The ‘Patroness’ is **Our Lady of Peñafrancia**, one of the many titles of Saint Mary, which originates from the province of **Salamanca**, Spain."
+            "texto": "**Penha** is a neighborhood and also the **Church of Our Lady of Penha**, located in the north zone of **Rio de Janeiro city**. The ‘Patroness’ is **Our Lady of Peñafrancia**, one of the many titles of Saint Mary, which originates from the province of **Salamanca**, Spain.  ![Basilica Sanctuary of Our Lady of Penha de França, located in Rio de Janeiro, Brazil.](imagens/acabou-chorare-midia-1797908928249.jpg)"
           },
           {
             "linha": 5,
