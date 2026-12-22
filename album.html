@@ -122,12 +122,13 @@
     const local = [a.cidade, a.pais].filter(Boolean).join(", ");
     const temLinhaOrigem = Boolean(local && a.ano);
 
-    // Faixas
+    // Faixas: prontas desde que tenham vídeo no YouTube (inclusive faixas instrumentais sem letra)
     const faixas = (a.faixas || []).map((f, i) => {
-      const pronta = f.youtubeId && f.linhas && f.linhas.length;
+      const pronta = Boolean(f && f.youtubeId);
+      const instrumental = pronta && !(f.linhas && f.linhas.length);
       const href = pronta ? `faixa.html?album=${encodeURIComponent(a.id)}&faixa=${i}` : "#";
       return `<a class="faixa ${pronta ? "" : "fora"}" href="${href}">
-                <span>${i + 1}. ${esc(f.titulo)}</span>
+                <span class="faixa-nome">${i + 1}. ${esc(f.titulo)}${instrumental ? '<em class="faixa-tag">Instrumental</em>' : ""}</span>
                 <small>${esc(f.duracao || "")}</small>
               </a>`;
     }).join("");

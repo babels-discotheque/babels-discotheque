@@ -6,7 +6,7 @@ let albuns = [];
 let atual = -1;          // índice do álbum selecionado
 let sujo = false;        // há alterações não publicadas?
 let ctxFaixa = -1;       // faixa cujo vídeo está no painel
-let playerAdmin = null, ytPronto = false, videoPendente = null;
+let playerAdmin = null, playerPronto = false, ytPronto = false, videoPendente = null;
 let alvoMidia = null;    // textarea aguardando inserção de imagem ilustrativa
 let letrasRecolhidas = new Set(); // índices das faixas com a letra recolhida
 
@@ -45,29 +45,95 @@ function inserirNoCursor(ta, trecho) {
 }
 
 /* ---------- vídeo no painel ---------- */
+function checarYouTubePronto() {
+  if (window.YT && typeof window.YT.Player === "function") {
+    ytPronto = true;
+    return true;
+  }
+  return false;
+}
+
 window.onYouTubeIframeAPIReady = () => {
   ytPronto = true;
-  if (videoPendente) { const v = videoPendente; videoPendente = null; carregarVideo(v.id, v.i); }
+  if (videoPendente) {
+    const v = videoPendente;
+    videoPendente = null;
+    carregarVideo(v.id, v.i);
+  }
 };
 
-function carregarVideo(id, indiceFaixa) {
-  if (!id) { msg("Informe o link ou o ID do YouTube antes de carregar o vídeo.", true); return; }
-  ctxFaixa = indiceFaixa;
-  if (!ytPronto) { videoPendente = { id, i: indiceFaixa }; return; }
-  if (playerAdmin && playerAdmin.loadVideoById) {
-    playerAdmin.loadVideoById(id);
-  } else {
-    playerAdmin = new YT.Player("player-admin", {
-      width: "100%",
-      height: "100%",
-      videoId: id,
-      playerVars: { rel: 0, modestbranding: 1 }
-    });
+function atualizarTituloPlayer(indiceFaixa) {
+  const el = $("player-admin-titulo");
+  const a = alb();
+  if (!el) return;
+  const f = a && a.faixas && a.faixas[indiceFaixa];
+  el.textContent = f ? `Faixa ${indiceFaixa + 1}${f.titulo ? " · " + f.titulo : ""}` : "Player";
+}
+
+function carregarVideo(idBruto, indiceFaixa) {
+  const id = idYouTube(idBruto);
+  if (!id) {
+    msg("Informe um link ou ID válido do YouTube antes de carregar o vídeo.", true);
+    return;
   }
+  ctxFaixa = indiceFaixa;
+  atualizarTituloPlayer(indiceFaixa);
+
+  const box = $("player-admin-box");
+  if (box) box.hidden = false;
+
+  if (!checarYouTubePronto()) {
+    videoPendente = { id, i: indiceFaixa };
+    msg("Carregando API do YouTube…");
+    if (!document.querySelector('script[src*="youtube.com/iframe_api"]')) {
+      const s = document.createElement("script");
+      s.src = "https://www.youtube.com/iframe_api";
+      document.head.appendChild(s);
+    }
+    return;
+  }
+
+  if (playerAdmin) {
+    if (playerPronto && typeof playerAdmin.loadVideoById === "function") {
+      playerAdmin.loadVideoById(id);
+      msg("Vídeo carregado no painel. Toque a música e clique em marcar ou pressione M.");
+    } else {
+      videoPendente = { id, i: indiceFaixa };
+      msg("Carregando vídeo no painel…");
+    }
+    return;
+  }
+
+  msg("Carregando vídeo no painel…");
+  const playerVars = { rel: 0, modestbranding: 1 };
+  if (location.protocol.startsWith("http")) playerVars.origin = location.origin;
+
+  playerAdmin = new YT.Player("player-admin", {
+    width: "100%",
+    height: "100%",
+    videoId: id,
+    playerVars,
+    events: {
+      onReady: () => {
+        playerPronto = true;
+        if (videoPendente) {
+          const v = videoPendente;
+          videoPendente = null;
+          ctxFaixa = v.i;
+          atualizarTituloPlayer(v.i);
+          playerAdmin.loadVideoById(v.id);
+        }
+        msg("Vídeo carregado no painel. Toque a música e clique em marcar ou pressione M.");
+      },
+      onError: ev => {
+        msg(`O YouTube não conseguiu reproduzir este vídeo (erro ${ev.data}). Verifique o link ou se a incorporação está liberada.`, true);
+      }
+    }
+  });
 }
 
 function tempoAtual() {
-  if (!playerAdmin || !playerAdmin.getCurrentTime) return null;
+  if (!playerAdmin || !playerPronto || !playerAdmin.getCurrentTime) return null;
   return Math.round(playerAdmin.getCurrentTime() * 100) / 100;
 }
 
@@ -163,6 +229,18 @@ function ligarCampos() {
       renderSeletor();
     });
   });
+
+  // Botão fechar do player flutuante
+  const btnFechar = $("fechar-player-admin");
+  if (btnFechar) {
+    btnFechar.addEventListener("click", () => {
+      if (playerAdmin && playerPronto && typeof playerAdmin.pauseVideo === "function") {
+        playerAdmin.pauseVideo();
+      }
+      const box = $("player-admin-box");
+      if (box) box.hidden = true;
+    });
+  }
 
   // Botões de inserir imagem ilustrativa na introdução
   document.querySelectorAll("button[data-inserir-img]").forEach(btn => {
@@ -341,7 +419,7 @@ $("ficha").addEventListener("click", e => {
 
 /* ---------- faixas ---------- */
 function rotuloToggleLetra(recolhida, qtdLinhas) {
-  const info = qtdLinhas ? ` (${qtdLinhas} ${qtdLinhas === 1 ? "verso" : "versos"})` : "";
+  const info = qtdLinhas ? ` (${qtdLinhas} ${qtdLinhas === 1 ? "verso" : "versos"})` : " (instrumental)";
   return (recolhida ? "Expandir letra" : "Recolher letra") + info;
 }
 
@@ -386,7 +464,7 @@ function renderFaixas() {
         <textarea data-c="intro" rows="3" placeholder="Contexto geral sobre a música…">${esc(f.intro || "")}</textarea>
       </div>
       <div class="letra-colapsavel" data-letra-bloco ${recolhida ? "hidden" : ""}>
-        <label class="largo">Letra (uma linha por verso)
+        <label class="largo">Letra (uma linha por verso — deixe em branco se for instrumental)
           <textarea data-c="letra" rows="8">${esc(textoLetra(f.linhas))}</textarea>
         </label>
         <div class="tempos" data-tempos></div>
@@ -435,7 +513,7 @@ function parseNotas(txt) {
 function renderTempos(d, f) {
   const c = d.querySelector("[data-tempos]");
   if (!(f.linhas || []).length) {
-    c.innerHTML = '<p class="ajuda">Cole a letra acima para criar as linhas.</p>';
+    c.innerHTML = '<p class="ajuda">Sem letra cadastrada (faixa instrumental) — ou cole a letra acima para criar as linhas.</p>';
     return;
   }
   c.innerHTML = f.linhas.map((l, k) => `
@@ -461,7 +539,11 @@ function aplicarLetra(d, f, txt) {
   atualizarTextoLetra(d, f);
   atualizarRotulosLetraFaixa(d, parseInt(d.dataset.f, 10), f);
   marcarSujo();
-  msg(semTempo ? `${f.linhas.length} linha(s) lidas. ${semTempo} sem tempo ainda.` : `${f.linhas.length} linha(s) lidas com tempo.`);
+  if (!f.linhas.length) {
+    msg("Letra limpa (faixa marcada como instrumental).");
+  } else {
+    msg(semTempo ? `${f.linhas.length} linha(s) lidas. ${semTempo} sem tempo ainda.` : `${f.linhas.length} linha(s) lidas com tempo.`);
+  }
 }
 
 $("faixas").addEventListener("change", e => {
@@ -530,7 +612,6 @@ $("faixas").addEventListener("click", e => {
   if (acao === "remover") {
     if (confirm("Remover esta faixa?")) {
       a.faixas.splice(i, 1);
-      // Ajusta índices recolhidos após remoção
       const novoSet = new Set();
       letrasRecolhidas.forEach(idx => {
         if (idx < i) novoSet.add(idx);
@@ -545,7 +626,16 @@ $("faixas").addEventListener("click", e => {
     else letrasRecolhidas.add(i);
     atualizarRotulosLetraFaixa(d, i, f);
   } else if (acao === "video") {
-    carregarVideo(f.youtubeId, i);
+    // Lê o valor direto do campo caso o usuário tenha acabado de colar sem sair do input
+    const campoYt = d.querySelector("input[data-c='youtubeId']");
+    if (campoYt && campoYt.value.trim()) {
+      const limpo = idYouTube(campoYt.value);
+      if (limpo) {
+        f.youtubeId = limpo;
+        campoYt.value = limpo;
+      }
+    }
+    carregarVideo(f.youtubeId || (campoYt ? campoYt.value : ""), i);
   } else if (acao === "img-nota") {
     const ta = d.querySelector("textarea[data-c='notas']");
     if (ta) iniciarUploadMidia(ta, false);
@@ -558,7 +648,7 @@ $("faixas").addEventListener("click", e => {
   } else if (acao === "ir") {
     const k = parseInt(btn.closest(".tempo-linha").dataset.k, 10);
     const t = f.linhas[k].t;
-    if (t != null && playerAdmin && playerAdmin.seekTo) playerAdmin.seekTo(t, true);
+    if (t != null && playerAdmin && playerPronto && playerAdmin.seekTo) playerAdmin.seekTo(t, true);
   }
 });
 
@@ -571,7 +661,6 @@ document.addEventListener("keydown", e => {
   const f = a.faixas[ctxFaixa];
   const k = (f.linhas || []).findIndex(l => l.t == null);
   if (k < 0) { msg("Todas as linhas desta faixa já têm tempo."); return; }
-  // Se a letra estiver recolhida, expande para visualizar a marcação
   if (letrasRecolhidas.has(ctxFaixa)) {
     letrasRecolhidas.delete(ctxFaixa);
     const card = document.querySelector(`.faixa-admin[data-f="${ctxFaixa}"]`);
@@ -758,6 +847,7 @@ $("publicar").addEventListener("click", async () => {
 /* ---------- início ---------- */
 (async () => {
   carregarFontes();
+  checarYouTubePronto();
   popularListas();
   ligarCampos();
   albuns = await carregarAlbuns();

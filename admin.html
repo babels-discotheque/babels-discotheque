@@ -105,8 +105,8 @@
         </div>
       </div>
       <p class="ajuda" style="margin:8px 0 16px">
-        Cole a letra no formato <code>[00:02.03] português | inglês</code>, uma linha por verso. Os tempos são lidos automaticamente.
-        Para marcar sem digitar: carregue o vídeo no painel, toque a música e clique em <b>marcar</b> na linha certa,
+        Cole a letra no formato <code>[00:02.03] português | inglês</code>, uma linha por verso (ou deixe em branco para faixas instrumentais).
+        Para marcar sem digitar: clique em <b>Carregar vídeo no painel</b>, toque a música e clique em <b>marcar</b> na linha certa,
         ou pressione <b>M</b> para marcar a primeira linha sem tempo no momento atual.
       </p>
       <div id="faixas"></div>
@@ -129,10 +129,18 @@
 <datalist id="lista-grupos"></datalist>
 <datalist id="lista-funcoes"></datalist>
 
-<div class="player-admin glass"><div id="player-admin"></div></div>
+<div class="player-admin glass" id="player-admin-box" hidden>
+  <div class="player-admin-topo">
+    <span id="player-admin-titulo">Player</span>
+    <button type="button" class="player-admin-fechar" id="fechar-player-admin" title="Fechar player">×</button>
+  </div>
+  <div class="player-admin-corpo">
+    <div id="player-admin"></div>
+  </div>
+</div>
 
 <script src="js/comum.js"></script>
-<script src="https://www.youtube.com/iframe_api"></script>
 <script src="js/admin.js"></script>
+<script src="https://www.youtube.com/iframe_api"></script>
 </body>
 </html>

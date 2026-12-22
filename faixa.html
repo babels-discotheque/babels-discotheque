@@ -24,7 +24,7 @@
     </nav>
   </div>
 
-  <div class="janela-faixa">
+  <div class="janela-faixa" id="janela-faixa">
     <section class="quad glass letra inline" id="letra">
       <p class="rot">Lyrics</p>
       <div id="blocos"></div>
@@ -37,8 +37,8 @@
 
     <section class="quad glass inline" id="notas">
       <div class="notas-topo">
-        <p class="rot" style="margin:0">Footnotes</p>
-        <label class="switch-ctl" title="Auto-scroll lyrics">
+        <p class="rot" id="rot-notas" style="margin:0">Footnotes</p>
+        <label class="switch-ctl" id="ctl-auto" title="Auto-scroll lyrics">
           <span class="switch-texto">Auto-scroll</span>
           <input type="checkbox" id="auto" checked>
           <span class="switch-trilha" aria-hidden="true"></span>
@@ -46,6 +46,7 @@
       </div>
       <div id="lista-notas" class="pilha-notas"></div>
       <p class="vazio-n" id="sem-nota">No notes for this section.</p>
+      <div id="autores-instrumental" class="letra-autores autores-instrumental" hidden></div>
     </section>
   </div>
 </main>
@@ -63,11 +64,12 @@
 
   const NOTA_DURACAO = 18; // seconds in focus before gently fading
   let faixa = null, albumAtual = null, indiceAtual = -1, player = null, timer = null;
-  let ultimaAtiva = -1, notasPreparadas = [], temIntroFaixa = false;
+  let ultimaAtiva = -1, notasPreparadas = [], temIntroFaixa = false, temLetra = false;
   let ultimoEstadoNotas = "";
 
+  // Faixas instrumentais (sem letra) também são válidas desde que tenham vídeo no YouTube.
   function faixaPronta(f) {
-    return Boolean(f && f.youtubeId && f.linhas && f.linhas.length);
+    return Boolean(f && f.youtubeId);
   }
 
   (async () => {
@@ -100,6 +102,8 @@
     } else {
       sub.hidden = true;
     }
+
+    temLetra = Boolean(faixa.linhas && faixa.linhas.length);
 
     configurarNavegacao();
     montarLetra();
@@ -140,6 +144,26 @@
   }
 
   function montarLetra() {
+    const autores = (faixa.autores || "").trim();
+    const autoresHtml = autores
+      ? `<span class="autores-rot">Written by</span><span class="autores-nomes">${esc(autores)}</span>`
+      : "";
+
+    if (!temLetra) {
+      // Modo instrumental: player em destaque à esquerda e notas/créditos à direita
+      document.getElementById("janela-faixa").classList.add("instrumental");
+      document.getElementById("letra").hidden = true;
+      document.getElementById("ctl-auto").hidden = true;
+      document.getElementById("rot-notas").textContent = "Instrumental Track";
+
+      if (autoresHtml) {
+        const boxInst = document.getElementById("autores-instrumental");
+        boxInst.innerHTML = autoresHtml;
+        boxInst.hidden = false;
+      }
+      return;
+    }
+
     const blocos = document.getElementById("blocos");
     faixa.linhas.forEach((l, i) => {
       const d = document.createElement("div");
@@ -155,12 +179,9 @@
       blocos.appendChild(d);
     });
 
-    const autores = (faixa.autores || "").trim();
-    const boxAutores = document.getElementById("autores-faixa");
-    if (autores) {
-      boxAutores.innerHTML =
-        `<span class="autores-rot">Written by</span>` +
-        `<span class="autores-nomes">${esc(autores)}</span>`;
+    if (autoresHtml) {
+      const boxAutores = document.getElementById("autores-faixa");
+      boxAutores.innerHTML = autoresHtml;
       boxAutores.hidden = false;
     }
   }
@@ -168,6 +189,7 @@
   // Notas em pilha: introdução da faixa (se houver) fica sempre como 1º item; notas da letra sincronizam abaixo.
   function montarNotas() {
     const lista = document.getElementById("lista-notas");
+    const semNota = document.getElementById("sem-nota");
     const introTexto = (faixa.intro || "").trim();
     temIntroFaixa = Boolean(introTexto);
 
@@ -183,12 +205,15 @@
           `</div>` +
         `</div>`;
       lista.appendChild(wrapIntro);
-      document.getElementById("sem-nota").classList.add("oculto");
+      semNota.classList.add("oculto");
+    } else if (!temLetra) {
+      semNota.textContent = "This is an instrumental piece with no lyrics.";
     }
 
+    const linhas = faixa.linhas || [];
     notasPreparadas = (faixa.notas || [])
-      .filter(n => faixa.linhas[n.linha] && faixa.linhas[n.linha].t != null)
-      .map(n => ({ texto: n.texto, _t: faixa.linhas[n.linha].t }))
+      .filter(n => linhas[n.linha] && linhas[n.linha].t != null)
+      .map(n => ({ texto: n.texto, _t: linhas[n.linha].t }))
       .sort((a, b) => a._t - b._t);
 
     notasPreparadas.forEach((n, i) => {
@@ -202,15 +227,19 @@
   function criarPlayer(videoId) {
     const iniciar = () => {
       if (player) player.destroy();
+      const playerVars = { rel: 0, modestbranding: 1 };
+      if (location.protocol.startsWith("http")) playerVars.origin = location.origin;
       player = new YT.Player("player", {
         width: "100%",
         height: "100%",
         videoId,
-        playerVars: { rel: 0, modestbranding: 1 },
+        playerVars,
         events: {
           onReady: () => {
             clearInterval(timer);
-            timer = setInterval(atualizar, 50);
+            if (temLetra || notasPreparadas.length) {
+              timer = setInterval(atualizar, 50);
+            }
           }
         }
       });
@@ -224,16 +253,18 @@
     const t = player.getCurrentTime();
 
     // Letra sincronizada com transição suave
-    let ativa = -1;
-    faixa.linhas.forEach((l, i) => { if (l.t != null && l.t <= t) ativa = i; });
-    if (ativa !== ultimaAtiva) {
-      ultimaAtiva = ativa;
-      document.querySelectorAll(".par.ativa").forEach(el => el.classList.remove("ativa"));
-      const el = document.querySelector(`.par[data-i="${ativa}"]`);
-      if (el) {
-        el.classList.add("ativa");
-        if (document.getElementById("auto").checked) {
-          el.scrollIntoView({ block: "center", behavior: "smooth" });
+    if (temLetra) {
+      let ativa = -1;
+      faixa.linhas.forEach((l, i) => { if (l.t != null && l.t <= t) ativa = i; });
+      if (ativa !== ultimaAtiva) {
+        ultimaAtiva = ativa;
+        document.querySelectorAll(".par.ativa").forEach(el => el.classList.remove("ativa"));
+        const el = document.querySelector(`.par[data-i="${ativa}"]`);
+        if (el) {
+          el.classList.add("ativa");
+          if (document.getElementById("auto").checked) {
+            el.scrollIntoView({ block: "center", behavior: "smooth" });
+          }
         }
       }
     }
@@ -277,7 +308,6 @@
       const semNota = document.getElementById("sem-nota");
       semNota.classList.toggle("oculto", temIntroFaixa || idxAtual >= 0);
 
-      // Mantém a nota ativa visível dentro da caixa de notas sem mover a rolagem da página inteira
       if (alvoAtivo) {
         const box = document.getElementById("notas");
         setTimeout(() => {

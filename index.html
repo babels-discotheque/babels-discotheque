@@ -12,8 +12,22 @@
 </header>
 
 <main>
+  <section class="hero-home">
+    <h1>Babel’s Discotheque</h1>
+    <p>The <strong>Babel’s Discotheque</strong> is a sound propulsion project aimed at breaking down geographical and linguistic barriers. Our mission is to make exceptional non-English music accessible and popular.</p>
+  </section>
+
   <div id="grade" class="grade"></div>
   <p id="vazio" class="vazio" hidden>No albums added yet.</p>
+
+  <section class="contribuir glass">
+    <h2>Contribute</h2>
+    <p>Would you like to contribute to the project with translations, cultural notes, or album suggestions?</p>
+    <div class="contribuir-acoes">
+      <button type="button" class="btn-fantasma" id="btn-contato" aria-expanded="false">Get in touch</button>
+    </div>
+    <div id="contato-revelado" class="contato-revelado" hidden></div>
+  </section>
 </main>
 
 <footer class="rodape">
@@ -24,6 +38,7 @@
 <script src="js/comum.js"></script>
 <script>
   carregarFontes();
+
   (async () => {
     const albuns = await carregarAlbuns();
     const grade = document.getElementById("grade");
@@ -40,6 +55,50 @@
         <h2>${esc(a.titulo)}</h2>
         <p>${esc(a.artista || "")}${a.ano ? " · " + esc(a.ano) : ""}</p>`;
       grade.appendChild(el);
+    });
+  })();
+
+  // E-mail só aparece quando o visitante clica no botão
+  (() => {
+    const btn = document.getElementById("btn-contato");
+    const box = document.getElementById("contato-revelado");
+    if (!btn || !box) return;
+
+    btn.addEventListener("click", () => {
+      const aberto = !box.hidden;
+      if (aberto) {
+        box.hidden = true;
+        btn.setAttribute("aria-expanded", "false");
+        btn.textContent = "Get in touch";
+        return;
+      }
+
+      const addr = ["v.h.furman", "gmail.com"].join("@");
+      if (!box.dataset.pronto) {
+        const assunto = encodeURIComponent("Contributing to Babel's Discotheque");
+        box.innerHTML =
+          `<span class="contato-rot">Send an email to</span>` +
+          `<div class="contato-linha">` +
+            `<a class="contato-email" href="mailto:${addr}?subject=${assunto}">${addr}</a>` +
+            `<button type="button" class="btn-fantasma btn-mini" id="btn-copiar-email">Copy</button>` +
+          `</div>`;
+        box.dataset.pronto = "1";
+
+        const btnCopiar = document.getElementById("btn-copiar-email");
+        btnCopiar.addEventListener("click", async () => {
+          try {
+            await navigator.clipboard.writeText(addr);
+            btnCopiar.textContent = "Copied!";
+            setTimeout(() => { btnCopiar.textContent = "Copy"; }, 2000);
+          } catch (e) {
+            btnCopiar.textContent = "Copy manually";
+          }
+        });
+      }
+
+      box.hidden = false;
+      btn.setAttribute("aria-expanded", "true");
+      btn.textContent = "Hide email";
     });
   })();
 </script>

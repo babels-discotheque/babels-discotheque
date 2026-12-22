@@ -229,17 +229,100 @@ main{
 .btn:disabled,.btn-fantasma.desativado{opacity:.32;cursor:default;pointer-events:none;transform:none}
 .btn-mini{padding:6px 12px;font-size:12px}
 
-/* acervo: preto e branco, só as capas têm cor */
-.grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:24px}
-.card-album{display:block;padding:14px;transition:transform .25s ease}
+/* página inicial: apresentação + grade em 3 colunas + convite para contribuir */
+.hero-home{
+  max-width:740px;
+  margin:14px auto 46px;
+  text-align:center;
+}
+.hero-home h1{
+  font-size:clamp(34px,5.2vw,58px);
+  line-height:1.02;
+  letter-spacing:.04em;
+  margin:0 0 18px;
+  color:var(--texto);
+}
+.hero-home p{
+  margin:0;
+  font-size:16px;
+  font-weight:300;
+  line-height:1.8;
+  color:var(--texto-suave);
+}
+.hero-home strong{
+  color:var(--texto);
+  font-weight:700;
+}
+
+.grade{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:28px;
+}
+.card-album{display:block;padding:16px;transition:transform .25s ease}
 .card-album:hover{transform:translateY(-4px)}
 .capa{aspect-ratio:1;border-radius:16px;overflow:hidden;background:rgba(255,255,255,.06)}
 .capa img{width:100%;height:100%;object-fit:cover;display:block}
 .card-album h2{
-  font-size:16px;color:var(--texto);margin:12px 0 3px;
+  font-size:18px;color:var(--texto);margin:14px 0 4px;
   font-weight:700;letter-spacing:.02em;
 }
-.card-album p{margin:0;color:var(--texto-suave);font-size:13px}
+.card-album p{margin:0;color:var(--texto-suave);font-size:13.5px}
+
+.contribuir{
+  margin-top:54px;
+  padding:30px 28px;
+  text-align:center;
+}
+.contribuir h2{
+  font-size:19px;
+  letter-spacing:.06em;
+  margin:0 0 10px;
+  color:var(--texto);
+}
+.contribuir p{
+  max-width:560px;
+  margin:0 auto 18px;
+  font-size:14.5px;
+  font-weight:300;
+  line-height:1.7;
+  color:var(--texto-suave);
+}
+.contribuir-acoes{
+  display:flex;
+  justify-content:center;
+}
+.contato-revelado{
+  margin-top:18px;
+  padding-top:16px;
+  border-top:1px solid rgba(255,255,255,.1);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:8px;
+}
+.contato-revelado[hidden]{display:none}
+.contato-rot{
+  font-size:11.5px;
+  text-transform:uppercase;
+  letter-spacing:.08em;
+  color:var(--texto-suave);
+}
+.contato-linha{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  flex-wrap:wrap;
+}
+.contato-email{
+  font-size:15px;
+  font-weight:600;
+  color:var(--texto);
+  text-decoration:underline;
+  text-underline-offset:4px;
+}
+.contato-email:hover{opacity:.8}
 
 /* página do álbum: capa à direita, título grande + faixa do artista + origem/ano à esquerda, texto recolhível abaixo */
 .album{padding:32px 34px;margin-bottom:22px}
@@ -341,6 +424,18 @@ main{
 .faixa:hover{background:rgba(255,255,255,.08)}
 .faixa.fora{opacity:.45;pointer-events:none}
 .faixa small{color:var(--texto-suave);font-variant-numeric:tabular-nums}
+.faixa-nome{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.faixa-tag{
+  font-style:normal;
+  font-size:10.5px;
+  text-transform:uppercase;
+  letter-spacing:.07em;
+  padding:2px 8px;
+  border-radius:999px;
+  background:rgba(255,255,255,.08);
+  border:1px solid rgba(255,255,255,.14);
+  color:var(--texto-suave);
+}
 
 /* ficha técnica: nome/marca maior à esquerda, traço sutil, função à direita */
 .ficha-grupo{margin-bottom:20px}
@@ -411,11 +506,23 @@ main{
   height:calc(100vh - 220px);
   min-height:540px;
 }
+/* modo instrumental (sem letra): player maior à esquerda, notas/créditos à direita */
+.janela-faixa.instrumental{
+  grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);
+  grid-template-rows:auto;
+  height:auto;
+  min-height:0;
+  align-items:start;
+}
+.janela-faixa.instrumental .player{
+  max-height:none;
+}
 .quad{padding:18px 20px;overflow:auto;min-height:0}
 .letra{
   grid-row:1 / span 2;
   padding:18px 14px 18px 10px;
 }
+.letra[hidden]{display:none}
 .letra .rot{padding-left:6px}
 .player{
   padding:0;
@@ -487,7 +594,7 @@ main{
 .par.ativa .en{color:rgba(255,255,255,.86)}
 .par.ativa .num-verso{color:var(--acc);opacity:.72}
 
-/* autores ao fim da letra */
+/* autores ao fim da letra (ou no painel instrumental) */
 .letra-autores{
   margin:18px 10px 6px 32px;
   padding-top:14px;
@@ -495,6 +602,10 @@ main{
   display:flex;
   flex-direction:column;
   gap:4px;
+}
+.letra-autores[hidden]{display:none}
+.autores-instrumental{
+  margin:14px 0 0;
 }
 .autores-rot{
   font-size:10.5px;
@@ -529,6 +640,7 @@ main{
   user-select:none;
   transition:background .25s ease,border-color .25s ease;
 }
+.switch-ctl[hidden]{display:none}
 .switch-ctl:hover{
   background:rgba(255,255,255,.09);
   border-color:rgba(255,255,255,.18);
@@ -715,9 +827,72 @@ main{
 .ficha-linha{display:grid;grid-template-columns:1fr 1fr 1.4fr auto;gap:8px;align-items:end;margin-bottom:10px}
 .barra{position:sticky;bottom:16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 18px;z-index:4}
 .barra #status{flex:1;font-size:13.5px;color:var(--texto-suave);min-width:200px}
-.player-admin{position:fixed;right:18px;bottom:96px;width:300px;height:170px;padding:8px;z-index:6;border-radius:20px;overflow:hidden}
-.player-admin>div,.player-admin iframe{width:100% !important;height:100% !important;border:0;border-radius:14px;display:block}
+
+/* player flutuante no admin */
+.player-admin{
+  position:fixed;
+  right:18px;
+  bottom:96px;
+  width:320px;
+  padding:8px;
+  z-index:6;
+  border-radius:20px;
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+}
+.player-admin[hidden]{display:none}
+.player-admin-topo{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  padding:2px 6px 0;
+  font-size:11.5px;
+  color:var(--texto-suave);
+}
+.player-admin-topo span{
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+.player-admin-fechar{
+  background:rgba(255,255,255,.08);
+  color:var(--texto);
+  border:1px solid rgba(255,255,255,.16);
+  border-radius:999px;
+  width:22px;
+  height:22px;
+  line-height:1;
+  font-size:14px;
+  cursor:pointer;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  flex-shrink:0;
+}
+.player-admin-fechar:hover{background:rgba(255,255,255,.18)}
+.player-admin-corpo{
+  position:relative;
+  width:100%;
+  aspect-ratio:16 / 9;
+  border-radius:14px;
+  overflow:hidden;
+  background:#000;
+}
+.player-admin-corpo>div,.player-admin-corpo iframe{
+  position:absolute;
+  inset:0;
+  width:100% !important;
+  height:100% !important;
+  border:0;
+  display:block;
+}
 .previa-capa{width:120px;height:120px;border-radius:14px;object-fit:cover;margin-top:8px}
+
+@media (max-width:860px){
+  .grade{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+}
 
 @media (max-width:760px){
   .album{padding:22px 20px}
@@ -733,9 +908,13 @@ main{
   .intro .midia-bloco.flutuar-dir figcaption,
   .intro .midia-bloco.flutuar-esq figcaption{text-align:center}
   .cabecalho-faixa{align-items:flex-start}
-  .janela-faixa{grid-template-columns:1fr;grid-template-rows:auto;height:auto;min-height:0}
+  .janela-faixa,.janela-faixa.instrumental{grid-template-columns:1fr;grid-template-rows:auto;height:auto;min-height:0}
   .letra{grid-row:auto;max-height:60vh}
   .player{max-height:none}
-  .player-admin{width:220px;height:124px}
+  .player-admin{width:240px}
   .ficha-linha{grid-template-columns:1fr}
+}
+
+@media (max-width:540px){
+  .grade{grid-template-columns:1fr}
 }
