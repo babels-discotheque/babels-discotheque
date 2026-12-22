@@ -52,7 +52,7 @@
       {
         "titulo": "Brasil Pandeiro",
         "duracao": "03:53",
-        "youtubeId": "ifpvLOHCdAk",
+        "youtubeId": "gfeGjOg3HXA",
         "linhas": [
           {
             "t": 19.73,
@@ -61,7 +61,7 @@
           },
           {
             "t": 24.87,
-            "pt": "Eu fui à Penha, dui pedir à Padroeira para me ajudar",
+            "pt": "Eu fui à Penha, fui pedir à Padroeira para me ajudar",
             "en": "I went to Penha, I went to ask help to the Patroness"
           },
           {
@@ -311,39 +311,504 @@
             "texto": "[**Church of Our Lady of Penha**](https://en.wikipedia.org/wiki/Igreja_de_Nossa_Senhora_da_Penha), a 15th-century Catholic sanctuary located in the north zone of **Rio de Janeiro**. Built on top of a rock, it's famous for its **382-step staircase** where many the faithful fulfill religious vows by climbing it on foot or on their knees."
           },
           {
-            "linha": 2,
+            "linha": 3,
             "texto": "**Vintém Hill** and **Pindura Saia**, currently known as **Vigário Hill**, are both geographic elevations in which communities are located in Rio de Janeiro."
           },
           {
-            "linha": 3,
+            "linha": 6,
             "texto": "[**Uncle Sam**](https://en.wikipedia.org/wiki/Uncle_Sam) is a common national personification of the **United States of America**. The character's origins date back to the [**War of 1812**](https://en.wikipedia.org/wiki/War_of_1812), but only gained notoriety through the recruitment propaganda during [**World War I**](https://en.wikipedia.org/wiki/World_War_I)."
           },
           {
-            "linha": 4,
+            "linha": 9,
             "texto": "*‘Batucada’*, originally, means the gathering of percussions for the performance of services in Afro-Brazilian religions, like [**Candomblé**](https://en.wikipedia.org/wiki/Candombl%C3%A9) and [**Umbanda**](https://en.wikipedia.org/wiki/Umbanda). However, over time, the word became synonymous with group of drums, or simply percussion. So, for better understanding, from now on the term will be adapted as ‘drumming’."
           },
           {
-            "linha": 6,
+            "linha": 12,
             "texto": "[**Cuscuz**](https://pt.wikipedia.org/wiki/Cuscuz)  (or couscous)  is a Afro-Brazilian dish made of small steamed granules of semolina, often served with meat or vegetable sauce. [**Acarajé**](https://pt.wikipedia.org/wiki/Acaraj%C3%A9) and [**abará**](https://pt.wikipedia.org/wiki/Abar%C3%A1)  are both a tradicional Bahian bean dumpling, also of African origin; the difference is that acarajé is fried, while abará is boiled."
           },
           {
-            "linha": 7,
+            "linha": 13,
             "texto": "The **seat of government** of the **United States of America** and **official residence** of the president."
           },
           {
-            "linha": 7,
+            "linha": 14,
             "texto": "*‘Ioiô’* (masculine) and *‘Iaiá’* (feminine) was a **form of addressing** used by enslaved black people to refer to the slave owner’s children during the Brazilian colonial and imperial period. However, in the 20th century Bahia, the term evolved to become synonymous with something authentic, referring here to a genuinely Brazilian — or Bahian — drumming."
           },
           {
-            "linha": 9,
+            "linha": 16,
             "texto": "***‘Terreiro’*** is how the temples of Afro-Brazilian religions are known."
           },
           {
-            "linha": 13,
-            "texto": "*“Pastorinhas”* is how female dancers are called in [***Pastoril***](https://pt.wikipedia.org/wiki/Pastoril_%28m%C3%BAsica_e_dan%C3%A7a_dram%C3%A1tica%29), a traditional folkloric expression from Brazil's northeast that originated as a Christmas festival, staging with music and dance the shepherds' journey to Bethlehem to celebrate Jesus Christ's birth. Over time, *Pastoril* has evolved into an artistic genre that explores broader themes beyond the religious."
+            "linha": 21,
+            "texto": "*“Pastorinhas”* is how female dancers are called in [Pastoril](https://pt.wikipedia.org/wiki/Pastoril_%28m%C3%BAsica_e_dan%C3%A7a_dram%C3%A1tica%29), a traditional folkloric expression from Brazil's northeast that originated as a Christmas festival, staging with music and dance the shepherds' journey to Bethlehem to celebrate Jesus Christ's birth. Over time, *Pastoril* has evolved into an artistic genre that explores broader themes beyond the religious."
           }
         ],
         "tituloTraduzido": "Brazil Tambourine"
+      },
+      {
+        "titulo": "Preta Pretinha",
+        "tituloTraduzido": "Little Black Girl",
+        "duracao": "6:38",
+        "youtubeId": "awMgzlojvLw",
+        "linhas": [
+          {
+            "t": 9.8,
+            "pt": "Enquanto eu corria, assim eu ia lhe chamar",
+            "en": "As I ran, that's how I would call you"
+          },
+          {
+            "t": 14.5,
+            "pt": "Enquanto corria a barca, lhe chamar",
+            "en": "While the ferry passed by, call you"
+          },
+          {
+            "t": 18.56,
+            "pt": "Enquanto corria a barca, lhe chamar",
+            "en": "While the ferry passed by, call you"
+          },
+          {
+            "t": 22.18,
+            "pt": "Enquanto corria a barca",
+            "en": "While the ferry passed by"
+          },
+          {
+            "t": 25.47,
+            "pt": "Por minha cabeça não passava",
+            "en": "It didn't cross my mind"
+          },
+          {
+            "t": 29.43,
+            "pt": "Só, somente, só",
+            "en": "Só, only Só"
+          },
+          {
+            "t": 32.03,
+            "pt": "Assim vou lhe chamar, assim você vai ser",
+            "en": "That's how I'll call you, that's what you'll be"
+          },
+          {
+            "t": 37.18,
+            "pt": "Só, só, somente, só",
+            "en": "Só, Só, only Só"
+          },
+          {
+            "t": 39.56,
+            "pt": "Assim vou lhe chamar, assim você vai ser",
+            "en": "That's how I'll call you, that's what you'll be"
+          },
+          {
+            "t": 44.74,
+            "pt": "Só, somente, só",
+            "en": "Só, only Só"
+          },
+          {
+            "t": 47.46,
+            "pt": "Assim vou lhe chamar, assim você vai ser",
+            "en": "That's how I'll call you, that's what you'll be"
+          },
+          {
+            "t": 51.81,
+            "pt": "[Scat singing]",
+            "en": ""
+          },
+          {
+            "t": 62.27,
+            "pt": "Preta, preta, pretinha",
+            "en": "Black, black, little black girl"
+          },
+          {
+            "t": 65.99,
+            "pt": "Preta, preta, pretinha",
+            "en": "Black, black, little black girl"
+          },
+          {
+            "t": 69.67,
+            "pt": "Preta, preta, pretinha",
+            "en": "Black, black, little black girl"
+          },
+          {
+            "t": 73.55,
+            "pt": "Preta, preta, pretinha",
+            "en": "Black, black, little black girl"
+          },
+          {
+            "t": 119.03999999999999,
+            "pt": "Enquanto eu corria, assim eu ia lhe chamar",
+            "en": "As I ran, that's how I would call you"
+          },
+          {
+            "t": 123.54,
+            "pt": "Enquanto corria a barca, lhe chamar",
+            "en": "While the ferry passed by, call you"
+          },
+          {
+            "t": 127.41,
+            "pt": "Enquanto corria a barca, lhe chamar",
+            "en": "While the ferry passed by, call you"
+          },
+          {
+            "t": 131.38,
+            "pt": "Enquanto corria a barca",
+            "en": "While the ferry passed by"
+          },
+          {
+            "t": 134.54,
+            "pt": "Por minha cabeça não passava",
+            "en": "It didn't cross my mind"
+          },
+          {
+            "t": 138.5,
+            "pt": "Só, somente, só",
+            "en": "Só, only Só"
+          },
+          {
+            "t": 141.04,
+            "pt": "Assim vou lhe chamar, assim você vai ser",
+            "en": "That's how I'll call you, that's what you'll be"
+          },
+          {
+            "t": 146.39,
+            "pt": "Só, só, somente, só",
+            "en": "Só, Só, only Só"
+          },
+          {
+            "t": 148.52,
+            "pt": "Assim vou lhe chamar, assim você vai ser",
+            "en": "That's how I'll call you, that's what you'll be"
+          },
+          {
+            "t": 153.86,
+            "pt": "Só, só, somente, só",
+            "en": "Só, Só, only Só"
+          },
+          {
+            "t": 156.55,
+            "pt": "Assim vou lhe chamar, assim você vai ser",
+            "en": "That's how I'll call you, that's what you'll be"
+          },
+          {
+            "t": 160.97,
+            "pt": "[Scat singing]",
+            "en": ""
+          },
+          {
+            "t": 170.93,
+            "pt": "Preta, preta, pretinha",
+            "en": "Black, black, little black girl"
+          },
+          {
+            "t": 174.95,
+            "pt": "Preta, preta, pretinha",
+            "en": "Black, black, little black girl"
+          },
+          {
+            "t": 178.74,
+            "pt": "Preta, preta, pretinha",
+            "en": "Black, black, little black girl"
+          },
+          {
+            "t": 182.62,
+            "pt": "Preta, preta, pretinha",
+            "en": "Black, black, little black girl"
+          },
+          {
+            "t": 201.45,
+            "pt": "Enquanto eu corria, assim eu ia lhe chamar",
+            "en": "As I ran, that's how I would call you"
+          },
+          {
+            "t": 206.01,
+            "pt": "Enquanto corria a barca, lhe chamar",
+            "en": "While the ferry passed by, call you"
+          },
+          {
+            "t": 209.8,
+            "pt": "Enquanto corria a barca, lhe chamar",
+            "en": "While the ferry passed by, call you"
+          },
+          {
+            "t": 213.82,
+            "pt": "Enquanto corria a barca",
+            "en": "While the ferry passed by"
+          },
+          {
+            "t": 216.93,
+            "pt": "Por minha cabeça não passava",
+            "en": "It didn't cross my mind"
+          },
+          {
+            "t": 220.94,
+            "pt": "Só, somente, só",
+            "en": "Só, only Só"
+          },
+          {
+            "t": 223.49,
+            "pt": "Assim vou lhe chamar, assim você vai ser",
+            "en": "That's how I'll call you, that's what you'll be"
+          },
+          {
+            "t": 229.29,
+            "pt": "Só, só, somente, só",
+            "en": "Só, Só, only Só"
+          },
+          {
+            "t": 231.17000000000002,
+            "pt": "Assim vou lhe chamar, assim você vai ser",
+            "en": "That's how I'll call you, that's what you'll be"
+          },
+          {
+            "t": 236.26,
+            "pt": "Só, somente, só",
+            "en": "Só, only Só"
+          },
+          {
+            "t": 238.8,
+            "pt": "Assim vou lhe chamar, assim você vai ser",
+            "en": "That's how I'll call you, that's what you'll be"
+          },
+          {
+            "t": 243.93,
+            "pt": "Só, só, somente, só",
+            "en": "Só, Só, only Só"
+          },
+          {
+            "t": 246.45,
+            "pt": "Assim vou lhe chamar, assim você vai ser",
+            "en": "That's how I'll call you, that's what you'll be"
+          },
+          {
+            "t": 250.47,
+            "pt": "Eu ia lhe chamar (Enquanto corria a barca)",
+            "en": "I would call you (while the ferry passed by)"
+          },
+          {
+            "t": 254.1,
+            "pt": "Eu ia lhe chamar (Enquanto corria a barca)",
+            "en": "I would call you (while the ferry passed by)"
+          },
+          {
+            "t": 258.09,
+            "pt": "Lhe chamar (Enquanto corria a barca)",
+            "en": "Call you (while the ferry passed by)"
+          },
+          {
+            "t": 261.31,
+            "pt": "Eu ia lhe chamar (Enquanto corria a barca)",
+            "en": "I would call you (while the ferry passed by)"
+          },
+          {
+            "t": 265.59,
+            "pt": "Eu ia lhe chamar (Enquanto corria a barca)",
+            "en": "I would call you (while the ferry passed by)"
+          },
+          {
+            "t": 269.46,
+            "pt": "Lhe chamar (Enquanto corria a barca)",
+            "en": "Call you (while the ferry passed by)"
+          },
+          {
+            "t": 273.94,
+            "pt": "Abre a porta e a janela",
+            "en": "Open the door and the window"
+          },
+          {
+            "t": 277.7,
+            "pt": "E vem ver o sol nascer",
+            "en": "And come watch the sunrise"
+          },
+          {
+            "t": 281.4,
+            "pt": "Abre a porta e a janela",
+            "en": "Open the door and the window"
+          },
+          {
+            "t": 285.14,
+            "pt": "E vem ver o sol nascer",
+            "en": "And come watch the sunrise"
+          },
+          {
+            "t": 288.81,
+            "pt": "Abre a porta e a janela",
+            "en": "Open the door and the window"
+          },
+          {
+            "t": 292.87,
+            "pt": "E vem ver o sol nascer",
+            "en": "And come watch the sunrise"
+          },
+          {
+            "t": 296.8,
+            "pt": "Abre a porta e a janela",
+            "en": "Open the door and the window"
+          },
+          {
+            "t": 300.58,
+            "pt": "E vem ver o sol nascer",
+            "en": "And come watch the sunrise"
+          },
+          {
+            "t": 304.4,
+            "pt": "Abre a porta e a janela",
+            "en": "Open the door and the window"
+          },
+          {
+            "t": 308.24,
+            "pt": "E vem ver o sol nascer",
+            "en": "And come watch the sunrise"
+          },
+          {
+            "t": 312.21,
+            "pt": "Abre a porta e a janela",
+            "en": "Open the door and the window"
+          },
+          {
+            "t": 315.81,
+            "pt": "E vem ver o sol nascer",
+            "en": "And come watch the sunrise"
+          },
+          {
+            "t": 319.19,
+            "pt": "Eu sou um pássaro que vivo avoando",
+            "en": "I'm a bird that is always flying"
+          },
+          {
+            "t": 323.12,
+            "pt": "Vivo avoando sem nunca mais parar",
+            "en": "I'm always flying, without ever stopping"
+          },
+          {
+            "t": 327.03,
+            "pt": "Ai ai, ai ai saudade, não venha me matar",
+            "en": "Oh-oh, oh-oh longing, please don't kill me"
+          },
+          {
+            "t": 330.1,
+            "pt": "Ai ai, ai ai saudade, não venha me matar",
+            "en": "Oh-oh, oh-oh longing, please don't kill me"
+          },
+          {
+            "t": 333.93,
+            "pt": "Ai ai, saudade, não venha me matar",
+            "en": "Oh-oh, longing, please don't kill me"
+          },
+          {
+            "t": 337.65,
+            "pt": "Ai ai, ai ai saudade, não venha me matar",
+            "en": "Oh-oh, oh-oh longing, please don't kill me"
+          },
+          {
+            "t": 342.1,
+            "pt": "Lhe chamar",
+            "en": "Call you"
+          },
+          {
+            "t": 346.12,
+            "pt": "Lhe chamar",
+            "en": "Call you"
+          },
+          {
+            "t": 349.22,
+            "pt": "Eu ia lhe chamar",
+            "en": "I would call you"
+          },
+          {
+            "t": 353.06,
+            "pt": "Eu ia lhe chamar",
+            "en": "I would call you"
+          },
+          {
+            "t": 357.53,
+            "pt": "Lhe chamar (Lhe chamar)",
+            "en": "Call you (call you)"
+          },
+          {
+            "t": 359.46,
+            "pt": "Lhe chamar (Lhe chamar)",
+            "en": "Call you (call you)"
+          },
+          {
+            "t": 361.4,
+            "pt": "Lhe chamar (Lhe chamar)",
+            "en": "Call you (call you)"
+          },
+          {
+            "t": 363.3,
+            "pt": "Lhe chamar (Lhe chamar)",
+            "en": "Call you (call you)"
+          },
+          {
+            "t": 365.15,
+            "pt": "Lhe chamar (Lhe chamar)",
+            "en": "Call you (call you)"
+          },
+          {
+            "t": 367.18,
+            "pt": "Lhe chamar (Lhe chamar)",
+            "en": "Call you (call you)"
+          },
+          {
+            "t": 369.2,
+            "pt": "Lhe chamar (Lhe chamar)",
+            "en": "Call you (call you)"
+          },
+          {
+            "t": 371.16,
+            "pt": "Lhe chamar (Lhe chamar)",
+            "en": "Call you (call you)"
+          },
+          {
+            "t": 372.94,
+            "pt": "Lhe chamar",
+            "en": "Call you"
+          },
+          {
+            "t": 374.45,
+            "pt": "Enquanto corria a barca eu ia lhe chamar",
+            "en": "While the ferry passed by, I would call you"
+          },
+          {
+            "t": 378.04,
+            "pt": "Enquanto corria a barca eu ia lhe chamar",
+            "en": "While the ferry passed by, I would call you"
+          },
+          {
+            "t": 381.94,
+            "pt": "Enquanto corria a barca",
+            "en": "While the ferry passed by"
+          },
+          {
+            "t": 384.58,
+            "pt": "Lhe chamar, lhe chamar",
+            "en": "Call you, call you"
+          },
+          {
+            "t": 388.34,
+            "pt": "Lhe chamar, lhe chamar",
+            "en": "Call you, call you"
+          }
+        ],
+        "notas": [
+          {
+            "linha": 1,
+            "texto": "Ferry boats were the main way of crossing the [Guanabara Bay](https://en.wikipedia.org/wiki/Guanabara_Bay), which divides Niterói (the girl's city) and Rio de Janeiro (where the band was located), until the construction of the [Rio-Niterói bridge](https://en.wikipedia.org/wiki/Rio%E2%80%93Niter%C3%B3i_Bridge) in 1974."
+          },
+          {
+            "linha": 5,
+            "texto": "There's a play on words here, leading to another heartbreak story from **Luiz Galvão**. Rumors says that *\"Só\"* was the nickname of **Maria Socorro**, an old girlfriend from his teenage years in **Juazeiro**, who confessed to having \"danced\" with another man while he was out of town. In addition to being her nickname, *'só'* in Portuguese means 'only' or 'alone,' so the name subtly camouflages itself in the sentence, sounding something like\"lonely, all alone\", which results in many mistranslations."
+          },
+          {
+            "linha": 12,
+            "texto": "It's unknown which girl the 'black one' he's referring to might be, perhaps both or even a third one. The fact is that there's no racist connotation in the way he addresses the girl, as it's common in Brazil to portray physical characteristics in the diminutive form to show affection."
+          },
+          {
+            "linha": 51,
+            "texto": "This is a partial quote from the song [Cana Verde](https://youtu.be/PqgF-BaQbo0?si=UGwNP6vYLX-wMn0e&t=16) (1958), by **Tonico & Tinoco**."
+          },
+          {
+            "linha": 65,
+            "texto": "There's no translation for *'saudade'*, so it was adapted as 'longing'. But the feeling expressed here is not necessarily sadness or mourning."
+          }
+        ]
       }
     ]
   }
