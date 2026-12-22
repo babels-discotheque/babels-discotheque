@@ -78,6 +78,13 @@ function urlImagemValida(url) {
   return /^(https?:\/\/|\/?imagens\/)[^\s"'<>]+$/i.test(u);
 }
 
+// Aplica **negrito** e *itálico* em texto já escapado.
+function formatarEstilos(s) {
+  s = s.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+  s = s.replace(/\*([^*]+)\*/g, "<em>$1</em>");
+  return s;
+}
+
 // Marcação aceita no texto: **negrito**, *itálico*, [texto](https://endereco) e ![legenda](imagens/foto.jpg).
 // O texto é escapado primeiro, então nenhum HTML digitado é executado.
 function renderInline(txt) {
@@ -101,39 +108,70 @@ function renderInline(txt) {
     );
   });
 
-  // Links: [texto](url)
+  // Links: [texto](url) — suporta negrito/itálico dentro do texto do link
   s = s.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+|mailto:[^\s)]+)\)/g, (_, texto, url) =>
-    guardar(`<a href="${url}" target="_blank" rel="noopener">${texto}</a>`)
+    guardar(`<a href="${url}" target="_blank" rel="noopener">${formatarEstilos(texto)}</a>`)
   );
 
-  // Negrito e itálico
-  s = s.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
-  s = s.replace(/\*([^*]+)\*/g, "<em>$1</em>");
+  // Negrito e itálico no restante do texto
+  s = formatarEstilos(s);
 
   // Restaura tokens preservados
   return s.replace(/\u0000T(\d+)\u0000/g, (_, i) => tokens[Number(i)]);
 }
 
 // Transforma um texto com parágrafos (linha em branco separa parágrafos) em HTML.
-// Parágrafos compostos apenas por ![legenda](url) viram figuras em destaque.
+// Suporta: imagens em bloco (![legenda](url)) e citações em bloco (> texto).
 function paragrafos(txt) {
-  return String(txt || "")
-    .split(/\n\s*\n/)
-    .map(p => p.trim())
-    .filter(Boolean)
-    .map(p => {
-      const mImg = p.match(/^!\[([^\]]*)\]\(([^\s)]+)\)$/);
-      if (mImg && urlImagemValida(mImg[2])) {
-        const alt = esc(mImg[1].trim());
-        const url = esc(mImg[2].trim());
-        return `<figure class="midia-bloco">` +
+  const blocos = String(txt || "").replace(/\r\n?/g, "\n").split(/\n\s*\n/);
+  const html = [];
+
+  for (const bruto of blocos) {
+    const b = bruto.trim();
+    if (!b) continue;
+
+    // Parágrafo composto apenas por uma imagem vira figura em destaque
+    const mImg = b.match(/^!\[([^\]]*)\]\(([^\s)]+)\)$/);
+    if (mImg && urlImagemValida(mImg[2])) {
+      const alt = esc(mImg[1].trim());
+      const url = esc(mImg[2].trim());
+      html.push(
+        `<figure class="midia-bloco">` +
           `<img src="${url}" alt="${alt}" loading="lazy" data-zoom>` +
           (alt ? `<figcaption>${alt}</figcaption>` : "") +
-        `</figure>`;
+        `</figure>`
+      );
+      continue;
+    }
+
+    // Separa linhas iniciadas por ">" (blockquote) de linhas normais
+    const linhas = b.split("\n");
+    let i = 0;
+    while (i < linhas.length) {
+      if (/^\s*>/.test(linhas[i])) {
+        const cit = [];
+        while (i < linhas.length && /^\s*>/.test(linhas[i])) {
+          cit.push(linhas[i].replace(/^\s*>\s?/, ""));
+          i++;
+        }
+        const subBlocos = cit.join("\n").split(/\n\s*\n/).map(s => s.trim()).filter(Boolean);
+        const interno = subBlocos
+          .map(sb => `<p>${renderInline(sb).replace(/\n/g, "<br>")}</p>`)
+          .join("");
+        if (interno) html.push(`<blockquote>${interno}</blockquote>`);
+      } else {
+        const norm = [];
+        while (i < linhas.length && !/^\s*>/.test(linhas[i])) {
+          norm.push(linhas[i]);
+          i++;
+        }
+        const texto = norm.join("\n").trim();
+        if (texto) html.push(`<p>${renderInline(texto).replace(/\n/g, "<br>")}</p>`);
       }
-      return `<p>${renderInline(p).replace(/\n/g, "<br>")}</p>`;
-    })
-    .join("");
+    }
+  }
+
+  return html.join("");
 }
 
 // Lightbox simples para ampliar imagens ilustrativas ao clicar.

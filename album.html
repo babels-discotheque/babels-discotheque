@@ -14,6 +14,11 @@
 
 <main id="conteudo"></main>
 
+<footer class="rodape">
+  <p>Babel's Discotheque - Created by Furman</p>
+  <p>This is a non-profit artistic dissemination project, all rights reserved to the authors.</p>
+</footer>
+
 <script src="js/comum.js"></script>
 <script>
   carregarFontes();
@@ -76,7 +81,7 @@
     aplicarTema(a);
     document.title = a.titulo + " · Babel's Discotheque";
 
-    // Origem: cidade, país + linha + ano (gravadora vai para informações técnicas)
+    // Origem: cidade, país + linha + ano (gravadora fica na ficha técnica)
     const local = [a.cidade, a.pais].filter(Boolean).join(", ");
     const temLinhaOrigem = Boolean(local && a.ano);
 
@@ -148,12 +153,6 @@
         <h2>Ficha técnica</h2>
         ${ficha}
         ${blocoGravadora}
-      </section>` : ""}
-
-      ${a.notasTecnicas ? `
-      <section class="glass bloco inline">
-        <h2>Notas técnicas</h2>
-        ${paragrafos(a.notasTecnicas)}
       </section>` : ""}`;
 
     // Ajusta o título agora, após o carregamento das fontes e quando a tela redimensionar.

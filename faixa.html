@@ -16,7 +16,7 @@
   <div class="cabecalho-faixa" id="cabecalho-faixa" hidden>
     <div class="faixa-identidade">
       <h1 id="titulo-faixa" class="titulo-faixa-destaque"></h1>
-      <p id="subtitulo-faixa" class="subtitulo-faixa"></p>
+      <p id="subtitulo-faixa" class="subtitulo-faixa" hidden></p>
     </div>
     <nav class="nav-faixas" aria-label="Navegação entre faixas">
       <a id="btn-anterior" class="btn-fantasma btn-nav" href="#">← Anterior</a>
@@ -49,6 +49,11 @@
   </div>
 </main>
 
+<footer class="rodape">
+  <p>Babel's Discotheque - Created by Furman</p>
+  <p>This is a non-profit artistic dissemination project, all rights reserved to the authors.</p>
+</footer>
+
 <script src="js/comum.js"></script>
 <script src="https://www.youtube.com/iframe_api"></script>
 <script>
@@ -78,15 +83,22 @@
 
     aplicarTema(albumAtual);
     document.title = faixa.titulo + " · " + albumAtual.titulo;
-    document.getElementById("voltar").href = "album.html?id=" + encodeURIComponent(albumAtual.id);
+    const btnVoltar = document.getElementById("voltar");
+    btnVoltar.href = "album.html?id=" + encodeURIComponent(albumAtual.id);
+    btnVoltar.textContent = "← " + albumAtual.titulo;
 
-    // Display destacado do título e subtítulo
+    // Display destacado do título e da tradução do título
     document.getElementById("cabecalho-faixa").hidden = false;
     document.getElementById("titulo-faixa").textContent = faixa.titulo;
 
-    const parteAlbum = albumAtual.titulo + (albumAtual.ano ? ` (${albumAtual.ano})` : "");
-    const subtitulo = [albumAtual.artista, parteAlbum].filter(Boolean).join(" - ");
-    document.getElementById("subtitulo-faixa").textContent = subtitulo;
+    const sub = document.getElementById("subtitulo-faixa");
+    const trad = (faixa.tituloTraduzido || "").trim();
+    if (trad) {
+      sub.textContent = trad;
+      sub.hidden = false;
+    } else {
+      sub.hidden = true;
+    }
 
     configurarNavegacao();
     montarLetra();
@@ -163,6 +175,8 @@
     const iniciar = () => {
       if (player) player.destroy();
       player = new YT.Player("player", {
+        width: "100%",
+        height: "100%",
         videoId,
         playerVars: { rel: 0, modestbranding: 1 },
         events: {
@@ -215,7 +229,6 @@
           if (i === idxAtual) w.classList.add("ativa");
           else if (i === idxAtual - 1) w.classList.add("anterior");
         } else {
-          // Passado o tempo de destaque, a última nota permanece suavemente esmaecida acima até vir a próxima
           if (i === idxAtual) w.classList.add("anterior");
         }
       });

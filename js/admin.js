@@ -56,7 +56,12 @@ function carregarVideo(id, indiceFaixa) {
   if (playerAdmin && playerAdmin.loadVideoById) {
     playerAdmin.loadVideoById(id);
   } else {
-    playerAdmin = new YT.Player("player-admin", { videoId: id, playerVars: { rel: 0, modestbranding: 1 } });
+    playerAdmin = new YT.Player("player-admin", {
+      width: "100%",
+      height: "100%",
+      videoId: id,
+      playerVars: { rel: 0, modestbranding: 1 }
+    });
   }
 }
 
@@ -119,7 +124,6 @@ function carregarForm() {
   $("p-acc").value = hexValido(a.corComplementar) || "#ffffff";
   $("a-capa").value = a.capa || "";
   $("a-intro").value = a.intro || "";
-  $("a-notas").value = a.notasTecnicas || "";
   atualizarPrevia(a.capa);
   atualizarPreviaFonte();
   renderFicha();
@@ -131,7 +135,7 @@ function novoAlbum() {
     id: "novo-album-" + (albuns.length + 1),
     titulo: "Novo álbum", artista: "", ano: "", gravadora: "", cidade: "", pais: "",
     capa: "", corFundo: "#0b0b0b", corComplementar: "#ffffff", fonteTitulo: "Outfit",
-    intro: "", notasTecnicas: "", ficha: [], faixas: []
+    intro: "", ficha: [], faixas: []
   });
   atual = albuns.length - 1;
   marcarSujo();
@@ -143,7 +147,7 @@ function novoAlbum() {
 const CAMPOS_ALBUM = {
   "a-artista": "artista", "a-ano": "ano",
   "a-gravadora": "gravadora", "a-cidade": "cidade", "a-pais": "pais",
-  "a-capa": "capa", "a-intro": "intro", "a-notas": "notasTecnicas"
+  "a-capa": "capa", "a-intro": "intro"
 };
 
 function ligarCampos() {
@@ -158,7 +162,7 @@ function ligarCampos() {
     });
   });
 
-  // Botões de inserir imagem ilustrativa na introdução e notas técnicas
+  // Botões de inserir imagem ilustrativa na introdução
   document.querySelectorAll("button[data-inserir-img]").forEach(btn => {
     btn.addEventListener("click", () => {
       const ta = $(btn.dataset.inserirImg);
@@ -346,6 +350,7 @@ function renderFaixas() {
     d.innerHTML = `
       <div class="grid-form">
         <label>Título da faixa<input data-c="titulo" value="${esc(f.titulo)}"></label>
+        <label>Tradução do título (inglês)<input data-c="tituloTraduzido" value="${esc(f.tituloTraduzido || "")}" placeholder="Ex.: Brazil Tambourine"></label>
         <label>Duração (m:ss)<input data-c="duracao" value="${esc(f.duracao)}"></label>
         <label>Link ou ID do YouTube<input data-c="youtubeId" value="${esc(f.youtubeId)}"></label>
       </div>
@@ -509,7 +514,7 @@ $("add-faixa").addEventListener("click", () => {
   const a = alb();
   if (!a) return;
   a.faixas = a.faixas || [];
-  a.faixas.push({ titulo: "Nova faixa", duracao: "", youtubeId: "", linhas: [], notas: [] });
+  a.faixas.push({ titulo: "Nova faixa", tituloTraduzido: "", duracao: "", youtubeId: "", linhas: [], notas: [] });
   marcarSujo();
   renderFaixas();
 });
