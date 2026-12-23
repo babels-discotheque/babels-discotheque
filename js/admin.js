@@ -584,8 +584,8 @@ $("ficha").addEventListener("click", e => {
 });
 
 /* ---------- faixas ---------- */
-function rotuloToggleLetra(recolhida, qtdLinhas) {
-  const info = qtdLinhas ? ` (${qtdLinhas} ${qtdLinhas === 1 ? "verso" : "versos"})` : " (instrumental)";
+function rotuloToggleLetra(recolhida, qtdVersos) {
+  const info = qtdVersos ? ` (${qtdVersos} ${qtdVersos === 1 ? "verso" : "versos"})` : " (instrumental)";
   return (recolhida ? "Expandir letra" : "Recolher letra") + info;
 }
 
@@ -606,7 +606,7 @@ function renderFaixas() {
   if (!a) return;
   (a.faixas || []).forEach((f, i) => {
     const recolhida = letrasRecolhidas.has(i);
-    const qtd = (f.linhas || []).length;
+    const qtd = (f.linhas || []).filter(l => !ehLinhaPausa(l)).length;
     const posIntro = f.introPosicao === "fim" ? "fim" : "inicio";
     const d = document.createElement("div");
     d.className = "faixa-admin glass";
@@ -625,14 +625,22 @@ function renderFaixas() {
       </div>
       <div class="campo-com-midia md-editor">
         <div class="campo-topo">
-          <span>Introdução da faixa (<b>About this track</b>)</span>
-          <div class="seg-pos" role="group" aria-label="Posição em Footnotes">
-            <span class="seg-rot">Exibir em Footnotes:</span>
-            <button type="button" class="seg-btn ${posIntro === "inicio" ? "ativo" : ""}" data-acao="intro-pos" data-pos="inicio">No começo</button>
-            <button type="button" class="seg-btn ${posIntro === "fim" ? "ativo" : ""}" data-acao="intro-pos" data-pos="fim">No final</button>
+          <span><b>About this track</b> (texto contextual da faixa)</span>
+          <div class="seg-pos-wrap">
+            <div class="seg-pos" role="group" aria-label="Posição em Footnotes">
+              <span class="seg-rot">Exibir em Footnotes:</span>
+              <button type="button" class="seg-btn ${posIntro === "inicio" ? "ativo" : ""}" data-acao="intro-pos" data-pos="inicio">No começo</button>
+              <button type="button" class="seg-btn ${posIntro === "fim" ? "ativo" : ""}" data-acao="intro-pos" data-pos="fim">No final</button>
+            </div>
+            <div class="intro-tempo-box" data-intro-tempo-box ${posIntro === "fim" ? "" : "hidden"}>
+              <span class="seg-rot">Aparecer em:</span>
+              <input type="text" class="input-tempo-curto" data-c="introTempo" value="${f.introTempo == null || f.introTempo === "" ? "" : fmtTempo(Number(f.introTempo))}" placeholder="00:00.00" title="Tempo em que About this track aparece (deixe vazio para aparecer após a última nota)">
+              <button type="button" class="btn-fantasma btn-mini" data-acao="marcar-intro-tempo" title="Usar o tempo atual do vídeo">marcar</button>
+              <span class="ajuda-inline">(vazio = após última nota)</span>
+            </div>
           </div>
         </div>
-        <div class="md-toolbar" role="toolbar" aria-label="Formatação da introdução da faixa">
+        <div class="md-toolbar" role="toolbar" aria-label="Formatação de About this track">
           <button type="button" class="btn-tool" data-md="bold" title="Negrito (Ctrl+B)"><b>B</b></button>
           <button type="button" class="btn-tool" data-md="italic" title="Itálico (Ctrl+I)"><i>I</i></button>
           <button type="button" class="btn-tool" data-md="link" title="Hiperlink (Ctrl+K)">Link</button>
@@ -668,7 +676,7 @@ function renderFaixas() {
 
 function atualizarRotulosLetraFaixa(d, i, f) {
   const recolhida = letrasRecolhidas.has(i);
-  const qtd = (f.linhas || []).length;
+  const qtd = (f.linhas || []).filter(l => !ehLinhaPausa(l)).length;
   const bloco = d.querySelector("[data-letra-bloco]");
   if (bloco) bloco.hidden = recolhida;
   d.querySelectorAll("button[data-acao='toggle-letra']").forEach(b => {
@@ -695,14 +703,17 @@ function renderTempos(d, f) {
     c.innerHTML = '<p class="ajuda">Sem letra cadastrada (faixa instrumental) — ou cole a letra acima para criar as linhas.</p>';
     return;
   }
-  c.innerHTML = f.linhas.map((l, k) => `
-    <div class="tempo-linha" data-k="${k}">
+  c.innerHTML = f.linhas.map((l, k) => {
+    const pausa = ehLinhaPausa(l);
+    return `
+    <div class="tempo-linha${pausa ? " pausa" : ""}" data-k="${k}">
       <span>${k + 1}</span>
-      <span class="txt">${esc(l.pt)}</span>
+      <span class="txt${pausa ? " pausa-txt" : ""}">${pausa ? "pausa — remove destaque" : esc(l.pt)}</span>
       <input data-t value="${l.t == null ? "" : fmtTempo(l.t)}" placeholder="00:00.00">
       <button type="button" class="btn-fantasma" data-acao="marcar">marcar</button>
       <button type="button" class="btn-fantasma" data-acao="ir" title="Ir para este tempo">▶</button>
-    </div>`).join("");
+    </div>`;
+  }).join("");
 }
 
 // Atualiza o texto da letra para refletir os tempos atuais
@@ -718,10 +729,15 @@ function aplicarLetra(d, f, txt) {
   atualizarTextoLetra(d, f);
   atualizarRotulosLetraFaixa(d, parseInt(d.dataset.f, 10), f);
   marcarSujo();
-  if (!f.linhas.length) {
-    msg("Letra limpa (faixa marcada como instrumental).");
+  const versos = f.linhas.filter(l => !ehLinhaPausa(l)).length;
+  const pausas = f.linhas.length - versos;
+  if (!versos) {
+    msg("Sem versos (faixa marcada como instrumental).");
   } else {
-    msg(semTempo ? `${f.linhas.length} linha(s) lidas. ${semTempo} sem tempo ainda.` : `${f.linhas.length} linha(s) lidas com tempo.`);
+    const extraPausa = pausas ? ` e ${pausas} pausa(s)` : "";
+    msg(semTempo
+      ? `${versos} verso(s)${extraPausa} lidos. ${semTempo} linha(s) sem tempo ainda.`
+      : `${versos} verso(s)${extraPausa} lidos com tempo.`);
   }
 }
 
@@ -740,6 +756,11 @@ $("faixas").addEventListener("change", e => {
       return;
     }
     if (c === "notas") f.notas = parseNotas(el.value);
+    else if (c === "introTempo") {
+      const v = lerTempo(el.value);
+      f.introTempo = v;
+      el.value = v == null ? "" : fmtTempo(v);
+    }
     else if (c === "youtubeId") { f.youtubeId = idYouTube(el.value); el.value = f.youtubeId; }
     else {
       f[c] = el.value;
@@ -806,10 +827,20 @@ $("faixas").addEventListener("click", e => {
     d.querySelectorAll("button[data-acao='intro-pos']").forEach(b => {
       b.classList.toggle("ativo", b.dataset.pos === pos);
     });
+    const boxTempo = d.querySelector("[data-intro-tempo-box]");
+    if (boxTempo) boxTempo.hidden = pos !== "fim";
     marcarSujo();
     msg(pos === "fim"
-      ? "About this track configurado para aparecer no final (após a última nota)."
+      ? "About this track no final — defina o tempo desejado ou deixe vazio para entrar após a última nota."
       : "About this track configurado para aparecer no começo (antes das notas).");
+  } else if (acao === "marcar-intro-tempo") {
+    const t = tempoAtual();
+    if (t == null) { msg("Carregue o vídeo no painel antes de marcar.", true); return; }
+    f.introTempo = t;
+    const campo = d.querySelector("input[data-c='introTempo']");
+    if (campo) campo.value = fmtTempo(t);
+    marcarSujo();
+    msg(`About this track marcado para aparecer em ${fmtTempo(t)}.`);
   } else if (acao === "toggle-letra") {
     if (letrasRecolhidas.has(i)) letrasRecolhidas.delete(i);
     else letrasRecolhidas.add(i);
@@ -870,6 +901,7 @@ function adicionarNovaFaixa(rolarAteEla = false) {
     autores: "",
     intro: "",
     introPosicao: "inicio",
+    introTempo: null,
     duracao: "",
     youtubeId: "",
     linhas: [],

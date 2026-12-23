@@ -125,7 +125,7 @@
     // Faixas: prontas desde que tenham vídeo no YouTube (inclusive faixas instrumentais sem letra)
     const faixas = (a.faixas || []).map((f, i) => {
       const pronta = Boolean(f && f.youtubeId);
-      const instrumental = pronta && !(f.linhas && f.linhas.length);
+      const instrumental = pronta && !(f.linhas && f.linhas.some(l => !ehLinhaPausa(l)));
       const href = pronta ? `faixa.html?album=${encodeURIComponent(a.id)}&faixa=${i}` : "#";
       return `<a class="faixa ${pronta ? "" : "fora"}" href="${href}">
                 <span class="faixa-nome">${i + 1}. ${esc(f.titulo)}${instrumental ? '<em class="faixa-tag">Instrumental</em>' : ""}</span>

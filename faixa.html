@@ -62,15 +62,14 @@
   carregarFontes();
   ativarLightbox();
 
-  const LETRA_DURACAO = 5;  // segundos máximos que cada verso permanece em destaque
-  const NOTA_DURACAO = 18;  // segundos em foco antes de descansar suavemente
+  const NOTA_DURACAO = 18;  // segundos em foco antes de repousar suavemente
 
   let faixa = null, albumAtual = null, indiceAtual = -1;
   let indiceAnterior = -1, indiceProximo = -1;
   let player = null, playerPronto = false, ytPronto = false, videoPendente = null;
-  let timer = null, ultimaAtiva = -1, notasPreparadas = [];
+  let timer = null, ultimaAtiva = -1, itensNotas = [];
   let temIntroFaixa = false, introPosicao = "inicio", temLetra = false;
-  let ultimoEstadoNotas = "";
+  let ultimoEstadoNotas = "", ultimoIdxNotas = -1;
 
   // Faixas instrumentais (sem letra) também são válidas desde que tenham vídeo no YouTube.
   function faixaPronta(f) {
@@ -79,7 +78,7 @@
 
   function garantirTimer() {
     clearInterval(timer);
-    if (playerPronto && (temLetra || notasPreparadas.length)) {
+    if (playerPronto && (temLetra || itensNotas.length)) {
       timer = setInterval(atualizar, 50);
     }
   }
@@ -91,10 +90,11 @@
 
     indiceAtual = novoIndice;
     faixa = novaFaixa;
-    temLetra = Boolean(faixa.linhas && faixa.linhas.length);
+    temLetra = Boolean(faixa.linhas && faixa.linhas.some(l => !ehLinhaPausa(l)));
     introPosicao = faixa.introPosicao === "fim" ? "fim" : "inicio";
     ultimaAtiva = -1;
     ultimoEstadoNotas = "";
+    ultimoIdxNotas = -1;
 
     // Atualiza URL sem recarregar a página para manter transições imediatas
     const novaUrl = `faixa.html?album=${encodeURIComponent(albumAtual.id)}&faixa=${indiceAtual}`;
@@ -244,12 +244,21 @@
     }
 
     const blocos = document.getElementById("blocos");
+    let numVerso = 0;
+    let houvePausa = false;
     faixa.linhas.forEach((l, i) => {
+      // Linhas vazias apenas com tempo atuam como pausa (param o destaque anterior) e não aparecem na letra.
+      if (ehLinhaPausa(l)) {
+        houvePausa = numVerso > 0;
+        return;
+      }
+      numVerso++;
       const d = document.createElement("div");
-      d.className = "par";
+      d.className = "par" + (houvePausa ? " apos-pausa" : "");
+      houvePausa = false;
       d.dataset.i = i;
       d.innerHTML =
-        `<span class="num-verso">${i + 1}</span>` +
+        `<span class="num-verso">${numVerso}</span>` +
         `<div class="versos">` +
           `<div class="pt">${renderInline(l.pt)}</div>` +
           (l.en ? `<div class="en">${renderInline(l.en)}</div>` : "") +
@@ -265,57 +274,115 @@
     }
   }
 
-  // Notas em pilha: "About this track" aparece no início (antes das notas) ou no final (após o tempo da última nota).
+  // Notas em pilha invertida (mais recente em cima, mais antigas abaixo).
+  // "About this track" entra na mesma linha do tempo: no começo (-Infinity), em introTempo configurado ou após a última nota.
   function montarNotas() {
     const lista = document.getElementById("lista-notas");
     const semNota = document.getElementById("sem-nota");
     const introTexto = (faixa.intro || "").trim();
     temIntroFaixa = Boolean(introTexto);
 
-    const criarCardIntro = () => {
-      const wrapIntro = document.createElement("div");
-      wrapIntro.className = "nota-wrap nota-intro-wrap";
-      wrapIntro.id = "nota-intro";
-      wrapIntro.innerHTML =
-        `<div class="nota-inner">` +
-          `<div class="nota nota-intro">` +
-            `<span class="nota-tag">About this track</span>` +
-            `<div class="nota-corpo">${paragrafos(introTexto)}</div>` +
-          `</div>` +
-        `</div>`;
-      return wrapIntro;
-    };
-
     const linhas = faixa.linhas || [];
-    notasPreparadas = (faixa.notas || [])
+    const notasLista = (faixa.notas || [])
       .filter(n => linhas[n.linha] && linhas[n.linha].t != null)
-      .map(n => ({ texto: n.texto, _t: linhas[n.linha].t }))
+      .map(n => ({ tipo: "nota", texto: n.texto, _t: linhas[n.linha].t }))
       .sort((a, b) => a._t - b._t);
 
-    if (temIntroFaixa && introPosicao === "inicio") {
-      const w = criarCardIntro();
-      w.classList.add("ativa");
-      lista.appendChild(w);
-      semNota.classList.add("oculto");
+    notasLista.forEach((n, i) => { n.num = i + 1; });
+
+    itensNotas = [...notasLista];
+
+    if (temIntroFaixa) {
+      const rawTempo = faixa.introTempo;
+      const temTempoCustom = rawTempo != null && rawTempo !== "" && !isNaN(Number(rawTempo));
+      let tempoIntro = -Infinity;
+
+      if (introPosicao === "fim") {
+        if (temTempoCustom) {
+          tempoIntro = Number(rawTempo);
+        } else if (notasLista.length) {
+          tempoIntro = notasLista[notasLista.length - 1]._t + NOTA_DURACAO;
+        } else {
+          tempoIntro = -Infinity;
+        }
+      }
+
+      itensNotas.push({
+        tipo: "intro",
+        texto: introTexto,
+        _t: tempoIntro
+      });
+    } else if (!temLetra) {
+      semNota.textContent = "This is an instrumental piece with no lyrics.";
     }
 
-    notasPreparadas.forEach((n, i) => {
+    // Ordenação cronológica crescente; no CSS flex-direction: column-reverse coloca o mais recente no topo.
+    itensNotas.sort((a, b) => {
+      if (a._t !== b._t) return a._t - b._t;
+      if (a.tipo === b.tipo) return 0;
+      return a.tipo === "intro" ? 1 : -1;
+    });
+
+    itensNotas.forEach((item, idx) => {
       const wrap = document.createElement("div");
-      wrap.className = "nota-wrap nota-verso-wrap";
-      wrap.innerHTML = `<div class="nota-inner"><div class="nota"><b>${i + 1}</b>${renderInline(n.texto)}</div></div>`;
+      wrap.dataset.idx = idx;
+      if (item.tipo === "intro") {
+        wrap.className = "nota-wrap nota-intro-wrap";
+        wrap.innerHTML =
+          `<div class="nota-inner">` +
+            `<div class="nota nota-intro">` +
+              `<span class="nota-tag">About this track</span>` +
+              `<div class="nota-corpo">${paragrafos(item.texto)}</div>` +
+            `</div>` +
+          `</div>`;
+      } else {
+        wrap.className = "nota-wrap nota-verso-wrap";
+        wrap.innerHTML = `<div class="nota-inner"><div class="nota"><b>${item.num}</b>${renderInline(item.texto)}</div></div>`;
+      }
       lista.appendChild(wrap);
     });
 
-    if (temIntroFaixa && introPosicao === "fim") {
-      const w = criarCardIntro();
-      if (!notasPreparadas.length) {
-        // Se não há notas sincronizadas na letra, exibe imediatamente para não ficar escondida
-        w.classList.add("ativa");
-        semNota.classList.add("oculto");
+    atualizarNotas(0);
+  }
+
+  function atualizarNotas(t) {
+    let idxAtual = -1;
+    for (let i = 0; i < itensNotas.length; i++) {
+      if (itensNotas[i]._t <= t) idxAtual = i;
+      else break;
+    }
+
+    const itemAtual = idxAtual >= 0 ? itensNotas[idxAtual] : null;
+    // Notas normais repousam suavemente após 18s; "About this track" permanece nítido enquanto estiver no topo.
+    const descansando = Boolean(itemAtual && itemAtual.tipo === "nota" && t >= itemAtual._t + NOTA_DURACAO);
+
+    const estado = `${idxAtual}:${descansando ? 1 : 0}`;
+    if (estado === ultimoEstadoNotas) return;
+
+    const mudouIdx = idxAtual !== ultimoIdxNotas;
+    ultimoEstadoNotas = estado;
+    ultimoIdxNotas = idxAtual;
+
+    const wraps = document.querySelectorAll("#lista-notas .nota-wrap");
+    wraps.forEach((w, i) => {
+      w.classList.remove("ativa", "anterior", "antiga");
+      if (idxAtual < 0 || i > idxAtual) return;
+      if (i === idxAtual) {
+        w.classList.add(descansando ? "anterior" : "ativa");
+      } else if (i === idxAtual - 1) {
+        w.classList.add("anterior");
+      } else {
+        w.classList.add("antiga");
       }
-      lista.appendChild(w);
-    } else if (!temIntroFaixa && !temLetra) {
-      semNota.textContent = "This is an instrumental piece with no lyrics.";
+    });
+
+    const semNota = document.getElementById("sem-nota");
+    semNota.classList.toggle("oculto", idxAtual >= 0);
+
+    // Mantém o card mais recente sempre visível por inteiro no topo do painel de notas.
+    if (mudouIdx && idxAtual >= 0) {
+      const box = document.getElementById("notas");
+      box.scrollTo({ top: 0, behavior: "smooth" });
     }
   }
 
@@ -383,7 +450,7 @@
     }
     const t = player.getCurrentTime();
 
-    // Letra sincronizada com limite de 5s de destaque por verso (deixa claro o intervalo instrumental)
+    // Letra sincronizada: linhas vazias com tempo (ex.: [01:00.00]) removem o destaque da anterior
     if (temLetra) {
       let melhorIdx = -1;
       let melhorTempo = -Infinity;
@@ -393,7 +460,7 @@
           melhorIdx = i;
         }
       });
-      const ativa = (melhorIdx >= 0 && (t - melhorTempo) < LETRA_DURACAO) ? melhorIdx : -1;
+      const ativa = (melhorIdx >= 0 && !ehLinhaPausa(faixa.linhas[melhorIdx])) ? melhorIdx : -1;
 
       if (ativa !== ultimaAtiva) {
         ultimaAtiva = ativa;
@@ -410,70 +477,7 @@
       }
     }
 
-    // Notas de rodapé + "About this track" (no início ou após o tempo da última nota)
-    let idxAtual = -1;
-    for (let i = 0; i < notasPreparadas.length; i++) {
-      if (notasPreparadas[i]._t <= t) idxAtual = i;
-      else break;
-    }
-
-    const ultimoIdx = notasPreparadas.length - 1;
-    const descansando = idxAtual >= 0 && t >= notasPreparadas[idxAtual]._t + NOTA_DURACAO;
-    const introNoFimAtiva =
-      temIntroFaixa &&
-      introPosicao === "fim" &&
-      (notasPreparadas.length === 0 || (idxAtual === ultimoIdx && descansando));
-
-    const estado = `${idxAtual}:${descansando ? 1 : 0}:${introNoFimAtiva ? 1 : 0}`;
-    if (estado !== ultimoEstadoNotas) {
-      ultimoEstadoNotas = estado;
-
-      const wrapIntro = document.getElementById("nota-intro");
-      let alvoAtivo = null;
-
-      if (wrapIntro) {
-        wrapIntro.classList.remove("ativa", "anterior");
-        if (introPosicao === "inicio") {
-          if (idxAtual < 0) wrapIntro.classList.add("ativa");
-          else wrapIntro.classList.add("anterior");
-        } else {
-          if (introNoFimAtiva) {
-            wrapIntro.classList.add("ativa");
-            alvoAtivo = wrapIntro;
-          }
-        }
-      }
-
-      const wraps = document.querySelectorAll("#lista-notas .nota-verso-wrap");
-      wraps.forEach((w, i) => {
-        w.classList.remove("ativa", "anterior");
-        if (idxAtual < 0) return;
-        if (!descansando) {
-          if (i === idxAtual) {
-            w.classList.add("ativa");
-            alvoAtivo = w;
-          } else if (i === idxAtual - 1) {
-            w.classList.add("anterior");
-          }
-        } else {
-          if (i === idxAtual) w.classList.add("anterior");
-        }
-      });
-
-      const semNota = document.getElementById("sem-nota");
-      const mostrarVazio =
-        (!temIntroFaixa && idxAtual < 0) ||
-        (temIntroFaixa && introPosicao === "fim" && notasPreparadas.length > 0 && idxAtual < 0);
-      semNota.classList.toggle("oculto", !mostrarVazio);
-
-      if (alvoAtivo) {
-        const box = document.getElementById("notas");
-        setTimeout(() => {
-          const top = alvoAtivo.offsetTop - 20;
-          box.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
-        }, 120);
-      }
-    }
+    atualizarNotas(t);
   }
 
   (async () => {

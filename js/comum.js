@@ -296,7 +296,12 @@ function idYouTube(txt) {
 
 /* ---------- letra no formato colado ----------
    [00:02.03] Linha em português | Linha em inglês
+   Linha apenas com tempo (ex.: [01:00.00]) marca pausa e encerra o destaque anterior.
    Sem tempo, a linha entra mesmo assim (tempo vazio). */
+function ehLinhaPausa(l) {
+  return Boolean(l && !String(l.pt || "").trim() && !String(l.en || "").trim());
+}
+
 function parseLetra(txt) {
   const linhas = [];
   String(txt || "").split(/\r?\n/).forEach(bruta => {
@@ -306,18 +311,20 @@ function parseLetra(txt) {
     const t = m ? lerTempo(m[1]) : null;
     const resto = m ? m[2] : s;
     const partes = resto.split("|");
-    linhas.push({
-      t,
-      pt: (partes[0] || "").trim(),
-      en: partes.slice(1).join("|").trim()
-    });
+    const pt = (partes[0] || "").trim();
+    const en = partes.slice(1).join("|").trim();
+    if (!m && !pt && !en) return;
+    linhas.push({ t, pt, en });
   });
   return linhas;
 }
 
 function textoLetra(linhas) {
   return (linhas || []).map(l => {
+    if (ehLinhaPausa(l)) {
+      return l.t == null ? "" : `[${fmtTempo(l.t)}]`;
+    }
     const tempo = l.t == null ? "" : `[${fmtTempo(l.t)}] `;
     return tempo + l.pt + (l.en ? " | " + l.en : "");
-  }).join("\n");
+  }).filter(Boolean).join("\n");
 }
