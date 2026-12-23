@@ -47,8 +47,8 @@ function hexValido(h) {
   return t.toLowerCase();
 }
 
-// Aplica as cores e a fonte de título do álbum à página.
-// Se nenhuma fonte for especificada (ou for Outfit), usa Outfit em negrito e caixa alta.
+// Aplica as cores e a fonte especial do título do álbum e da música no player.
+// Os demais títulos e subtítulos permanecem em Outfit (em maiúsculo).
 function aplicarTema(album) {
   const s = document.documentElement.style;
   s.setProperty("--bg", hexValido(album.corFundo) || "#0b0b0b");

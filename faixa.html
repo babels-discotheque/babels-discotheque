@@ -62,9 +62,14 @@
   carregarFontes();
   ativarLightbox();
 
-  const NOTA_DURACAO = 18; // seconds in focus before gently fading
-  let faixa = null, albumAtual = null, indiceAtual = -1, player = null, timer = null;
-  let ultimaAtiva = -1, notasPreparadas = [], temIntroFaixa = false, temLetra = false;
+  const LETRA_DURACAO = 5;  // segundos máximos que cada verso permanece em destaque
+  const NOTA_DURACAO = 18;  // segundos em foco antes de descansar suavemente
+
+  let faixa = null, albumAtual = null, indiceAtual = -1;
+  let indiceAnterior = -1, indiceProximo = -1;
+  let player = null, playerPronto = false, ytPronto = false, videoPendente = null;
+  let timer = null, ultimaAtiva = -1, notasPreparadas = [];
+  let temIntroFaixa = false, introPosicao = "inicio", temLetra = false;
   let ultimoEstadoNotas = "";
 
   // Faixas instrumentais (sem letra) também são válidas desde que tenham vídeo no YouTube.
@@ -72,17 +77,29 @@
     return Boolean(f && f.youtubeId);
   }
 
-  (async () => {
-    const p = new URLSearchParams(location.search);
-    const albuns = await carregarAlbuns();
-    albumAtual = albuns.find(x => x.id === p.get("album"));
-    indiceAtual = parseInt(p.get("faixa"), 10);
-    faixa = albumAtual && albumAtual.faixas && albumAtual.faixas[indiceAtual];
-
-    if (!albumAtual || !faixaPronta(faixa)) {
-      document.querySelector("main").innerHTML = '<p class="vazio">Track not found.</p>';
-      return;
+  function garantirTimer() {
+    clearInterval(timer);
+    if (playerPronto && (temLetra || notasPreparadas.length)) {
+      timer = setInterval(atualizar, 50);
     }
+  }
+
+  function carregarFaixa(novoIndice, opcoes = {}) {
+    const { autoplay = false, historico = "none" } = opcoes;
+    const novaFaixa = albumAtual && albumAtual.faixas && albumAtual.faixas[novoIndice];
+    if (!albumAtual || !faixaPronta(novaFaixa)) return false;
+
+    indiceAtual = novoIndice;
+    faixa = novaFaixa;
+    temLetra = Boolean(faixa.linhas && faixa.linhas.length);
+    introPosicao = faixa.introPosicao === "fim" ? "fim" : "inicio";
+    ultimaAtiva = -1;
+    ultimoEstadoNotas = "";
+
+    // Atualiza URL sem recarregar a página para manter transições imediatas
+    const novaUrl = `faixa.html?album=${encodeURIComponent(albumAtual.id)}&faixa=${indiceAtual}`;
+    if (historico === "push") history.pushState({ faixa: indiceAtual }, "", novaUrl);
+    else if (historico === "replace") history.replaceState({ faixa: indiceAtual }, "", novaUrl);
 
     aplicarTema(albumAtual);
     document.title = faixa.titulo + " · " + albumAtual.titulo;
@@ -90,7 +107,6 @@
     btnVoltar.href = "album.html?id=" + encodeURIComponent(albumAtual.id);
     btnVoltar.textContent = "← " + albumAtual.titulo;
 
-    // Display destacado do título e da tradução do título
     document.getElementById("cabecalho-faixa").hidden = false;
     document.getElementById("titulo-faixa").textContent = faixa.titulo;
 
@@ -100,47 +116,110 @@
       sub.textContent = trad;
       sub.hidden = false;
     } else {
+      sub.textContent = "";
       sub.hidden = true;
     }
 
-    temLetra = Boolean(faixa.linhas && faixa.linhas.length);
+    // Reseta containers e rolagem
+    document.getElementById("janela-faixa").classList.remove("instrumental");
+    document.getElementById("letra").hidden = false;
+    document.getElementById("ctl-auto").hidden = false;
+    document.getElementById("rot-notas").textContent = "Footnotes";
+    document.getElementById("blocos").innerHTML = "";
+    document.getElementById("lista-notas").innerHTML = "";
+    const semNota = document.getElementById("sem-nota");
+    semNota.textContent = "No notes for this section.";
+    semNota.classList.remove("oculto");
+    const boxAut = document.getElementById("autores-faixa");
+    boxAut.hidden = true;
+    boxAut.innerHTML = "";
+    const boxAutInst = document.getElementById("autores-instrumental");
+    boxAutInst.hidden = true;
+    boxAutInst.innerHTML = "";
+    document.getElementById("letra").scrollTop = 0;
+    document.getElementById("notas").scrollTop = 0;
 
     configurarNavegacao();
     montarLetra();
     montarNotas();
-    criarPlayer(faixa.youtubeId);
-  })();
+
+    if (player && playerPronto) {
+      if (autoplay && typeof player.loadVideoById === "function") {
+        player.loadVideoById(faixa.youtubeId);
+      } else if (typeof player.cueVideoById === "function") {
+        player.cueVideoById(faixa.youtubeId);
+      }
+      garantirTimer();
+      atualizar();
+    } else if (player && !playerPronto) {
+      videoPendente = { id: faixa.youtubeId, autoplay };
+    } else {
+      criarPlayer(faixa.youtubeId, autoplay);
+    }
+
+    return true;
+  }
 
   function configurarNavegacao() {
     const lista = albumAtual.faixas || [];
-    let prev = -1, next = -1;
+    indiceAnterior = -1;
+    indiceProximo = -1;
     for (let i = indiceAtual - 1; i >= 0; i--) {
-      if (faixaPronta(lista[i])) { prev = i; break; }
+      if (faixaPronta(lista[i])) { indiceAnterior = i; break; }
     }
     for (let i = indiceAtual + 1; i < lista.length; i++) {
-      if (faixaPronta(lista[i])) { next = i; break; }
+      if (faixaPronta(lista[i])) { indiceProximo = i; break; }
     }
 
     const btnPrev = document.getElementById("btn-anterior");
     const btnNext = document.getElementById("btn-proxima");
 
-    if (prev >= 0) {
-      btnPrev.href = `faixa.html?album=${encodeURIComponent(albumAtual.id)}&faixa=${prev}`;
-      btnPrev.title = `${prev + 1}. ${lista[prev].titulo}`;
+    if (indiceAnterior >= 0) {
+      btnPrev.href = `faixa.html?album=${encodeURIComponent(albumAtual.id)}&faixa=${indiceAnterior}`;
+      btnPrev.title = `${indiceAnterior + 1}. ${lista[indiceAnterior].titulo}`;
+      btnPrev.classList.remove("desativado");
+      btnPrev.removeAttribute("aria-disabled");
     } else {
       btnPrev.classList.add("desativado");
       btnPrev.setAttribute("aria-disabled", "true");
       btnPrev.removeAttribute("href");
+      btnPrev.removeAttribute("title");
     }
 
-    if (next >= 0) {
-      btnNext.href = `faixa.html?album=${encodeURIComponent(albumAtual.id)}&faixa=${next}`;
-      btnNext.title = `${next + 1}. ${lista[next].titulo}`;
+    if (indiceProximo >= 0) {
+      btnNext.href = `faixa.html?album=${encodeURIComponent(albumAtual.id)}&faixa=${indiceProximo}`;
+      btnNext.title = `${indiceProximo + 1}. ${lista[indiceProximo].titulo}`;
+      btnNext.classList.remove("desativado");
+      btnNext.removeAttribute("aria-disabled");
     } else {
       btnNext.classList.add("desativado");
       btnNext.setAttribute("aria-disabled", "true");
       btnNext.removeAttribute("href");
+      btnNext.removeAttribute("title");
     }
+  }
+
+  function ligarBotoesNavegacao() {
+    const tratarClique = (ev, obterAlvo) => {
+      if (ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey || ev.button !== 0) return;
+      const alvo = obterAlvo();
+      if (alvo < 0) return;
+      ev.preventDefault();
+      carregarFaixa(alvo, { autoplay: true, historico: "push" });
+    };
+
+    document.getElementById("btn-anterior").addEventListener("click", ev => tratarClique(ev, () => indiceAnterior));
+    document.getElementById("btn-proxima").addEventListener("click", ev => tratarClique(ev, () => indiceProximo));
+
+    window.addEventListener("popstate", ev => {
+      const p = new URLSearchParams(location.search);
+      const idx = (ev.state && typeof ev.state.faixa === "number")
+        ? ev.state.faixa
+        : parseInt(p.get("faixa"), 10);
+      if (!isNaN(idx) && idx !== indiceAtual) {
+        carregarFaixa(idx, { autoplay: true, historico: "none" });
+      }
+    });
   }
 
   function montarLetra() {
@@ -175,7 +254,7 @@
           `<div class="pt">${renderInline(l.pt)}</div>` +
           (l.en ? `<div class="en">${renderInline(l.en)}</div>` : "") +
         `</div>`;
-      d.onclick = () => { if (player && l.t != null) player.seekTo(l.t, true); };
+      d.onclick = () => { if (player && playerPronto && l.t != null) player.seekTo(l.t, true); };
       blocos.appendChild(d);
     });
 
@@ -186,16 +265,16 @@
     }
   }
 
-  // Notas em pilha: introdução da faixa (se houver) fica sempre como 1º item; notas da letra sincronizam abaixo.
+  // Notas em pilha: "About this track" aparece no início (antes das notas) ou no final (após o tempo da última nota).
   function montarNotas() {
     const lista = document.getElementById("lista-notas");
     const semNota = document.getElementById("sem-nota");
     const introTexto = (faixa.intro || "").trim();
     temIntroFaixa = Boolean(introTexto);
 
-    if (temIntroFaixa) {
+    const criarCardIntro = () => {
       const wrapIntro = document.createElement("div");
-      wrapIntro.className = "nota-wrap nota-intro-wrap ativa";
+      wrapIntro.className = "nota-wrap nota-intro-wrap";
       wrapIntro.id = "nota-intro";
       wrapIntro.innerHTML =
         `<div class="nota-inner">` +
@@ -204,11 +283,8 @@
             `<div class="nota-corpo">${paragrafos(introTexto)}</div>` +
           `</div>` +
         `</div>`;
-      lista.appendChild(wrapIntro);
-      semNota.classList.add("oculto");
-    } else if (!temLetra) {
-      semNota.textContent = "This is an instrumental piece with no lyrics.";
-    }
+      return wrapIntro;
+    };
 
     const linhas = faixa.linhas || [];
     notasPreparadas = (faixa.notas || [])
@@ -216,19 +292,44 @@
       .map(n => ({ texto: n.texto, _t: linhas[n.linha].t }))
       .sort((a, b) => a._t - b._t);
 
+    if (temIntroFaixa && introPosicao === "inicio") {
+      const w = criarCardIntro();
+      w.classList.add("ativa");
+      lista.appendChild(w);
+      semNota.classList.add("oculto");
+    }
+
     notasPreparadas.forEach((n, i) => {
       const wrap = document.createElement("div");
       wrap.className = "nota-wrap nota-verso-wrap";
       wrap.innerHTML = `<div class="nota-inner"><div class="nota"><b>${i + 1}</b>${renderInline(n.texto)}</div></div>`;
       lista.appendChild(wrap);
     });
+
+    if (temIntroFaixa && introPosicao === "fim") {
+      const w = criarCardIntro();
+      if (!notasPreparadas.length) {
+        // Se não há notas sincronizadas na letra, exibe imediatamente para não ficar escondida
+        w.classList.add("ativa");
+        semNota.classList.add("oculto");
+      }
+      lista.appendChild(w);
+    } else if (!temIntroFaixa && !temLetra) {
+      semNota.textContent = "This is an instrumental piece with no lyrics.";
+    }
   }
 
-  function criarPlayer(videoId) {
+  function criarPlayer(videoId, autoplay = false) {
     const iniciar = () => {
-      if (player) player.destroy();
+      if (player) {
+        player.destroy();
+        player = null;
+        playerPronto = false;
+      }
       const playerVars = { rel: 0, modestbranding: 1 };
+      if (autoplay) playerVars.autoplay = 1;
       if (location.protocol.startsWith("http")) playerVars.origin = location.origin;
+
       player = new YT.Player("player", {
         width: "100%",
         height: "100%",
@@ -236,60 +337,114 @@
         playerVars,
         events: {
           onReady: () => {
-            clearInterval(timer);
-            if (temLetra || notasPreparadas.length) {
-              timer = setInterval(atualizar, 50);
+            playerPronto = true;
+            if (videoPendente) {
+              const v = videoPendente;
+              videoPendente = null;
+              if (v.autoplay) player.loadVideoById(v.id);
+              else player.cueVideoById(v.id);
+            } else if (autoplay && typeof player.playVideo === "function") {
+              player.playVideo();
+            }
+            garantirTimer();
+            atualizar();
+          },
+          onStateChange: ev => {
+            // Ao terminar a faixa, avança automaticamente e já começa a próxima sem recarregar a página
+            if (window.YT && ev.data === YT.PlayerState.ENDED && indiceProximo >= 0) {
+              carregarFaixa(indiceProximo, { autoplay: true, historico: "push" });
             }
           }
         }
       });
     };
-    if (window.YT && YT.Player) iniciar();
-    else window.onYouTubeIframeAPIReady = iniciar;
+
+    if (window.YT && typeof window.YT.Player === "function") {
+      ytPronto = true;
+      iniciar();
+    } else {
+      videoPendente = { id: videoId, autoplay };
+      window.onYouTubeIframeAPIReady = () => {
+        ytPronto = true;
+        if (videoPendente) {
+          const v = videoPendente;
+          videoPendente = null;
+          criarPlayer(v.id, v.autoplay);
+        }
+      };
+    }
   }
 
   function atualizar() {
-    if (!player || !player.getCurrentTime) return;
+    if (!player || !playerPronto || !player.getCurrentTime) return;
+    if (player.getVideoData) {
+      const vd = player.getVideoData();
+      if (vd && vd.video_id && vd.video_id !== faixa.youtubeId) return;
+    }
     const t = player.getCurrentTime();
 
-    // Letra sincronizada com transição suave
+    // Letra sincronizada com limite de 5s de destaque por verso (deixa claro o intervalo instrumental)
     if (temLetra) {
-      let ativa = -1;
-      faixa.linhas.forEach((l, i) => { if (l.t != null && l.t <= t) ativa = i; });
+      let melhorIdx = -1;
+      let melhorTempo = -Infinity;
+      faixa.linhas.forEach((l, i) => {
+        if (l.t != null && l.t <= t && l.t >= melhorTempo) {
+          melhorTempo = l.t;
+          melhorIdx = i;
+        }
+      });
+      const ativa = (melhorIdx >= 0 && (t - melhorTempo) < LETRA_DURACAO) ? melhorIdx : -1;
+
       if (ativa !== ultimaAtiva) {
         ultimaAtiva = ativa;
         document.querySelectorAll(".par.ativa").forEach(el => el.classList.remove("ativa"));
-        const el = document.querySelector(`.par[data-i="${ativa}"]`);
-        if (el) {
-          el.classList.add("ativa");
-          if (document.getElementById("auto").checked) {
-            el.scrollIntoView({ block: "center", behavior: "smooth" });
+        if (ativa >= 0) {
+          const el = document.querySelector(`.par[data-i="${ativa}"]`);
+          if (el) {
+            el.classList.add("ativa");
+            if (document.getElementById("auto").checked) {
+              el.scrollIntoView({ block: "center", behavior: "smooth" });
+            }
           }
         }
       }
     }
 
-    // Notas de rodapé: introdução como primeiro item + nota atual em foco + nota anterior esmaecida
+    // Notas de rodapé + "About this track" (no início ou após o tempo da última nota)
     let idxAtual = -1;
     for (let i = 0; i < notasPreparadas.length; i++) {
       if (notasPreparadas[i]._t <= t) idxAtual = i;
       else break;
     }
 
+    const ultimoIdx = notasPreparadas.length - 1;
     const descansando = idxAtual >= 0 && t >= notasPreparadas[idxAtual]._t + NOTA_DURACAO;
-    const estado = `${idxAtual}:${descansando ? 1 : 0}`;
+    const introNoFimAtiva =
+      temIntroFaixa &&
+      introPosicao === "fim" &&
+      (notasPreparadas.length === 0 || (idxAtual === ultimoIdx && descansando));
+
+    const estado = `${idxAtual}:${descansando ? 1 : 0}:${introNoFimAtiva ? 1 : 0}`;
     if (estado !== ultimoEstadoNotas) {
       ultimoEstadoNotas = estado;
 
       const wrapIntro = document.getElementById("nota-intro");
+      let alvoAtivo = null;
+
       if (wrapIntro) {
         wrapIntro.classList.remove("ativa", "anterior");
-        if (idxAtual < 0) wrapIntro.classList.add("ativa");
-        else wrapIntro.classList.add("anterior");
+        if (introPosicao === "inicio") {
+          if (idxAtual < 0) wrapIntro.classList.add("ativa");
+          else wrapIntro.classList.add("anterior");
+        } else {
+          if (introNoFimAtiva) {
+            wrapIntro.classList.add("ativa");
+            alvoAtivo = wrapIntro;
+          }
+        }
       }
 
       const wraps = document.querySelectorAll("#lista-notas .nota-verso-wrap");
-      let alvoAtivo = null;
       wraps.forEach((w, i) => {
         w.classList.remove("ativa", "anterior");
         if (idxAtual < 0) return;
@@ -306,7 +461,10 @@
       });
 
       const semNota = document.getElementById("sem-nota");
-      semNota.classList.toggle("oculto", temIntroFaixa || idxAtual >= 0);
+      const mostrarVazio =
+        (!temIntroFaixa && idxAtual < 0) ||
+        (temIntroFaixa && introPosicao === "fim" && notasPreparadas.length > 0 && idxAtual < 0);
+      semNota.classList.toggle("oculto", !mostrarVazio);
 
       if (alvoAtivo) {
         const box = document.getElementById("notas");
@@ -317,6 +475,22 @@
       }
     }
   }
+
+  (async () => {
+    const p = new URLSearchParams(location.search);
+    const albuns = await carregarAlbuns();
+    albumAtual = albuns.find(x => x.id === p.get("album"));
+    const idxInicial = parseInt(p.get("faixa"), 10);
+    const autoplayInicial = p.get("autoplay") === "1";
+
+    if (!albumAtual || !faixaPronta(albumAtual.faixas && albumAtual.faixas[idxInicial])) {
+      document.querySelector("main").innerHTML = '<p class="vazio">Track not found.</p>';
+      return;
+    }
+
+    ligarBotoesNavegacao();
+    carregarFaixa(idxInicial, { autoplay: autoplayInicial, historico: "replace" });
+  })();
 </script>
 </body>
 </html>

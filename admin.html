@@ -41,11 +41,11 @@
         <label>Gravadora<input id="a-gravadora"></label>
         <label>Cidade<input id="a-cidade"></label>
         <label>País<input id="a-pais"></label>
-        <label>Fonte dos títulos
+        <label>Fonte especial (título do álbum e da música)
           <input id="a-fonte" list="lista-fontes" placeholder="Outfit (padrão)">
         </label>
       </div>
-      <p class="ajuda">Padrão: <b>Outfit</b> (negrito e caixa alta). Você pode digitar o nome de qualquer outra fonte do Google Fonts. Pré-visualização:
+      <p class="ajuda">Padrão: <b>Outfit</b> (negrito e caixa alta). A fonte escolhida é aplicada apenas ao título do álbum e ao título da música no player; os demais títulos seguem em Outfit. Pré-visualização:
         <span id="previa-fonte" style="font-size:20px;color:#fff">Babel's Discotheque</span>
       </p>
 
@@ -75,12 +75,22 @@
         </label>
       </div>
 
-      <div class="campo-com-midia">
+      <div class="campo-com-midia md-editor" data-editor="a-intro">
         <div class="campo-topo">
-          <span>Introdução: parágrafos separados por linha em branco. Use <b>**negrito**</b>, <i>*itálico*</i>, <code>&gt; citação</code>, <code>[link](https://...)</code> e <code>![legenda](imagens/foto.jpg)</code> (imagens verticais flutuam automaticamente ao lado do texto; você também pode forçar <code>|left</code>, <code>|right</code> ou <code>|center</code> na legenda).</span>
-          <button type="button" class="btn-fantasma btn-mini" data-inserir-img="a-intro">+ Inserir imagem</button>
+          <span class="campo-rotulo">Introdução do álbum</span>
+          <span class="ajuda" style="margin:0">Atalhos: <code>Ctrl+B</code> negrito · <code>Ctrl+I</code> itálico · <code>Ctrl+K</code> link · imagens verticais flutuam ao lado do texto (ou force <code>|left</code>, <code>|right</code>, <code>|center</code>).</span>
         </div>
-        <textarea id="a-intro" rows="6"></textarea>
+        <div class="md-toolbar" role="toolbar" aria-label="Formatação da introdução">
+          <button type="button" class="btn-tool" data-md="bold" data-alvo="a-intro" title="Negrito (Ctrl+B)"><b>B</b></button>
+          <button type="button" class="btn-tool" data-md="italic" data-alvo="a-intro" title="Itálico (Ctrl+I)"><i>I</i></button>
+          <button type="button" class="btn-tool" data-md="link" data-alvo="a-intro" title="Hiperlink (Ctrl+K)">Link</button>
+          <button type="button" class="btn-tool" data-md="quote" data-alvo="a-intro" title="Citação em bloco">“ Citação</button>
+          <span class="md-sep" aria-hidden="true"></span>
+          <button type="button" class="btn-tool" data-inserir-img="a-intro" title="Enviar e inserir imagem">+ Imagem</button>
+          <button type="button" class="btn-tool btn-preview-toggle" data-preview="a-intro" style="margin-left:auto" title="Visualizar formatação">Pré-visualizar</button>
+        </div>
+        <textarea id="a-intro" class="textarea-editorial textarea-intro" rows="15" placeholder="Escreva a introdução do álbum…"></textarea>
+        <div id="preview-a-intro" class="md-preview intro inline" hidden></div>
       </div>
     </section>
 

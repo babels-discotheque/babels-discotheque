@@ -40,17 +40,18 @@ body::before{
 ::-webkit-scrollbar-thumb:hover{background:rgba(255,255,255,.34)}
 ::-webkit-scrollbar-corner{background:transparent}
 
+/* todos os títulos e subtítulos em Outfit maiúsculo */
 h1,h2,h3{
-  font-family:var(--fonte-titulo);
+  font-family:"Outfit",system-ui,sans-serif;
   color:var(--acc);
-  font-weight:var(--titulo-peso);
-  text-transform:var(--titulo-transform);
+  font-weight:800;
+  text-transform:uppercase;
   margin:0 0 .45em;
-  letter-spacing:.02em;
+  letter-spacing:.03em;
 }
 h1{font-size:clamp(28px,4vw,46px)}
 h2{font-size:20px}
-h3{font-size:15px;margin-top:18px;letter-spacing:.04em}
+h3{font-size:15px;margin-top:18px;letter-spacing:.05em}
 a{color:inherit;text-decoration:none}
 p{margin:0 0 14px}
 strong{font-weight:700}
@@ -265,7 +266,7 @@ main{
 .capa img{width:100%;height:100%;object-fit:cover;display:block}
 .card-album h2{
   font-size:18px;color:var(--texto);margin:14px 0 4px;
-  font-weight:700;letter-spacing:.02em;
+  font-weight:700;letter-spacing:.03em;
 }
 .card-album p{margin:0;color:var(--texto-suave);font-size:13.5px}
 
@@ -303,7 +304,9 @@ main{
 }
 .contato-revelado[hidden]{display:none}
 .contato-rot{
+  font-family:"Outfit",system-ui,sans-serif;
   font-size:11.5px;
+  font-weight:600;
   text-transform:uppercase;
   letter-spacing:.08em;
   color:var(--texto-suave);
@@ -343,7 +346,11 @@ main{
   width:100%;
   min-width:0;
 }
+/* fonte especial aplicada APENAS aqui (título do álbum) e em .titulo-faixa-destaque */
 .album-titulo{
+  font-family:var(--fonte-titulo);
+  font-weight:var(--titulo-peso);
+  text-transform:var(--titulo-transform);
   margin:0;
   line-height:.95;
   letter-spacing:-.01em;
@@ -357,8 +364,8 @@ main{
 .artista-faixa{
   background:var(--acc);
   color:var(--bg);
-  font-family:var(--fonte-titulo);
-  font-weight:var(--titulo-peso);
+  font-family:"Outfit",system-ui,sans-serif;
+  font-weight:800;
   text-transform:uppercase;
   font-size:clamp(18px,2.2vw,26px);
   letter-spacing:.05em;
@@ -427,6 +434,8 @@ main{
 .faixa-nome{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .faixa-tag{
   font-style:normal;
+  font-family:"Outfit",system-ui,sans-serif;
+  font-weight:600;
   font-size:10.5px;
   text-transform:uppercase;
   letter-spacing:.07em;
@@ -475,7 +484,11 @@ main{
   margin-bottom:20px;
 }
 .faixa-identidade{min-width:0}
+/* fonte especial aplicada APENAS aqui (título da música) e em .album-titulo */
 .titulo-faixa-destaque{
+  font-family:var(--fonte-titulo);
+  font-weight:var(--titulo-peso);
+  text-transform:var(--titulo-transform);
   margin:0 0 6px;
   font-size:clamp(26px,3.6vw,44px);
   line-height:1.02;
@@ -483,11 +496,12 @@ main{
 }
 .subtitulo-faixa{
   margin:0;
-  font-size:16px;
-  font-weight:300;
-  font-style:italic;
+  font-family:"Outfit",system-ui,sans-serif;
+  font-size:15px;
+  font-weight:600;
+  text-transform:uppercase;
   color:var(--texto-suave);
-  letter-spacing:.02em;
+  letter-spacing:.05em;
 }
 .nav-faixas{
   display:flex;
@@ -541,7 +555,15 @@ main{
   border:0;
   border-radius:23px;
 }
-.rot{font-size:12px;color:var(--texto-suave);margin:0 0 12px;letter-spacing:.08em;text-transform:uppercase}
+.rot{
+  font-family:"Outfit",system-ui,sans-serif;
+  font-weight:700;
+  font-size:12px;
+  color:var(--texto-suave);
+  margin:0 0 12px;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+}
 
 /* versos com numeração sutil e margem reduzida */
 .par{
@@ -608,6 +630,8 @@ main{
   margin:14px 0 0;
 }
 .autores-rot{
+  font-family:"Outfit",system-ui,sans-serif;
+  font-weight:700;
   font-size:10.5px;
   text-transform:uppercase;
   letter-spacing:.08em;
@@ -722,10 +746,15 @@ main{
   box-shadow:0 8px 24px rgba(0,0,0,.22);
   transition:background .45s ease,border-color .45s ease;
 }
-.nota b{color:var(--acc);margin-right:7px;font-family:var(--fonte-titulo)}
+.nota b{
+  color:var(--acc);
+  margin-right:7px;
+  font-family:"Outfit",system-ui,sans-serif;
+  font-weight:700;
+}
 .nota-tag{
   display:inline-block;
-  font-family:var(--fonte-titulo);
+  font-family:"Outfit",system-ui,sans-serif;
   font-size:10.5px;
   font-weight:700;
   text-transform:uppercase;
@@ -783,15 +812,112 @@ main{
 }
 .admin input[type=color]{padding:2px;height:40px;width:100%;cursor:pointer}
 .admin textarea{resize:vertical;width:100%;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;line-height:1.5}
+.admin textarea.textarea-editorial{
+  font-family:"Comfortaa",system-ui,sans-serif;
+  font-size:14px;
+  line-height:1.72;
+  padding:14px 16px;
+}
+.admin textarea.textarea-intro{
+  min-height:300px;
+}
 .admin select option{background:#111}
 .admin input:focus,.admin textarea:focus,.admin select:focus{border-color:var(--acc)}
 .admin .ajuda{font-size:12px;color:var(--texto-suave);margin:4px 0 0}
 .admin .erro{color:#ff8a8a}
+
 .campo-com-midia{display:flex;flex-direction:column;gap:8px;margin-bottom:14px}
 .campo-topo{
   display:flex;align-items:center;justify-content:space-between;
   gap:10px;flex-wrap:wrap;font-size:13px;color:var(--texto-suave);
 }
+.campo-rotulo{
+  color:var(--texto);
+  font-weight:600;
+  font-size:13.5px;
+}
+
+/* barra de formatação Markdown */
+.md-toolbar{
+  display:flex;
+  align-items:center;
+  gap:6px;
+  flex-wrap:wrap;
+  padding:6px 8px;
+  border-radius:12px;
+  background:rgba(255,255,255,.05);
+  border:1px solid rgba(255,255,255,.12);
+}
+.btn-tool{
+  font:inherit;
+  font-size:12.5px;
+  font-weight:600;
+  color:var(--texto);
+  background:rgba(255,255,255,.07);
+  border:1px solid rgba(255,255,255,.14);
+  border-radius:8px;
+  padding:5px 10px;
+  cursor:pointer;
+  transition:background .15s ease,border-color .15s ease,transform .12s ease;
+}
+.btn-tool:hover{
+  background:rgba(255,255,255,.16);
+  border-color:var(--acc);
+}
+.btn-tool:active{transform:scale(.97)}
+.md-sep{
+  width:1px;
+  height:18px;
+  background:rgba(255,255,255,.16);
+  margin:0 2px;
+}
+.md-preview{
+  min-height:220px;
+  padding:18px 20px;
+  border-radius:14px;
+  background:var(--bg);
+  border:1px solid rgba(255,255,255,.18);
+  font-size:15px;
+  line-height:1.8;
+  display:flow-root;
+}
+.md-preview[hidden]{display:none}
+.md-preview p:last-child{margin-bottom:0}
+
+/* seletor segmentado: No começo / No final */
+.seg-pos{
+  display:inline-flex;
+  align-items:center;
+  gap:4px;
+  flex-wrap:wrap;
+}
+.seg-rot{
+  font-size:12px;
+  color:var(--texto-suave);
+  margin-right:4px;
+}
+.seg-btn{
+  font:inherit;
+  font-size:11.5px;
+  font-weight:600;
+  padding:5px 11px;
+  border-radius:999px;
+  border:1px solid rgba(255,255,255,.16);
+  background:rgba(255,255,255,.06);
+  color:var(--texto-suave);
+  cursor:pointer;
+  transition:background .18s ease,color .18s ease,border-color .18s ease;
+}
+.seg-btn:hover{
+  background:rgba(255,255,255,.12);
+  color:var(--texto);
+}
+.seg-btn.ativo{
+  background:var(--acc);
+  border-color:var(--acc);
+  color:var(--bg);
+}
+
 .grid-form{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;margin-bottom:14px}
 .cor-par{display:grid;grid-template-columns:56px 1fr;gap:8px;align-items:center}
 .largo{margin-bottom:14px}

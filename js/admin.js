@@ -26,11 +26,10 @@ window.addEventListener("beforeunload", e => {
   if (sujo) { e.preventDefault(); e.returnValue = ""; }
 });
 
-/* ---------- inserção de imagem ilustrativa em textos e notas ---------- */
-function iniciarUploadMidia(textarea, emBloco = true) {
-  if (!alb()) return;
-  alvoMidia = { textarea, emBloco };
-  $("midia-arquivo").click();
+/* ---------- editor Markdown: botões + atalhos ---------- */
+function dispararMudanca(ta) {
+  ta.dispatchEvent(new Event("input", { bubbles: true }));
+  ta.dispatchEvent(new Event("change", { bubbles: true }));
 }
 
 function inserirNoCursor(ta, trecho) {
@@ -40,8 +39,174 @@ function inserirNoCursor(ta, trecho) {
   const pos = inicio + trecho.length;
   ta.focus();
   ta.setSelectionRange(pos, pos);
-  ta.dispatchEvent(new Event("input", { bubbles: true }));
-  ta.dispatchEvent(new Event("change", { bubbles: true }));
+  dispararMudanca(ta);
+}
+
+function envolverSelecao(ta, marcador, placeholder) {
+  const valor = ta.value;
+  let inicio = ta.selectionStart ?? valor.length;
+  let fim = ta.selectionEnd ?? valor.length;
+  const mLen = marcador.length;
+  const sel = valor.slice(inicio, fim);
+
+  // Se o próprio trecho selecionado já está cercado pelo marcador, remove
+  if (sel.length >= mLen * 2 && sel.startsWith(marcador) && sel.endsWith(marcador)) {
+    const miolo = sel.slice(mLen, sel.length - mLen);
+    ta.value = valor.slice(0, inicio) + miolo + valor.slice(fim);
+    ta.focus();
+    ta.setSelectionRange(inicio, inicio + miolo.length);
+    dispararMudanca(ta);
+    return;
+  }
+
+  // Se logo antes e logo depois da seleção já existe o marcador, remove
+  if (inicio >= mLen && valor.slice(inicio - mLen, inicio) === marcador && valor.slice(fim, fim + mLen) === marcador) {
+    ta.value = valor.slice(0, inicio - mLen) + sel + valor.slice(fim + mLen);
+    ta.focus();
+    ta.setSelectionRange(inicio - mLen, fim - mLen);
+    dispararMudanca(ta);
+    return;
+  }
+
+  const conteudo = sel || placeholder;
+  ta.value = valor.slice(0, inicio) + marcador + conteudo + marcador + valor.slice(fim);
+  ta.focus();
+  ta.setSelectionRange(inicio + mLen, inicio + mLen + conteudo.length);
+  dispararMudanca(ta);
+}
+
+function aplicarLink(ta) {
+  const valor = ta.value;
+  const inicio = ta.selectionStart ?? valor.length;
+  const fim = ta.selectionEnd ?? valor.length;
+  const sel = valor.slice(inicio, fim);
+
+  const texto = sel || prompt("Texto do link:", "");
+  if (texto === null) return;
+  const url = prompt("Endereço do link (URL):", "https://");
+  if (!url || !url.trim()) return;
+
+  const trecho = `[${texto || url.trim()}](${url.trim()})`;
+  ta.value = valor.slice(0, inicio) + trecho + valor.slice(fim);
+  ta.focus();
+  const pos = inicio + trecho.length;
+  ta.setSelectionRange(pos, pos);
+  dispararMudanca(ta);
+}
+
+function alternarCitacao(ta) {
+  const valor = ta.value;
+  const inicio = ta.selectionStart ?? valor.length;
+  const fim = ta.selectionEnd ?? valor.length;
+
+  const inicioLinha = valor.lastIndexOf("\n", Math.max(0, inicio - 1)) + 1;
+  let fimLinha = valor.indexOf("\n", fim);
+  if (fimLinha === -1) fimLinha = valor.length;
+
+  const bloco = valor.slice(inicioLinha, fimLinha);
+  const linhas = bloco.split("\n");
+  const todasCitadas = linhas.every(l => !l.trim() || /^\s*>/.test(l));
+
+  const novoBloco = linhas
+    .map(l => {
+      if (todasCitadas) return l.replace(/^\s*>\s?/, "");
+      return l.trim() ? `> ${l}` : ">";
+    })
+    .join("\n");
+
+  ta.value = valor.slice(0, inicioLinha) + novoBloco + valor.slice(fimLinha);
+  ta.focus();
+  ta.setSelectionRange(inicioLinha, inicioLinha + novoBloco.length);
+  dispararMudanca(ta);
+}
+
+function executarAcaoMd(ta, acao) {
+  if (!ta) return;
+  if (acao === "bold") envolverSelecao(ta, "**", "texto");
+  else if (acao === "italic") envolverSelecao(ta, "*", "texto");
+  else if (acao === "link") aplicarLink(ta);
+  else if (acao === "quote") alternarCitacao(ta);
+}
+
+function fecharPreviewIntro() {
+  const ta = $("a-intro");
+  const pv = $("preview-a-intro");
+  const btn = document.querySelector("button[data-preview='a-intro']");
+  if (ta) ta.hidden = false;
+  if (pv) pv.hidden = true;
+  if (btn) btn.textContent = "Pré-visualizar";
+}
+
+function alternarPreviewIntro() {
+  const ta = $("a-intro");
+  const pv = $("preview-a-intro");
+  const btn = document.querySelector("button[data-preview='a-intro']");
+  const a = alb();
+  if (!ta || !pv || !btn || !a) return;
+
+  const abrindo = pv.hidden;
+  if (!abrindo) {
+    fecharPreviewIntro();
+    return;
+  }
+
+  pv.style.setProperty("--bg", hexValido(a.corFundo) || "#0b0b0b");
+  pv.style.setProperty("--acc", hexValido(a.corComplementar) || "#ffffff");
+  pv.innerHTML = ta.value.trim() ? paragrafos(ta.value) : '<p class="ajuda">Nada escrito ainda.</p>';
+  diagramarMidiasTexto(pv);
+  ta.hidden = true;
+  pv.hidden = false;
+  btn.textContent = "Voltar a editar";
+}
+
+// Delegação global para os botões da toolbar e atalhos Ctrl+B / Ctrl+I / Ctrl+K
+document.addEventListener("click", e => {
+  const btnPreview = e.target.closest("button[data-preview='a-intro']");
+  if (btnPreview) {
+    alternarPreviewIntro();
+    return;
+  }
+
+  const btnMd = e.target.closest("button[data-md]");
+  if (!btnMd) return;
+
+  const alvoId = btnMd.dataset.alvo;
+  let ta = alvoId ? $(alvoId) : null;
+  if (!ta) {
+    const editor = btnMd.closest(".md-editor");
+    ta = editor ? editor.querySelector("textarea") : null;
+  }
+  if (ta && !ta.hidden) {
+    executarAcaoMd(ta, btnMd.dataset.md);
+  }
+});
+
+document.addEventListener("keydown", e => {
+  if (!(e.ctrlKey || e.metaKey) || e.altKey) return;
+  const ta = e.target;
+  if (!ta || !ta.matches("textarea")) return;
+  const suportado = ta.id === "a-intro" || ta.matches("textarea[data-c='intro'], textarea[data-c='notas']");
+  if (!suportado) return;
+
+  const tecla = e.key.toLowerCase();
+  if (tecla === "b") {
+    e.preventDefault();
+    executarAcaoMd(ta, "bold");
+  } else if (tecla === "i") {
+    e.preventDefault();
+    executarAcaoMd(ta, "italic");
+  } else if (tecla === "k") {
+    e.preventDefault();
+    executarAcaoMd(ta, "link");
+  }
+});
+
+/* ---------- inserção de imagem ilustrativa em textos e notas ---------- */
+function iniciarUploadMidia(textarea, emBloco = true) {
+  if (!alb()) return;
+  if (textarea && textarea.id === "a-intro" && textarea.hidden) fecharPreviewIntro();
+  alvoMidia = { textarea, emBloco };
+  $("midia-arquivo").click();
 }
 
 /* ---------- vídeo no painel ---------- */
@@ -172,6 +337,7 @@ function renderSeletor() {
 }
 
 function carregarForm() {
+  fecharPreviewIntro();
   renderSeletor();
   const a = alb();
   $("area").style.display = a ? "block" : "none";
@@ -242,7 +408,7 @@ function ligarCampos() {
     });
   }
 
-  // Botões de inserir imagem ilustrativa na introdução
+  // Botão de inserir imagem ilustrativa na introdução do álbum
   document.querySelectorAll("button[data-inserir-img]").forEach(btn => {
     btn.addEventListener("click", () => {
       const ta = $(btn.dataset.inserirImg);
@@ -441,6 +607,7 @@ function renderFaixas() {
   (a.faixas || []).forEach((f, i) => {
     const recolhida = letrasRecolhidas.has(i);
     const qtd = (f.linhas || []).length;
+    const posIntro = f.introPosicao === "fim" ? "fim" : "inicio";
     const d = document.createElement("div");
     d.className = "faixa-admin glass";
     d.dataset.f = i;
@@ -456,12 +623,24 @@ function renderFaixas() {
         <label>Duração (m:ss)<input data-c="duracao" value="${esc(f.duracao)}"></label>
         <label>Link ou ID do YouTube<input data-c="youtubeId" value="${esc(f.youtubeId)}"></label>
       </div>
-      <div class="campo-com-midia">
+      <div class="campo-com-midia md-editor">
         <div class="campo-topo">
-          <span>Introdução da faixa (aparece como 1º item em Footnotes, sem vínculo com a letra). Aceita <b>**negrito**</b>, <i>*itálico*</i>, <code>&gt; citação</code>, links e imagens.</span>
-          <button type="button" class="btn-fantasma btn-mini" data-acao="img-intro-faixa">+ Inserir imagem</button>
+          <span>Introdução da faixa (<b>About this track</b>)</span>
+          <div class="seg-pos" role="group" aria-label="Posição em Footnotes">
+            <span class="seg-rot">Exibir em Footnotes:</span>
+            <button type="button" class="seg-btn ${posIntro === "inicio" ? "ativo" : ""}" data-acao="intro-pos" data-pos="inicio">No começo</button>
+            <button type="button" class="seg-btn ${posIntro === "fim" ? "ativo" : ""}" data-acao="intro-pos" data-pos="fim">No final</button>
+          </div>
         </div>
-        <textarea data-c="intro" rows="3" placeholder="Contexto geral sobre a música…">${esc(f.intro || "")}</textarea>
+        <div class="md-toolbar" role="toolbar" aria-label="Formatação da introdução da faixa">
+          <button type="button" class="btn-tool" data-md="bold" title="Negrito (Ctrl+B)"><b>B</b></button>
+          <button type="button" class="btn-tool" data-md="italic" title="Itálico (Ctrl+I)"><i>I</i></button>
+          <button type="button" class="btn-tool" data-md="link" title="Hiperlink (Ctrl+K)">Link</button>
+          <button type="button" class="btn-tool" data-md="quote" title="Citação em bloco">“ Citação</button>
+          <span class="md-sep" aria-hidden="true"></span>
+          <button type="button" class="btn-tool" data-acao="img-intro-faixa">+ Imagem</button>
+        </div>
+        <textarea data-c="intro" class="textarea-editorial" rows="5" placeholder="Contexto geral sobre a música…">${esc(f.intro || "")}</textarea>
       </div>
       <div class="letra-colapsavel" data-letra-bloco ${recolhida ? "hidden" : ""}>
         <label class="largo">Letra (uma linha por verso — deixe em branco se for instrumental)
@@ -471,7 +650,7 @@ function renderFaixas() {
       </div>
       <div class="campo-com-midia" style="margin-top:14px">
         <div class="campo-topo">
-          <span>Notas de rodapé: uma por linha, no formato “número da linha | texto”. Aceita <code>![legenda](imagens/foto.jpg)</code>.</span>
+          <span>Notas de rodapé: uma por linha, no formato “número da linha | texto”. Aceita <code>![legenda](imagens/foto.jpg)</code> e atalhos <code>Ctrl+B / I / K</code>.</span>
           <button type="button" class="btn-fantasma btn-mini" data-acao="img-nota">+ Inserir imagem na nota</button>
         </div>
         <textarea data-c="notas" rows="3">${esc(textoNotas(f))}</textarea>
@@ -621,12 +800,21 @@ $("faixas").addEventListener("click", e => {
       marcarSujo();
       renderFaixas();
     }
+  } else if (acao === "intro-pos") {
+    const pos = btn.dataset.pos === "fim" ? "fim" : "inicio";
+    f.introPosicao = pos;
+    d.querySelectorAll("button[data-acao='intro-pos']").forEach(b => {
+      b.classList.toggle("ativo", b.dataset.pos === pos);
+    });
+    marcarSujo();
+    msg(pos === "fim"
+      ? "About this track configurado para aparecer no final (após a última nota)."
+      : "About this track configurado para aparecer no começo (antes das notas).");
   } else if (acao === "toggle-letra") {
     if (letrasRecolhidas.has(i)) letrasRecolhidas.delete(i);
     else letrasRecolhidas.add(i);
     atualizarRotulosLetraFaixa(d, i, f);
   } else if (acao === "video") {
-    // Lê o valor direto do campo caso o usuário tenha acabado de colar sem sair do input
     const campoYt = d.querySelector("input[data-c='youtubeId']");
     if (campoYt && campoYt.value.trim()) {
       const limpo = idYouTube(campoYt.value);
@@ -681,6 +869,7 @@ function adicionarNovaFaixa(rolarAteEla = false) {
     tituloTraduzido: "",
     autores: "",
     intro: "",
+    introPosicao: "inicio",
     duracao: "",
     youtubeId: "",
     linhas: [],
