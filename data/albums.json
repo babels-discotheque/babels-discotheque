@@ -3282,6 +3282,63 @@
         ],
         "introPosicao": "fim",
         "introTempo": 125
+      },
+      {
+        "titulo": "Genesis",
+        "tituloTraduzido": "Genesis",
+        "autores": "Mano Brown",
+        "intro": "",
+        "introPosicao": "inicio",
+        "introTempo": null,
+        "duracao": "00:22",
+        "youtubeId": "MFbjD9SLT-0",
+        "linhas": [
+          {
+            "t": 1.23,
+            "pt": "Deus fez o mar, as árvores, as crianças, o amor",
+            "en": "God makes the sea, the trees, the children, the love"
+          },
+          {
+            "t": 6,
+            "pt": "O homem me deu a favela",
+            "en": "The man gives me the favela"
+          },
+          {
+            "t": 8,
+            "pt": "O crack, a trairagem, as armas, as bebidas, as putas",
+            "en": "The crack, the backstabbing, the guns, the boozes, the prostitutes"
+          },
+          {
+            "t": 12.7,
+            "pt": "Eu?",
+            "en": "Me?"
+          },
+          {
+            "t": 14,
+            "pt": "Eu tenho uma Bíblia velha, uma pistola automática",
+            "en": "I have an old Bible, an automatic pistol"
+          },
+          {
+            "t": 17.3,
+            "pt": "Um sentimento de revolta",
+            "en": "An outrage feeling"
+          },
+          {
+            "t": 19.25,
+            "pt": "E tô tentando sobreviver no inferno",
+            "en": "And I'm trying to survive in hell"
+          }
+        ],
+        "notas": [
+          {
+            "linha": 1,
+            "texto": "['Favela'](https://en.wikipedia.org/wiki/Favela)  is an informal and densely populated urban settlement characterized by makeshift housing, typically situated in high and peripheral areas. Due to the specific Brazilian context, the term can't be translated appropriately."
+          },
+          {
+            "linha": 2,
+            "texto": "Between 1995 and 1997, São Paulo saw an exponential growth of  [crack users](https://www.scielo.br/j/csc/a/vCGLjS5jHjRGXpPLGZNfxqQ/#:~:text=Entre%201995%20e%201997%2C%20a%20preval%C3%AAncia%20de%20uso%20aumentava%20de%205%2C2%25%2C%20antes%20de%201989%2C%20a%2065%2C1%25%2C%20tornando%20o%20crack%20e%20a%20coca%C3%ADna%20as%20principais%20drogas%20consumidas%20na%20cidade) and the emergence of the firsts  [“cracolândias”](https://en.wikipedia.org/wiki/Cracol%C3%A2ndia) (crack-lands), points of agglomeration of addicts."
+          }
+        ]
       }
     ]
   }
