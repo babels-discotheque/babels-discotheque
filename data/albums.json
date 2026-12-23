@@ -412,7 +412,8 @@
         ],
         "tituloTraduzido": "Brazil Tambourine",
         "autores": "Assis Valente",
-        "intro": "This song was written by [Assis Valente](https://pt.wikipedia.org/wiki/Assis_Valente), a pioneer in Brazilian popular music, composed especially for [Carmen Miranda](https://pt.wikipedia.org/wiki/Carmen_Miranda), when she arrived in the USA in 1940, at the peak of her fame. However, **Carmen** rejected it, saying: *“Assis, this is no good. You became melancholic.”* The song was later recorded by the group [Anjos do Inferno](https://www.youtube.com/watch?v=LfbQevsmxaE&ab_channel=Adal%C3%A9sio2016Vieira) that same year, but failed commercially. In 1955 **Assis Valente** committed suicide at the age of 46 due no clear reason. Speculation ranges from financial troubles and debt to perhaps an unrequited love for **Carmen Miranda**.\n\nHis verses only became popular 32 years later, in the voice of **Novos Baianos**, thanks to [João Gilberto’s](https://pt.wikipedia.org/wiki/Jo%C3%A3o_Gilberto) suggestion."
+        "intro": "This song was written by [Assis Valente](https://pt.wikipedia.org/wiki/Assis_Valente), a pioneer in Brazilian popular music, composed especially for [Carmen Miranda](https://pt.wikipedia.org/wiki/Carmen_Miranda), when she arrived in the USA in 1940, at the peak of her fame. However, **Carmen** rejected it, saying: *“Assis, this is no good. You became melancholic.”* The song was later recorded by the group [Anjos do Inferno](https://www.youtube.com/watch?v=LfbQevsmxaE&ab_channel=Adal%C3%A9sio2016Vieira) that same year, but failed commercially. In 1955 **Assis Valente** committed suicide at the age of 46 due no clear reason. Speculation ranges from financial troubles and debt to perhaps an unrequited love for **Carmen Miranda**.\n\nHis verses only became popular 32 years later, in the voice of **Novos Baianos**, thanks to [João Gilberto’s](https://pt.wikipedia.org/wiki/Jo%C3%A3o_Gilberto) suggestion.",
+        "introPosicao": "inicio"
       },
       {
         "titulo": "Preta Pretinha",
@@ -477,7 +478,7 @@
           },
           {
             "t": 51.31,
-            "pt": "[Scat singing]",
+            "pt": "",
             "en": ""
           },
           {
@@ -557,7 +558,7 @@
           },
           {
             "t": 160.47,
-            "pt": "[Scat singing]",
+            "pt": "",
             "en": ""
           },
           {
@@ -963,7 +964,7 @@
             "en": "Hardcore, locked, locked and loaded"
           },
           {
-            "t": 58.38,
+            "t": 58.02,
             "pt": "No duro tinindo tinindo tinindo trincando",
             "en": "Hardcore, locked, locked, locked and loaded"
           },
@@ -1018,6 +1019,11 @@
             "en": "Like this"
           },
           {
+            "t": 81.93,
+            "pt": "",
+            "en": ""
+          },
+          {
             "t": 106.83,
             "pt": "Eu vou assim",
             "en": "I go like this"
@@ -1068,7 +1074,7 @@
             "en": "Only like this"
           },
           {
-            "t": 134.18,
+            "t": 133.33,
             "pt": "Assim",
             "en": "Like this"
           },
@@ -1269,6 +1275,11 @@
             "en": "I turn into a stump, I turn into a bush"
           },
           {
+            "t": 64.69,
+            "pt": "",
+            "en": ""
+          },
+          {
             "t": 70.08,
             "pt": "Minha carne é de carnaval",
             "en": "My flesh is made of carnival"
@@ -1360,7 +1371,7 @@
           },
           {
             "t": 115.07,
-            "pt": "[Scat singing]",
+            "pt": "",
             "en": ""
           },
           {
@@ -1372,6 +1383,11 @@
             "t": 119.88,
             "pt": "Categoria, pompis, oi!",
             "en": "Class, pompis, hey!"
+          },
+          {
+            "t": 124.64,
+            "pt": "",
+            "en": ""
           },
           {
             "t": 139.55,
@@ -1612,6 +1628,11 @@
             "en": "Make buzz-buzz and honey"
           },
           {
+            "t": 136,
+            "pt": "",
+            "en": ""
+          },
+          {
             "t": 138.81,
             "pt": "Inda de lambuja tem o carneirinho, presente na boca",
             "en": "On top of that there's a little ram, present in the mouth"
@@ -1670,6 +1691,11 @@
             "t": 204.79,
             "pt": "Fiz zum-zum",
             "en": "I made buzz-buzz"
+          },
+          {
+            "t": 213.43,
+            "pt": "",
+            "en": ""
           }
         ],
         "notas": [
@@ -1750,6 +1776,11 @@
             "t": 31.81,
             "pt": "Participo sendo o mistério do planeta",
             "en": "I take part in the mystery of the planet"
+          },
+          {
+            "t": 35.95,
+            "pt": "",
+            "en": ""
           },
           {
             "t": 48.8,
@@ -1862,6 +1893,11 @@
             "en": "That's why nobody sees my bag"
           },
           {
+            "t": 100.9,
+            "pt": "",
+            "en": ""
+          },
+          {
             "t": 114.88,
             "pt": "Vou mostrando como sou",
             "en": "I'm showing who I am"
@@ -1970,6 +2006,11 @@
             "t": 162.92000000000002,
             "pt": "Por isso ninguém vê minha sacola",
             "en": "That's why nobody sees my bag"
+          },
+          {
+            "t": 165.45,
+            "pt": "",
+            "en": ""
           }
         ],
         "notas": [
@@ -2149,6 +2190,11 @@
             "en": "And roll my little eyes"
           },
           {
+            "t": 86.76,
+            "pt": "",
+            "en": ""
+          },
+          {
             "t": 103.25,
             "pt": "Quando cheguei tudo, tudo",
             "en": "When I got here, every- every-"
@@ -2299,9 +2345,19 @@
             "en": "-Little eyes"
           },
           {
+            "t": 171.78,
+            "pt": "",
+            "en": ""
+          },
+          {
             "t": 176.64,
             "pt": "Os olinhos",
             "en": "The little eyes"
+          },
+          {
+            "t": 178.73,
+            "pt": "",
+            "en": ""
           }
         ],
         "notas": [
@@ -2320,14 +2376,34 @@
         "youtubeId": "jlNle49DcX8",
         "linhas": [
           {
-            "t": 17.14,
-            "pt": "Besta é tu, besta é tu, besta é tu",
-            "en": "Fool is you, fool is you, fool is you"
+            "t": 17.66,
+            "pt": "Besta é tu, besta é tu",
+            "en": "Fool is you, fool is you"
           },
           {
-            "t": 25.87,
-            "pt": "Besta é tu, besta é tu, besta é tu",
-            "en": "Fool is you, fool is you, fool is you"
+            "t": 21.5,
+            "pt": "Besta é tu, besta é tu",
+            "en": "Fool is you, fool is you"
+          },
+          {
+            "t": 22.19,
+            "pt": "Besta é tu, besta é tu",
+            "en": "Fool is you, fool is you"
+          },
+          {
+            "t": 24.29,
+            "pt": "Besta é tu, besta é tu",
+            "en": "Fool is you, fool is you"
+          },
+          {
+            "t": 26.41,
+            "pt": "Besta é tu, besta é tu",
+            "en": "Fool is you, fool is you"
+          },
+          {
+            "t": 28.39,
+            "pt": "Besta é tu, besta é tu",
+            "en": "Fool is you, fool is you"
           },
           {
             "t": 29.24,
@@ -2336,8 +2412,8 @@
           },
           {
             "t": 30.76,
-            "pt": "(Besta é tu, besta é tu, besta é tu)",
-            "en": "(Fool is you, fool is you, fool is you)"
+            "pt": "(Besta é tu, besta é tu)",
+            "en": "(Fool is you, fool is you)"
           },
           {
             "t": 33.13,
@@ -2350,24 +2426,44 @@
             "en": "(Why not live?) Not live this world"
           },
           {
-            "t": 39.11,
+            "t": 39.97,
             "pt": "(Por que não viver?) Se não há outro mundo",
             "en": "(Why not live?) If there's no other world"
           },
           {
-            "t": 42.81,
+            "t": 44.21,
             "pt": "(Por que não viver?) Não viver outro mundo",
             "en": "(Why not live?) Not live other world"
           },
           {
             "t": 48.14,
-            "pt": "Besta é tu, besta é tu, besta é tu",
-            "en": "Fool is you, fool is you, fool is you"
+            "pt": "Besta é tu, besta é tu",
+            "en": "Fool is you, fool is you"
           },
           {
-            "t": 51.51,
-            "pt": "Besta é tu, besta é tu, besta é tu",
-            "en": "Fool is you, fool is you, fool is you"
+            "t": 50.33,
+            "pt": "Besta é tu, besta é tu",
+            "en": "Fool is you, fool is you"
+          },
+          {
+            "t": 52.52,
+            "pt": "Besta é tu, besta é tu",
+            "en": "Fool is you, fool is you"
+          },
+          {
+            "t": 54.75,
+            "pt": "Besta é tu, besta é tu",
+            "en": "Fool is you, fool is you"
+          },
+          {
+            "t": 56.76,
+            "pt": "Besta é tu, besta é tu",
+            "en": "Fool is you, fool is you"
+          },
+          {
+            "t": 58.88,
+            "pt": "Besta é tu, besta é tu",
+            "en": "Fool is you, fool is you"
           },
           {
             "t": 59.23,
@@ -2376,218 +2472,278 @@
           },
           {
             "t": 61.29,
-            "pt": "(Besta é tu, besta é tu, besta é tu)",
-            "en": "(Fool is you, fool is you, fool is you)"
+            "pt": "(Besta é tu, besta é tu)",
+            "en": "(Fool is you, fool is you)"
           },
           {
-            "t": 64.35,
+            "t": 63.37,
+            "pt": "(Besta é tu, besta é tu)",
+            "en": "(Fool is you, fool is you)"
+          },
+          {
+            "t": 64.12,
             "pt": "Se não há outro mundo",
             "en": "If there's no other world"
           },
           {
-            "t": 65.3,
+            "t": 65.92,
             "pt": "(Porque não viver?) Não viver nesse mundo",
             "en": "(Why not live?) Not live this world"
           },
           {
-            "t": 68.98,
+            "t": 70.25,
             "pt": "(Por que não viver?) Se não há outro mundo",
             "en": "(Why not live?) If there's no other world"
           },
           {
-            "t": 73.52,
+            "t": 74.5,
             "pt": "(Por que não viver?) Não viver outro mundo",
             "en": "(Why not live?) Not live other world"
           },
           {
-            "t": 77.89,
+            "t": 78.23,
             "pt": "E pra ter outro mundo, é preci-necessário viver",
             "en": "And to have another world, it's needed — necessary to live"
           },
           {
-            "t": 81.87,
+            "t": 85.03999999999999,
             "pt": "Viver contanto em qualquer coisa",
             "en": "Live, live as long as in anything"
           },
           {
-            "t": 86.08,
+            "t": 89.47,
             "pt": "Olha só, olha o sol",
             "en": "Look at that, look at the sun"
           },
           {
-            "t": 90.86,
+            "t": 93.7,
             "pt": "O Maraca domingo",
             "en": "The Maracanã on a Sunday"
           },
           {
-            "t": 95.91,
+            "t": 97.96000000000001,
             "pt": "O perigo na rua",
             "en": "The danger on the streets"
           },
           {
-            "t": 99.17,
+            "t": 102.4,
             "pt": "O brinquedo, menino",
             "en": "The toy, boy"
           },
           {
-            "t": 104.49000000000001,
+            "t": 106.18,
             "pt": "A morena do Rio, pela morena eu passo o ano olhando o Rio",
             "en": "The brunette on the Rio, for the brunette I spend the whole year looking at the Rio"
           },
           {
-            "t": 110.02000000000001,
+            "t": 110.75999999999999,
             "pt": "Eu não posso com um simples requebro",
             "en": "I can't stand that smooth sway"
           },
           {
-            "t": 113.28,
+            "t": 114.53,
             "pt": "Eu me passo, me quebro, entrego o ouro",
             "en": "I play dumb, I break down, I give all my gold"
           },
           {
-            "t": 116.31,
+            "t": 118.28999999999999,
             "pt": "Mas isso é só porque ela se derrete toda só porque eu sou baiano",
             "en": "But that's because she falls head over heels, just because I'm from Bahia"
           },
           {
-            "t": 121.09,
+            "t": 123.38,
             "pt": "Mas isso é só porque ela se derrete toda só porque eu sou baiano",
             "en": "But that's because she falls head over heels, just because I'm from Bahia"
           },
           {
-            "t": 126.58,
-            "pt": "Besta é tu, besta é tu, besta é tu",
-            "en": "Fool is you, fool is you, fool is you"
+            "t": 126.95,
+            "pt": "Besta é tu, besta é tu",
+            "en": "Fool is you, fool is you"
           },
           {
-            "t": 130.23,
-            "pt": "Besta é tu, besta é tu, besta é tu",
-            "en": "Fool is you, fool is you, fool is you"
+            "t": 129.2,
+            "pt": "Besta é tu, besta é tu",
+            "en": "Fool is you, fool is you"
           },
           {
-            "t": 138.09,
+            "t": 131.38,
+            "pt": "Besta é tu, besta é tu",
+            "en": "Fool is you, fool is you"
+          },
+          {
+            "t": 133.48,
+            "pt": "Besta é tu, besta é tu",
+            "en": "Fool is you, fool is you"
+          },
+          {
+            "t": 135.63,
+            "pt": "Besta é tu, besta é tu",
+            "en": "Fool is you, fool is you"
+          },
+          {
+            "t": 137.79,
+            "pt": "Besta é tu, besta é tu",
+            "en": "Fool is you, fool is you"
+          },
+          {
+            "t": 138.44,
             "pt": "Não viver nesse mundo",
             "en": "Not live in this world"
           },
           {
-            "t": 139.74,
-            "pt": "(Besta é tu, besta é tu, besta é tu)",
-            "en": "(Fool is you, fool is you, fool is you)"
+            "t": 139.88,
+            "pt": "(Besta é tu, besta é tu)",
+            "en": "(Fool is you, fool is you)"
           },
           {
-            "t": 142.19,
+            "t": 142.14,
+            "pt": "(Besta é tu, besta é tu)",
+            "en": "(Fool is you, fool is you)"
+          },
+          {
+            "t": 142.78,
             "pt": "Se não há outro mundo",
             "en": "If there's no other world"
           },
           {
-            "t": 143.45,
+            "t": 144.51,
             "pt": "(Porque não viver?) Não viver nesse mundo",
             "en": "(Why not live?) Not live this world"
           },
           {
-            "t": 147.05,
+            "t": 148.87,
             "pt": "(Por que não viver?) Se não há outro mundo",
             "en": "(Why not live?) If there's no other world"
           },
           {
-            "t": 151.66,
+            "t": 153.12,
             "pt": "(Por que não viver?) Não viver outro mundo",
             "en": "(Why not live?) Not live other world"
           },
           {
-            "t": 156.25,
+            "t": 157.13,
             "pt": "E pra ter outro mundo, é preci-necessário viver",
             "en": "And to have another world, it's needed — necessary to live"
           },
           {
-            "t": 163.28,
+            "t": 163.56,
             "pt": "Viver contanto em qualquer coisa",
             "en": "Live, live as long as in anything"
           },
           {
-            "t": 165.41,
+            "t": 168.2,
             "pt": "Olha só, olha o sol",
             "en": "Look at that, look at the sun"
           },
           {
-            "t": 169.2,
+            "t": 172.4,
             "pt": "O Maraca domingo",
             "en": "The Maracanã on a Sunday"
           },
           {
-            "t": 173.14,
+            "t": 176.75,
             "pt": "O perigo na rua",
             "en": "The danger on the streets"
           },
           {
-            "t": 177.52,
+            "t": 181.23,
             "pt": "O brinquedo, menino",
             "en": "The toy, boy"
           },
           {
-            "t": 182.16,
+            "t": 184.75,
             "pt": "A morena do Rio, pela morena eu passo o ano olhando o Rio",
             "en": "The brunette on the Rio, for the brunette I spend the whole year looking at the Rio"
           },
           {
-            "t": 188.25,
+            "t": 189.71,
             "pt": "Eu não posso com um simples requebro",
             "en": "I can't stand that smooth sway"
           },
           {
-            "t": 191.75,
+            "t": 193.36,
             "pt": "Eu me passo, me quebro, entrego o ouro",
             "en": "I play dumb, I break down, I give all my gold"
           },
           {
-            "t": 194.63,
+            "t": 197.07999999999998,
             "pt": "Mas isso é só porque ela se derrete toda só porque eu sou baiano",
             "en": "But that's because she falls head over heels, just because I'm from Bahia"
           },
           {
-            "t": 199.75,
+            "t": 202.16,
             "pt": "Mas isso é só porque ela se derrete toda só porque eu sou baiano",
             "en": "But that's because she falls head over heels, just because I'm from Bahia"
           },
           {
-            "t": 205.31,
-            "pt": "Besta é tu, besta é tu, besta é tu",
-            "en": "Fool is you, fool is you, fool is you"
+            "t": 205.77,
+            "pt": "Besta é tu, besta é tu",
+            "en": "Fool is you, fool is you"
           },
           {
-            "t": 208.46,
-            "pt": "Besta é tu, besta é tu, besta é tu",
-            "en": "Fool is you, fool is you, fool is you"
+            "t": 207.91,
+            "pt": "Besta é tu, besta é tu",
+            "en": "Fool is you, fool is you"
           },
           {
-            "t": 215.72,
+            "t": 209.8,
+            "pt": "Besta é tu, besta é tu",
+            "en": "Fool is you, fool is you"
+          },
+          {
+            "t": 211.99,
+            "pt": "Besta é tu, besta é tu",
+            "en": "Fool is you, fool is you"
+          },
+          {
+            "t": 214.11,
+            "pt": "Besta é tu, besta é tu",
+            "en": "Fool is you, fool is you"
+          },
+          {
+            "t": 216.19,
+            "pt": "Besta é tu, besta é tu",
+            "en": "Fool is you, fool is you"
+          },
+          {
+            "t": 217.34,
             "pt": "Não viver nesse mundo",
             "en": "Not live in this world"
           },
           {
-            "t": 217.73,
-            "pt": "(Besta é tu, besta é tu, besta é tu)",
-            "en": "(Fool is you, fool is you, fool is you)"
+            "t": 218.61,
+            "pt": "(Besta é tu, besta é tu)",
+            "en": "(Fool is you, fool is you)"
           },
           {
-            "t": 220.65,
+            "t": 220.79,
+            "pt": "(Besta é tu, besta é tu)",
+            "en": "(Fool is you, fool is you)"
+          },
+          {
+            "t": 221.41,
             "pt": "Se não há outro mundo",
             "en": "If there's no other world"
           },
           {
-            "t": 222.1,
+            "t": 223.27,
             "pt": "(Porque não viver?) Não viver nesse mundo",
             "en": "(Why not live?) Not live this world"
           },
           {
-            "t": 225.82,
+            "t": 227.54,
             "pt": "(Por que não viver?) Se não há outro mundo",
             "en": "(Why not live?) If there's no other world"
           },
           {
-            "t": 230.25,
+            "t": 231.91,
             "pt": "(Por que não viver?) Não viver outro mundo",
             "en": "(Why not live?) Not live other world"
+          },
+          {
+            "t": 235.75,
+            "pt": "",
+            "en": ""
           }
         ],
         "notas": [
@@ -3029,6 +3185,11 @@
             "t": 118.89,
             "pt": "Salve, Jorge",
             "en": "Hail, Jorge"
+          },
+          {
+            "t": 123,
+            "pt": "",
+            "en": ""
           }
         ],
         "notas": [
@@ -3041,7 +3202,8 @@
             "texto": "This is a cover of a [Jorge Ben](https://en.wikipedia.org/wiki/Jorge_Ben) song adapting a traditional prayer to [Saint George](https://en.wikipedia.org/wiki/Saint_George), venerated figure in Catholicism and Afro-Brazilian religions. The Catholic tradition tells that the saint was a **Cappadocian Greek soldier** in the Roman army, member of the **Praetorian Guard** for [Emperor Diocletian](https://en.wikipedia.org/wiki/Diocletian) (3rd-4th century), who was sentenced to death for refusing to renounce his Christian faith."
           }
         ],
-        "introPosicao": "fim"
+        "introPosicao": "fim",
+        "introTempo": 125
       }
     ]
   }
