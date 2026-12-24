@@ -111,10 +111,10 @@ function formatarEstilos(s) {
   return s;
 }
 
-// Regex para imagem Markdown que aceita parênteses balanceados em URLs (ex.: Wikipedia)
-const RE_IMG_INLINE = /!\[([^\]]*)\]\(((?:[^\s()]+|\([^\s()]*\))+)\)/g;
-const RE_IMG_BLOCO = /^!\[([^\]]*)\]\(((?:[^\s()]+|\([^\s()]*\))+)\)$/;
-const RE_LINK_INLINE = /\[([^\]]+)\]\(((?:https?:\/\/|mailto:)(?:[^\s()]+|\([^\s()]*\))+)\)/g;
+// Regex linear (sem backtracking exponencial) que aceita parênteses balanceados em URLs (ex.: Wikipedia)
+const RE_IMG_INLINE = /!\[([^\]]*)\]\(([^\s()]+(?:\([^\s()]*\)[^\s()]*)*)\)/g;
+const RE_IMG_BLOCO = /^!\[([^\]]*)\]\(([^\s()]+(?:\([^\s()]*\)[^\s()]*)*)\)$/;
+const RE_LINK_INLINE = /\[([^\]]+)\]\(((?:https?:\/\/|mailto:)[^\s()]+(?:\([^\s()]*\)[^\s()]*)*)\)/g;
 
 // Marcação aceita no texto: **negrito**, *itálico*, [texto](https://endereco) e ![legenda](url).
 // O texto é escapado primeiro, então nenhum HTML digitado é executado.
