@@ -412,7 +412,8 @@
         ],
         "tituloTraduzido": "Brazil Tambourine",
         "autores": "Assis Valente",
-        "intro": "This song was written by [Assis Valente](https://pt.wikipedia.org/wiki/Assis_Valente), a pioneer in Brazilian popular music, composed especially for [Carmen Miranda](https://pt.wikipedia.org/wiki/Carmen_Miranda), when she arrived in the USA in 1940, at the peak of her fame. However, **Carmen** rejected it, saying: *“Assis, this is no good. You became melancholic.”* The song was later recorded by the group [Anjos do Inferno](https://www.youtube.com/watch?v=LfbQevsmxaE&ab_channel=Adal%C3%A9sio2016Vieira) that same year, but failed commercially. In 1955 **Assis Valente** committed suicide at the age of 46 due no clear reason. Speculation ranges from financial troubles and debt to perhaps an unrequited love for **Carmen Miranda**.\n\nHis verses only became popular 32 years later, in the voice of **Novos Baianos**, thanks to [João Gilberto’s](https://pt.wikipedia.org/wiki/Jo%C3%A3o_Gilberto) suggestion."
+        "intro": "This song was written by [Assis Valente](https://pt.wikipedia.org/wiki/Assis_Valente), a pioneer in Brazilian popular music, composed especially for [Carmen Miranda](https://pt.wikipedia.org/wiki/Carmen_Miranda), when she arrived in the USA in 1940, at the peak of her fame. However, **Carmen** rejected it, saying: *“Assis, this is no good. You became melancholic.”* The song was later recorded by the group [Anjos do Inferno](https://www.youtube.com/watch?v=LfbQevsmxaE&ab_channel=Adal%C3%A9sio2016Vieira) that same year, but failed commercially. In 1955 **Assis Valente** committed suicide at the age of 46 due no clear reason. Speculation ranges from financial troubles and debt to perhaps an unrequited love for **Carmen Miranda**.\n\nHis verses only became popular 32 years later, in the voice of **Novos Baianos**, thanks to [João Gilberto’s](https://pt.wikipedia.org/wiki/Jo%C3%A3o_Gilberto) suggestion.",
+        "introPosicao": "inicio"
       },
       {
         "titulo": "Preta Pretinha",
@@ -477,7 +478,7 @@
           },
           {
             "t": 51.31,
-            "pt": "[Scat singing]",
+            "pt": "",
             "en": ""
           },
           {
@@ -499,6 +500,11 @@
             "t": 73.05,
             "pt": "Preta, preta, pretinha",
             "en": "Black, black, little black girl"
+          },
+          {
+            "t": 76.49,
+            "pt": "",
+            "en": ""
           },
           {
             "t": 118.53999999999999,
@@ -557,7 +563,7 @@
           },
           {
             "t": 160.47,
-            "pt": "[Scat singing]",
+            "pt": "",
             "en": ""
           },
           {
@@ -579,6 +585,11 @@
             "t": 182.12,
             "pt": "Preta, preta, pretinha",
             "en": "Black, black, little black girl"
+          },
+          {
+            "t": 186.02,
+            "pt": "",
+            "en": ""
           },
           {
             "t": 200.95,
@@ -963,7 +974,7 @@
             "en": "Hardcore, locked, locked and loaded"
           },
           {
-            "t": 58.38,
+            "t": 58.02,
             "pt": "No duro tinindo tinindo tinindo trincando",
             "en": "Hardcore, locked, locked, locked and loaded"
           },
@@ -1018,6 +1029,11 @@
             "en": "Like this"
           },
           {
+            "t": 81.93,
+            "pt": "",
+            "en": ""
+          },
+          {
             "t": 106.83,
             "pt": "Eu vou assim",
             "en": "I go like this"
@@ -1068,7 +1084,7 @@
             "en": "Only like this"
           },
           {
-            "t": 134.18,
+            "t": 133.33,
             "pt": "Assim",
             "en": "Like this"
           },
@@ -1269,6 +1285,11 @@
             "en": "I turn into a stump, I turn into a bush"
           },
           {
+            "t": 64.69,
+            "pt": "",
+            "en": ""
+          },
+          {
             "t": 70.08,
             "pt": "Minha carne é de carnaval",
             "en": "My flesh is made of carnival"
@@ -1360,7 +1381,7 @@
           },
           {
             "t": 115.07,
-            "pt": "[Scat singing]",
+            "pt": "",
             "en": ""
           },
           {
@@ -1372,6 +1393,11 @@
             "t": 119.88,
             "pt": "Categoria, pompis, oi!",
             "en": "Class, pompis, hey!"
+          },
+          {
+            "t": 124.64,
+            "pt": "",
+            "en": ""
           },
           {
             "t": 139.55,
@@ -1612,6 +1638,11 @@
             "en": "Make buzz-buzz and honey"
           },
           {
+            "t": 136,
+            "pt": "",
+            "en": ""
+          },
+          {
             "t": 138.81,
             "pt": "Inda de lambuja tem o carneirinho, presente na boca",
             "en": "On top of that there's a little ram, present in the mouth"
@@ -1670,6 +1701,11 @@
             "t": 204.79,
             "pt": "Fiz zum-zum",
             "en": "I made buzz-buzz"
+          },
+          {
+            "t": 213.43,
+            "pt": "",
+            "en": ""
           }
         ],
         "notas": [
@@ -1750,6 +1786,11 @@
             "t": 31.81,
             "pt": "Participo sendo o mistério do planeta",
             "en": "I take part in the mystery of the planet"
+          },
+          {
+            "t": 35.95,
+            "pt": "",
+            "en": ""
           },
           {
             "t": 48.8,
@@ -1862,6 +1903,11 @@
             "en": "That's why nobody sees my bag"
           },
           {
+            "t": 100.9,
+            "pt": "",
+            "en": ""
+          },
+          {
             "t": 114.88,
             "pt": "Vou mostrando como sou",
             "en": "I'm showing who I am"
@@ -1970,6 +2016,11 @@
             "t": 162.92000000000002,
             "pt": "Por isso ninguém vê minha sacola",
             "en": "That's why nobody sees my bag"
+          },
+          {
+            "t": 165.45,
+            "pt": "",
+            "en": ""
           }
         ],
         "notas": [
@@ -2149,6 +2200,11 @@
             "en": "And roll my little eyes"
           },
           {
+            "t": 86.76,
+            "pt": "",
+            "en": ""
+          },
+          {
             "t": 103.25,
             "pt": "Quando cheguei tudo, tudo",
             "en": "When I got here, every- every-"
@@ -2299,9 +2355,19 @@
             "en": "-Little eyes"
           },
           {
+            "t": 171.78,
+            "pt": "",
+            "en": ""
+          },
+          {
             "t": 176.64,
             "pt": "Os olinhos",
             "en": "The little eyes"
+          },
+          {
+            "t": 178.73,
+            "pt": "",
+            "en": ""
           }
         ],
         "notas": [
@@ -2320,29 +2386,44 @@
         "youtubeId": "jlNle49DcX8",
         "linhas": [
           {
-            "t": 17.14,
-            "pt": "Besta é tu, besta é tu, besta é tu",
-            "en": "Fool is you, fool is you, fool is you"
+            "t": 17.66,
+            "pt": "Besta é tu, besta é tu",
+            "en": "Fool is you, fool is you"
           },
           {
-            "t": 25.87,
-            "pt": "Besta é tu, besta é tu, besta é tu",
-            "en": "Fool is you, fool is you, fool is you"
+            "t": 19.74,
+            "pt": "Besta é tu, besta é tu",
+            "en": "Fool is you, fool is you"
           },
           {
-            "t": 29.24,
-            "pt": "Não viver nesse mundo",
-            "en": "Not live in this world"
+            "t": 22.02,
+            "pt": "Besta é tu, besta é tu",
+            "en": "Fool is you, fool is you"
           },
           {
-            "t": 30.76,
-            "pt": "(Besta é tu, besta é tu, besta é tu)",
-            "en": "(Fool is you, fool is you, fool is you)"
+            "t": 24.24,
+            "pt": "Besta é tu, besta é tu",
+            "en": "Fool is you, fool is you"
           },
           {
-            "t": 33.13,
-            "pt": "Se não há outro mundo",
-            "en": "If there's no other world"
+            "t": 26.58,
+            "pt": "Besta é tu, besta é tu",
+            "en": "Fool is you, fool is you"
+          },
+          {
+            "t": 28.67,
+            "pt": "(Besta é tu, besta é tu) Não viver nesse mundo",
+            "en": "(Fool is you, fool is you) Not live in this world"
+          },
+          {
+            "t": 30.79,
+            "pt": "(Besta é tu, besta é tu)",
+            "en": "(Fool is you, fool is you)"
+          },
+          {
+            "t": 32.84,
+            "pt": "(Besta é tu, besta é tu) Se não há outro mundo",
+            "en": "(Fool is you, fool is you) If there's no other world"
           },
           {
             "t": 35.45,
@@ -2350,244 +2431,294 @@
             "en": "(Why not live?) Not live this world"
           },
           {
-            "t": 39.11,
+            "t": 39.97,
             "pt": "(Por que não viver?) Se não há outro mundo",
             "en": "(Why not live?) If there's no other world"
           },
           {
-            "t": 42.81,
+            "t": 44.21,
             "pt": "(Por que não viver?) Não viver outro mundo",
             "en": "(Why not live?) Not live other world"
           },
           {
             "t": 48.14,
-            "pt": "Besta é tu, besta é tu, besta é tu",
-            "en": "Fool is you, fool is you, fool is you"
+            "pt": "Besta é tu, besta é tu",
+            "en": "Fool is you, fool is you"
           },
           {
-            "t": 51.51,
-            "pt": "Besta é tu, besta é tu, besta é tu",
-            "en": "Fool is you, fool is you, fool is you"
+            "t": 50.33,
+            "pt": "Besta é tu, besta é tu",
+            "en": "Fool is you, fool is you"
           },
           {
-            "t": 59.23,
-            "pt": "Não viver nesse mundo",
-            "en": "Not live in this world"
+            "t": 52.52,
+            "pt": "Besta é tu, besta é tu",
+            "en": "Fool is you, fool is you"
           },
           {
-            "t": 61.29,
-            "pt": "(Besta é tu, besta é tu, besta é tu)",
-            "en": "(Fool is you, fool is you, fool is you)"
+            "t": 54.75,
+            "pt": "Besta é tu, besta é tu",
+            "en": "Fool is you, fool is you"
           },
           {
-            "t": 64.35,
-            "pt": "Se não há outro mundo",
-            "en": "If there's no other world"
+            "t": 56.76,
+            "pt": "Besta é tu, besta é tu",
+            "en": "Fool is you, fool is you"
           },
           {
-            "t": 65.3,
+            "t": 59.03,
+            "pt": "(Besta é tu, besta é tu) Não viver nesse mundo",
+            "en": "(Fool is you, fool is you) Not live in this world"
+          },
+          {
+            "t": 61.18,
+            "pt": "(Besta é tu, besta é tu)",
+            "en": "(Fool is you, fool is you)"
+          },
+          {
+            "t": 63.28,
+            "pt": "(Besta é tu, besta é tu) Se não há outro mundo",
+            "en": "(Fool is you, fool is you) If there's no other world"
+          },
+          {
+            "t": 65.92,
             "pt": "(Porque não viver?) Não viver nesse mundo",
             "en": "(Why not live?) Not live this world"
           },
           {
-            "t": 68.98,
+            "t": 70.25,
             "pt": "(Por que não viver?) Se não há outro mundo",
             "en": "(Why not live?) If there's no other world"
           },
           {
-            "t": 73.52,
+            "t": 74.5,
             "pt": "(Por que não viver?) Não viver outro mundo",
             "en": "(Why not live?) Not live other world"
           },
           {
-            "t": 77.89,
+            "t": 78.23,
             "pt": "E pra ter outro mundo, é preci-necessário viver",
             "en": "And to have another world, it's needed — necessary to live"
           },
           {
-            "t": 81.87,
+            "t": 85.03999999999999,
             "pt": "Viver contanto em qualquer coisa",
             "en": "Live, live as long as in anything"
           },
           {
-            "t": 86.08,
+            "t": 89.47,
             "pt": "Olha só, olha o sol",
             "en": "Look at that, look at the sun"
           },
           {
-            "t": 90.86,
+            "t": 93.7,
             "pt": "O Maraca domingo",
             "en": "The Maracanã on a Sunday"
           },
           {
-            "t": 95.91,
+            "t": 97.96000000000001,
             "pt": "O perigo na rua",
             "en": "The danger on the streets"
           },
           {
-            "t": 99.17,
+            "t": 102.4,
             "pt": "O brinquedo, menino",
             "en": "The toy, boy"
           },
           {
-            "t": 104.49000000000001,
+            "t": 106.18,
             "pt": "A morena do Rio, pela morena eu passo o ano olhando o Rio",
             "en": "The brunette on the Rio, for the brunette I spend the whole year looking at the Rio"
           },
           {
-            "t": 110.02000000000001,
+            "t": 110.75999999999999,
             "pt": "Eu não posso com um simples requebro",
             "en": "I can't stand that smooth sway"
           },
           {
-            "t": 113.28,
+            "t": 114.53,
             "pt": "Eu me passo, me quebro, entrego o ouro",
             "en": "I play dumb, I break down, I give all my gold"
           },
           {
-            "t": 116.31,
+            "t": 118.28999999999999,
             "pt": "Mas isso é só porque ela se derrete toda só porque eu sou baiano",
             "en": "But that's because she falls head over heels, just because I'm from Bahia"
           },
           {
-            "t": 121.09,
+            "t": 123.38,
             "pt": "Mas isso é só porque ela se derrete toda só porque eu sou baiano",
             "en": "But that's because she falls head over heels, just because I'm from Bahia"
           },
           {
-            "t": 126.58,
-            "pt": "Besta é tu, besta é tu, besta é tu",
-            "en": "Fool is you, fool is you, fool is you"
+            "t": 126.95,
+            "pt": "Besta é tu, besta é tu",
+            "en": "Fool is you, fool is you"
           },
           {
-            "t": 130.23,
-            "pt": "Besta é tu, besta é tu, besta é tu",
-            "en": "Fool is you, fool is you, fool is you"
+            "t": 129.2,
+            "pt": "Besta é tu, besta é tu",
+            "en": "Fool is you, fool is you"
           },
           {
-            "t": 138.09,
-            "pt": "Não viver nesse mundo",
-            "en": "Not live in this world"
+            "t": 131.38,
+            "pt": "Besta é tu, besta é tu",
+            "en": "Fool is you, fool is you"
           },
           {
-            "t": 139.74,
-            "pt": "(Besta é tu, besta é tu, besta é tu)",
-            "en": "(Fool is you, fool is you, fool is you)"
+            "t": 133.48,
+            "pt": "Besta é tu, besta é tu",
+            "en": "Fool is you, fool is you"
           },
           {
-            "t": 142.19,
-            "pt": "Se não há outro mundo",
-            "en": "If there's no other world"
+            "t": 135.63,
+            "pt": "Besta é tu, besta é tu",
+            "en": "Fool is you, fool is you"
           },
           {
-            "t": 143.45,
+            "t": 137.73,
+            "pt": "(Besta é tu, besta é tu) Não viver nesse mundo",
+            "en": "(Fool is you, fool is you) Not live in this world"
+          },
+          {
+            "t": 139.9,
+            "pt": "(Besta é tu, besta é tu)",
+            "en": "(Fool is you, fool is you)"
+          },
+          {
+            "t": 141.98,
+            "pt": "(Besta é tu, besta é tu) Se não há outro mundo",
+            "en": "(Fool is you, fool is you) If there's no other world"
+          },
+          {
+            "t": 144.51,
             "pt": "(Porque não viver?) Não viver nesse mundo",
             "en": "(Why not live?) Not live this world"
           },
           {
-            "t": 147.05,
+            "t": 148.87,
             "pt": "(Por que não viver?) Se não há outro mundo",
             "en": "(Why not live?) If there's no other world"
           },
           {
-            "t": 151.66,
+            "t": 153.12,
             "pt": "(Por que não viver?) Não viver outro mundo",
             "en": "(Why not live?) Not live other world"
           },
           {
-            "t": 156.25,
+            "t": 157.13,
             "pt": "E pra ter outro mundo, é preci-necessário viver",
             "en": "And to have another world, it's needed — necessary to live"
           },
           {
-            "t": 163.28,
+            "t": 163.56,
             "pt": "Viver contanto em qualquer coisa",
             "en": "Live, live as long as in anything"
           },
           {
-            "t": 165.41,
+            "t": 168.2,
             "pt": "Olha só, olha o sol",
             "en": "Look at that, look at the sun"
           },
           {
-            "t": 169.2,
+            "t": 172.4,
             "pt": "O Maraca domingo",
             "en": "The Maracanã on a Sunday"
           },
           {
-            "t": 173.14,
+            "t": 176.75,
             "pt": "O perigo na rua",
             "en": "The danger on the streets"
           },
           {
-            "t": 177.52,
+            "t": 181.23,
             "pt": "O brinquedo, menino",
             "en": "The toy, boy"
           },
           {
-            "t": 182.16,
+            "t": 184.75,
             "pt": "A morena do Rio, pela morena eu passo o ano olhando o Rio",
             "en": "The brunette on the Rio, for the brunette I spend the whole year looking at the Rio"
           },
           {
-            "t": 188.25,
+            "t": 189.71,
             "pt": "Eu não posso com um simples requebro",
             "en": "I can't stand that smooth sway"
           },
           {
-            "t": 191.75,
+            "t": 193.36,
             "pt": "Eu me passo, me quebro, entrego o ouro",
             "en": "I play dumb, I break down, I give all my gold"
           },
           {
-            "t": 194.63,
+            "t": 197.07999999999998,
             "pt": "Mas isso é só porque ela se derrete toda só porque eu sou baiano",
             "en": "But that's because she falls head over heels, just because I'm from Bahia"
           },
           {
-            "t": 199.75,
+            "t": 202.16,
             "pt": "Mas isso é só porque ela se derrete toda só porque eu sou baiano",
             "en": "But that's because she falls head over heels, just because I'm from Bahia"
           },
           {
-            "t": 205.31,
-            "pt": "Besta é tu, besta é tu, besta é tu",
-            "en": "Fool is you, fool is you, fool is you"
+            "t": 205.77,
+            "pt": "Besta é tu, besta é tu",
+            "en": "Fool is you, fool is you"
           },
           {
-            "t": 208.46,
-            "pt": "Besta é tu, besta é tu, besta é tu",
-            "en": "Fool is you, fool is you, fool is you"
+            "t": 207.91,
+            "pt": "Besta é tu, besta é tu",
+            "en": "Fool is you, fool is you"
           },
           {
-            "t": 215.72,
-            "pt": "Não viver nesse mundo",
-            "en": "Not live in this world"
+            "t": 209.8,
+            "pt": "Besta é tu, besta é tu",
+            "en": "Fool is you, fool is you"
           },
           {
-            "t": 217.73,
-            "pt": "(Besta é tu, besta é tu, besta é tu)",
-            "en": "(Fool is you, fool is you, fool is you)"
+            "t": 211.99,
+            "pt": "Besta é tu, besta é tu",
+            "en": "Fool is you, fool is you"
           },
           {
-            "t": 220.65,
-            "pt": "Se não há outro mundo",
-            "en": "If there's no other world"
+            "t": 214.11,
+            "pt": "Besta é tu, besta é tu",
+            "en": "Fool is you, fool is you"
           },
           {
-            "t": 222.1,
+            "t": 216.25,
+            "pt": "(Besta é tu, besta é tu) Não viver nesse mundo",
+            "en": "(Fool is you, fool is you) Not live in this world"
+          },
+          {
+            "t": 218.6,
+            "pt": "(Besta é tu, besta é tu)",
+            "en": "(Fool is you, fool is you)"
+          },
+          {
+            "t": 220.62,
+            "pt": "(Besta é tu, besta é tu) Se não há outro mundo",
+            "en": "(Fool is you, fool is you) If there's no other world"
+          },
+          {
+            "t": 223.27,
             "pt": "(Porque não viver?) Não viver nesse mundo",
             "en": "(Why not live?) Not live this world"
           },
           {
-            "t": 225.82,
+            "t": 227.54,
             "pt": "(Por que não viver?) Se não há outro mundo",
             "en": "(Why not live?) If there's no other world"
           },
           {
-            "t": 230.25,
+            "t": 231.91,
             "pt": "(Por que não viver?) Não viver outro mundo",
             "en": "(Why not live?) Not live other world"
+          },
+          {
+            "t": 235.75,
+            "pt": "",
+            "en": ""
           }
         ],
         "notas": [
@@ -2596,15 +2727,15 @@
             "texto": "This is a word game for guitar learning, widely used in **Bahia**. The exercise consists of producing sounds that, through repetition, suggest the onomatopoeia *'bes-taé-tu'* (fool is you), to assimilate the rhythm — and also making fun of beginners who struggle with keeping the tempo. Here, however, it serves as an outrage against authority and conservatives, who cling to outdated ideas and fail to engage with the world around them."
           },
           {
-            "linha": 19,
+            "linha": 25,
             "texto": "[Maracanã](https://en.wikipedia.org/wiki/Maracan%C3%A3_Stadium)  is the most famous and popular football (soccer) stadium in **Brazil**, located in **Rio de Janeiro**, where the main matches are held on Sundays — especially those of [Flamengo](https://en.wikipedia.org/wiki/CR_Flamengo), the favorite team of most of the band members. Football is an important aspect of **Novos Baianos'** history, as they played religiously every day at their farm, between rehearsals."
           },
           {
-            "linha": 20,
+            "linha": 26,
             "texto": "With \"danger on the streets,\" they are referring to the military and the police, as they were persecuted under suspicion of being \"terrorists dressed as hippies\"; and \"toy\" is a slang term used to refer to firearms."
           },
           {
-            "linha": 22,
+            "linha": 28,
             "texto": "He plays with the word *'rio'*, which means 'river', not making it clear whether he's referring to the city of **Rio de Janeiro** or literally a river."
           }
         ]
@@ -2633,217 +2764,222 @@
             "en": "Black, black, little black girl"
           },
           {
-            "t": 22.82,
+            "t": 23.15,
             "pt": "Preta, preta, pretinha",
             "en": "Black, black, little black girl"
           },
           {
-            "t": 26.61,
+            "t": 26.87,
             "pt": "Preta, preta, pretinha",
             "en": "Black, black, little black girl"
           },
           {
-            "t": 30.49,
+            "t": 30.88,
             "pt": "Preta, preta, pretinha",
             "en": "Black, black, little black girl"
           },
           {
-            "t": 49.32,
+            "t": 34.53,
+            "pt": "",
+            "en": ""
+          },
+          {
+            "t": 49.79,
             "pt": "Enquanto eu corria, assim eu ia lhe chamar",
             "en": "As I ran, that's how I would call you"
           },
           {
-            "t": 53.88,
+            "t": 54.29,
             "pt": "Enquanto corria a barca, lhe chamar",
             "en": "While the ferry passed by, call you"
           },
           {
-            "t": 57.67,
+            "t": 58.25,
             "pt": "Enquanto corria a barca, lhe chamar",
             "en": "While the ferry passed by, call you"
           },
           {
-            "t": 61.69,
+            "t": 61.98,
             "pt": "Enquanto corria a barca",
             "en": "While the ferry passed by"
           },
           {
-            "t": 64.8,
+            "t": 65.27,
             "pt": "Por minha cabeça não passava",
             "en": "It didn't cross my mind"
           },
           {
-            "t": 68.81,
+            "t": 69.02,
             "pt": "Só, somente, só",
             "en": "Só, only Só"
           },
           {
-            "t": 71.36,
+            "t": 71.55,
             "pt": "Assim vou lhe chamar, assim você vai ser",
             "en": "That's how I'll call you, that's what you'll be"
           },
           {
-            "t": 77.16,
+            "t": 76.93,
             "pt": "Só, só, somente, só",
             "en": "Só, Só, only Só"
           },
           {
-            "t": 79.03999999999999,
+            "t": 79.34,
             "pt": "Assim vou lhe chamar, assim você vai ser",
             "en": "That's how I'll call you, that's what you'll be"
           },
           {
-            "t": 84.13,
+            "t": 84.64,
             "pt": "Só, somente, só",
             "en": "Só, only Só"
           },
           {
-            "t": 86.67,
+            "t": 86.85,
             "pt": "Assim vou lhe chamar, assim você vai ser",
             "en": "That's how I'll call you, that's what you'll be"
           },
           {
-            "t": 91.8,
+            "t": 92.32,
             "pt": "Só, só, somente, só",
             "en": "Só, Só, only Só"
           },
           {
-            "t": 94.32,
+            "t": 94.9,
             "pt": "Assim vou lhe chamar, assim você vai ser",
             "en": "That's how I'll call you, that's what you'll be"
           },
           {
-            "t": 98.34,
+            "t": 98.11,
             "pt": "Eu ia lhe chamar (Enquanto corria a barca)",
             "en": "I would call you (while the ferry passed by)"
           },
           {
-            "t": 101.97,
+            "t": 101.91,
             "pt": "Eu ia lhe chamar (Enquanto corria a barca)",
             "en": "I would call you (while the ferry passed by)"
           },
           {
-            "t": 105.96000000000001,
+            "t": 106.29,
             "pt": "Lhe chamar (Enquanto corria a barca)",
             "en": "Call you (while the ferry passed by)"
           },
           {
-            "t": 109.18,
+            "t": 109.35,
             "pt": "Eu ia lhe chamar (Enquanto corria a barca)",
             "en": "I would call you (while the ferry passed by)"
           },
           {
-            "t": 113.46000000000001,
+            "t": 113.93,
             "pt": "Eu ia lhe chamar (Enquanto corria a barca)",
             "en": "I would call you (while the ferry passed by)"
           },
           {
-            "t": 117.33,
+            "t": 117.69,
             "pt": "Lhe chamar (Enquanto corria a barca)",
             "en": "Call you (while the ferry passed by)"
           },
           {
-            "t": 121.81,
+            "t": 122.08,
             "pt": "Abre a porta e a janela",
             "en": "Open the door and the window"
           },
           {
-            "t": 125.57,
+            "t": 125.51,
             "pt": "E vem ver o sol nascer",
             "en": "And come watch the sunrise"
           },
           {
-            "t": 129.27,
+            "t": 129.48,
             "pt": "Abre a porta e a janela",
             "en": "Open the door and the window"
           },
           {
-            "t": 133.01,
+            "t": 133.16,
             "pt": "E vem ver o sol nascer",
             "en": "And come watch the sunrise"
           },
           {
-            "t": 136.68,
+            "t": 137.24,
             "pt": "Abre a porta e a janela",
             "en": "Open the door and the window"
           },
           {
-            "t": 140.74,
+            "t": 141.01,
             "pt": "E vem ver o sol nascer",
             "en": "And come watch the sunrise"
           },
           {
-            "t": 144.67000000000002,
+            "t": 144.75,
             "pt": "Abre a porta e a janela",
             "en": "Open the door and the window"
           },
           {
-            "t": 148.45,
+            "t": 148.63,
             "pt": "E vem ver o sol nascer",
             "en": "And come watch the sunrise"
           },
           {
-            "t": 152.27,
+            "t": 152.7,
             "pt": "Abre a porta e a janela",
             "en": "Open the door and the window"
           },
           {
-            "t": 156.11,
+            "t": 156.46,
             "pt": "E vem ver o sol nascer",
             "en": "And come watch the sunrise"
           },
           {
-            "t": 160.07999999999998,
+            "t": 160.39,
             "pt": "Abre a porta e a janela",
             "en": "Open the door and the window"
           },
           {
-            "t": 163.68,
+            "t": 164.03,
             "pt": "E vem ver o sol nascer",
             "en": "And come watch the sunrise"
           },
           {
-            "t": 167.06,
+            "t": 167.29,
             "pt": "Eu sou um pássaro que vivo avoando",
             "en": "I'm a bird that is always flying"
           },
           {
-            "t": 170.99,
+            "t": 171.16,
             "pt": "Vivo avoando sem nunca mais parar",
             "en": "I'm always flying, without ever stopping"
           },
           {
-            "t": 174.9,
+            "t": 174.5,
             "pt": "Ai ai, ai ai saudade, não venha me matar",
             "en": "Oh-oh, oh-oh longing, please don't kill me"
           },
           {
-            "t": 177.97,
+            "t": 178.47,
             "pt": "Ai ai, ai ai saudade, não venha me matar",
             "en": "Oh-oh, oh-oh longing, please don't kill me"
           },
           {
-            "t": 181.8,
+            "t": 182.32,
             "pt": "Ai ai, saudade, não venha me matar",
             "en": "Oh-oh, longing, please don't kill me"
           },
           {
-            "t": 185.52,
+            "t": 186.06,
             "pt": "Ai ai, ai ai saudade, não venha me matar",
             "en": "Oh-oh, oh-oh longing, please don't kill me"
           },
           {
-            "t": 189.97,
+            "t": 190.57,
             "pt": "Lhe chamar",
             "en": "Call you"
           },
           {
-            "t": 193.99,
+            "t": 194.53,
             "pt": "Lhe chamar",
             "en": "Call you"
           },
           {
-            "t": 197.09,
+            "t": 197.56,
             "pt": "Eu ia lhe chamar",
             "en": "I would call you"
           }
@@ -2861,19 +2997,117 @@
     "cidade": "São Paulo",
     "pais": "Brazil",
     "capa": "imagens/sobrevivendo-no-inferno.jpg",
-    "corFundo": "#141414",
+    "corFundo": "#1d1d1d",
     "corComplementar": "#bd4242",
-    "fonteTitulo": "UnifrakturMaguntia",
-    "intro": "The year was 1997, and the [**Jardim Ângela**](https://pt.wikipedia.org/wiki/Jardim_%C3%82ngela_(distrito_de_S%C3%A3o_Paulo) district was the most violent place on Earth.\n\nMisery, state neglect, drugs, and crossfire between criminals and police pushed the southern [São Paulo](https://en.wikipedia.org/wiki/S%C3%A3o_Paulo) district to the top of the [UN’s violence ranking](https://www1.folha.uol.com.br/folha/dimenstein/noticias/gd180806b.htm#:~:text=Em%201996,%20o%20Distrito%20do%20Jardim%20%C3%82ngela%20foi%20considerado%20pela%20ONU%20%28Organiza%C3%A7%C3%A3o%20das%20Na%C3%A7%C3%B5es%20Unidas). Alongside **Capão Redondo** and **Parque São Luís** formed what became known as the “Triangle of Death,” a region that, in the mid-1990s, accounted for a quarter of all recorded murders in the city.\n\nThat was the crucible that forged childhood friends [Pedro Paulo Soares Pereira](https://en.wikipedia.org/wiki/Mano_Brown) (**Mano Brown**) and [Paulo Eduardo Salvador](https://pt.wikipedia.org/wiki/Ice_Blue) (**Ice Blue**).\n\nTen years earlier, both haunted [Largo São Bento](https://patiosaobento.com.br/largo-sao-bento-berco-do-hip-hop-brasileiro/?doing_wp_cron=1708875893.2412569522857666015625), the beating heart of early Brazilian hip-hop. There, in 1988, they formed *B.B. Boys*, tearing through rap battles and catching the ear of producers like [Milton Sales](https://outraspalavras.net/poeticas/os-racionais-mcs-e-milton-sales-seu-elo-perdido/). Through **Milton**, the South Zone pair crossed paths with [Edivaldo Pereira Alves](https://pt.wikipedia.org/wiki/Edi_Rock) (**Edi Rock**) and [Kleber Geraldo Lelis Simões](https://pt.wikipedia.org/wiki/KL_Jay) (**KL Jay**) — North Zone veterans from *Clube do Rap* who brought sharper credentials, street cred, and, above all, the gear to build their own beats.\n\n**Milton** also opened the door to [Zimbabwe Records](https://www.discogs.com/ja/label/15566-Zimbabwe-Records?page=1), an independent label championing Black artists, right as it assembled its first hip-hop compilation: [*Consciência Black - Vol. 1* (1989)](https://rateyourmusic.com/release/comp/various-artists/consciencia-black-vol-1/).\n\nOut of those sessions that the name **Racionais MC’s** appeared for the first time, a tribute to the grandfather of Brazilian Soul Music, [Tim Maia](https://en.wikipedia.org/wiki/Tim_Maia), referencing the time he joined a [religious UFO sect](https://en.wikipedia.org/wiki/Rational_Culture), ditched drugs and red meat, wore white, and preached about a miraculous book called [Universe in Disenchantment](https://pt.wikipedia.org/wiki/Universo_em_Desencanto).\n\nPowered by the track [Pânico na Zona Sul](https://www.youtube.com/watch?v=WUIKTmf8j1c&ab_channel=RacionaisMC%27s-Topic), the crew signed with **Zimbabwe** and dropped two EPs — [*Holocausto Urbano* (1990)](https://rateyourmusic.com/release/ep/racionais-mcs/holocausto-urbano/) and [Escolha o Seu Caminho (1992)](https://rateyourmusic.com/release/ep/racionais-mcs/escolha-o-seu-caminho/) — before unleashing their debut LP, [Raio X do Brasil (1993)](https://rateyourmusic.com/release/album/racionais-mcs/raio-x-brasil/). It was on this album, already influenced by [West Coast Gangsta Rap](https://en.wikipedia.org/wiki/Gangsta_rap), that **Racionais** gained national prominence. A noticeable maturation process occurred within the group, as they adopted a less didactic and more narrative and empathetic form of writing; positioning themselves as part of the scenario and understanding its contradictions.\n\n*Raio X do Brasil* also cemented the myth. Massive, volatile gigs, run-ins with the law, open backing for bootlegs, rare interviews, refusal to perform on the biggest TV network, and the fact that they never smiled in photographs — making them, in many eyes, the most dangerous group in the country.\n\nBy 1997, **Racionais MC’s** were already a legend, the most important name in the national rap scene. No longer just poor Black youths surviving through music, but the main reference for poor Black youth all across the country. Ready to be heard.\n\nWhat did *Racionais* have to say about the [Carandiru Massacre](https://en.wikipedia.org/wiki/Carandiru_massacre), when **São Paulo’s** government greenlit a lethal raid on its largest prison and left at least **111 inmates dead**? Or the slaughter of eight street kids outside [Candelária Church](https://en.wikipedia.org/wiki/Candel%C3%A1ria_massacre) in **Rio de Janeiro**? What did they have to say about the growing inequality in Brazil, and how would they address the rise of Pentecostal churches?\n\nOn **Sobrevivendo no Inferno**, not a single one of those questions goes unanswered.",
-    "ficha": [],
+    "fonteTitulo": "Manufacturing Consent",
+    "intro": "The year was 1997, and the [**Jardim Ângela**](https://pt.wikipedia.org/wiki/Jardim_%C3%82ngela_(distrito_de_S%C3%A3o_Paulo) district was the most violent place on Earth.\n\nMisery, state neglect, drugs, and crossfire between criminals and police pushed the southern [**São Paulo**](https://en.wikipedia.org/wiki/S%C3%A3o_Paulo) district to the top of the [**UN’s violence ranking**](https://www1.folha.uol.com.br/folha/dimenstein/noticias/gd180806b.htm#:~:text=Em%201996,%20o%20Distrito%20do%20Jardim%20%C3%82ngela%20foi%20considerado%20pela%20ONU%20%28Organiza%C3%A7%C3%A3o%20das%20Na%C3%A7%C3%B5es%20Unidas). Alongside **Capão Redondo** and **Parque São Luís** formed what became known as the “Triangle of Death,” a region that, in the mid-1990s, accounted for a quarter of all recorded murders in the city.\n\nThat was the crucible that forged childhood friends [**Pedro Paulo Soares Pereira**](https://en.wikipedia.org/wiki/Mano_Brown) (**Mano Brown**) and [**Paulo Eduardo Salvador**](https://pt.wikipedia.org/wiki/Ice_Blue) (**Ice Blue**).\n\nTen years earlier, both haunted [**Largo São Bento**](https://patiosaobento.com.br/largo-sao-bento-berco-do-hip-hop-brasileiro/?doing_wp_cron=1708875893.2412569522857666015625), the beating heart of early Brazilian hip-hop. There, in 1988, they formed *B.B. Boys*, tearing through rap battles and catching the ear of producers like [**Milton Sales**](https://outraspalavras.net/poeticas/os-racionais-mcs-e-milton-sales-seu-elo-perdido/). Through **Milton**, the South Zone pair crossed paths with [**Edivaldo Pereira Alves**](https://pt.wikipedia.org/wiki/Edi_Rock) (**Edi Rock**) and [**Kleber Geraldo Lelis Simões**](https://pt.wikipedia.org/wiki/KL_Jay) (**KL Jay**) — North Zone veterans from *Clube do Rap* who brought sharper credentials, street cred, and, above all, the gear to build their own beats.\n\n**Milton** also opened the door to [**Zimbabwe Records**](https://www.discogs.com/ja/label/15566-Zimbabwe-Records?page=1), an independent label championing Black artists, right as it assembled its first hip-hop compilation: [***Consciência Black - Vol. 1*** (1989)](https://rateyourmusic.com/release/comp/various-artists/consciencia-black-vol-1/).\n\nOut of those sessions that the name **Racionais MC’s** appeared for the first time, a tribute to the grandfather of Brazilian Soul Music, [**Tim Maia**](https://en.wikipedia.org/wiki/Tim_Maia), referencing the time he joined a [**religious UFO sect]**(https://en.wikipedia.org/wiki/Rational_Culture), ditched drugs and red meat, wore white, and preached about a miraculous book called [**Universe in Disenchantment**](https://pt.wikipedia.org/wiki/Universo_em_Desencanto).\n\nPowered by the track [**Pânico na Zona Sul**](https://www.youtube.com/watch?v=WUIKTmf8j1c&ab_channel=RacionaisMC%27s-Topic), the crew signed with **Zimbabwe** and dropped two EPs — [**Holocausto Urbano** (1990)](https://rateyourmusic.com/release/ep/racionais-mcs/holocausto-urbano/) and [**Escolha o Seu Caminho** (1992)](https://rateyourmusic.com/release/ep/racionais-mcs/escolha-o-seu-caminho/) — before unleashing their debut LP, [**Raio X do Brasil**](https://rateyourmusic.com/release/album/racionais-mcs/raio-x-brasil/) (1993). It was on this album, already influenced by [**West Coast Gangsta Rap**](https://en.wikipedia.org/wiki/Gangsta_rap), that **Racionais** gained national prominence. A noticeable maturation process occurred within the group, as they adopted a less didactic and more narrative and empathetic form of writing; positioning themselves as part of the scenario and understanding its contradictions.\n\n**Raio X do Brasil** also cemented the myth. Massive, volatile gigs, run-ins with the law, open backing for bootlegs, rare interviews, refusal to perform on the biggest TV network, and the fact that they never smiled in photographs — making them, in many eyes, the most dangerous group in the country.\n\nBy 1997, **Racionais MC’s** were already a legend, the most important name in the national rap scene. No longer just poor Black youths surviving through music, but the main reference for poor Black youth all across the country. Ready to be heard.\n\nWhat did *Racionais* have to say about the [**Carandiru Massacre**](https://en.wikipedia.org/wiki/Carandiru_massacre), when **São Paulo’s** government greenlit a lethal raid on its largest prison and left at least **111 inmates dead**? Or the slaughter of eight street kids outside [**Candelária Church**](https://en.wikipedia.org/wiki/Candel%C3%A1ria_massacre) in **Rio de Janeiro**? What did they have to say about the growing inequality in Brazil, and how would they address the rise of Pentecostal churches?\n\nOn **Sobrevivendo no Inferno**, not a single one of those questions goes unanswered.",
+    "ficha": [
+      {
+        "grupo": "Racionais MC's",
+        "nome": "Mano Brown",
+        "funcoes": []
+      },
+      {
+        "grupo": "Racionais MC's",
+        "nome": "Ice Blue",
+        "funcoes": []
+      },
+      {
+        "grupo": "Racionais MC's",
+        "nome": "Edi Rock",
+        "funcoes": []
+      },
+      {
+        "grupo": "Racionais MC's",
+        "nome": "KL Jay",
+        "funcoes": []
+      },
+      {
+        "grupo": "Production",
+        "nome": "Luís Paulo Serafim",
+        "funcoes": [
+          "Sound Engineer"
+        ]
+      },
+      {
+        "grupo": "Production",
+        "nome": "Sillas Godoi",
+        "funcoes": [
+          "Sound Engineer"
+        ]
+      },
+      {
+        "grupo": "Production",
+        "nome": "Rico",
+        "funcoes": [
+          "Mixing Assistant"
+        ]
+      },
+      {
+        "grupo": "Production",
+        "nome": "Keko",
+        "funcoes": [
+          "Mixing Assistant"
+        ]
+      },
+      {
+        "grupo": "Production",
+        "nome": "Walter Lima",
+        "funcoes": [
+          "Mastering"
+        ]
+      },
+      {
+        "grupo": "Production",
+        "nome": "Racionais MC's",
+        "funcoes": [
+          "Production"
+        ]
+      },
+      {
+        "grupo": "Production",
+        "nome": "Gertz Palma",
+        "funcoes": [
+          "Co-Production"
+        ]
+      },
+      {
+        "grupo": "Artwork",
+        "nome": "Marcos Marques",
+        "funcoes": [
+          "Art Direction"
+        ]
+      },
+      {
+        "grupo": "Artwork",
+        "nome": "Klaus Mitteldorf",
+        "funcoes": [
+          "Photos"
+        ]
+      },
+      {
+        "grupo": "Artwork",
+        "nome": "Tyco",
+        "funcoes": [
+          "Artwork"
+        ]
+      },
+      {
+        "grupo": "Artwork",
+        "nome": "Jayme Ribeiro",
+        "funcoes": [
+          "Design"
+        ]
+      }
+    ],
     "faixas": [
       {
         "titulo": "Jorge da Capadócia",
         "tituloTraduzido": "Jorge from Cappadocia",
         "autores": "Jorge Ben",
-        "intro": "One of the many topics addressed on ***Sobrevivendo no Inferno*** was the progressive rise of [neo-Pentecostal](https://en.wikipedia.org/wiki/Neo-charismatic_movement) (or neo-Charismatic) churches in Brazilian black communities. So, there are several religious elements present in the album, remarkable in the artwork, the lyrics, and even in the narrative structure. The tracklist presents itself in the form of a Christian service, starting with a traditional praise song (Jorge da Capadócia) and then moving on to reading of the Gospel (Gênesis).\n\nDespite the similarity with **Portishead’s** [Glory Box](https://www.youtube.com/watch?v=4qQyUi4zfDs&ab_channel=PortisheadVEVO) (1994), **Mano Brown** claims to have used as main sample the original [Ike's Rap 2](https://youtu.be/epABdZcgI_I?si=H4gIrE33srBotJhx&t=36), by **Isaac Hayes** (1971), the same used by the british trip-hop group.",
+        "intro": "One of the many topics addressed on ***Sobrevivendo no Inferno*** was the progressive rise of [**neo-Pentecostal**](https://en.wikipedia.org/wiki/Neo-charismatic_movement) (or neo-Charismatic) churches in Brazilian black communities. So, there are several religious elements present in the album, remarkable in the artwork, the lyrics, and even in the narrative structure. The tracklist presents itself in the form of a Christian service, starting with a traditional praise song (Jorge da Capadócia) and then moving on to reading of the Gospel (Gênesis).\n\nDespite the similarity with **Portishead’s** [**Glory Box**](https://www.youtube.com/watch?v=4qQyUi4zfDs&ab_channel=PortisheadVEVO) (1994), **Mano Brown** claims to have used as main sample the original [**Ike's Rap 2**](https://youtu.be/epABdZcgI_I?si=H4gIrE33srBotJhx&t=36), by **Isaac Hayes** (1971), the same used by the british trip-hop group.",
         "duracao": "02:49",
-        "youtubeId": "pL4bzW2qGqQ",
+        "youtubeId": "vqu3mMgk2wM",
         "linhas": [
           {
             "t": 0.66,
@@ -2948,7 +3182,7 @@
           {
             "t": 63.77,
             "pt": "Armas de fogo",
-            "en": "Firearms"
+            "en": "Fire weapons"
           },
           {
             "t": 66.38,
@@ -2992,13 +3226,8 @@
           },
           {
             "t": 100.25999999999999,
-            "pt": "Salve, Jorge",
-            "en": "Hail, Jorge"
-          },
-          {
-            "t": 101.8,
-            "pt": "Salve, Jorge",
-            "en": "Hail, Jorge"
+            "pt": "Salve, Jorge! Salve, Jorge!",
+            "en": "Hail, Jorge! Hail, Jorge!"
           },
           {
             "t": 106.37,
@@ -3007,13 +3236,8 @@
           },
           {
             "t": 108.22999999999999,
-            "pt": "Salve, Jorge",
-            "en": "Hail, Jorge"
-          },
-          {
-            "t": 110.56,
-            "pt": "Salve, Jorge",
-            "en": "Hail, Jorge"
+            "pt": "Salve, Jorge! Salve, Jorge!",
+            "en": "Hail, Jorge! Hail, Jorge!"
           },
           {
             "t": 114.75999999999999,
@@ -3022,26 +3246,967 @@
           },
           {
             "t": 116.91,
-            "pt": "Salve, Jorge",
-            "en": "Hail, Jorge"
-          },
-          {
-            "t": 118.89,
-            "pt": "Salve, Jorge",
-            "en": "Hail, Jorge"
+            "pt": "Salve, Jorge! Salve, Jorge!",
+            "en": "Hail, Jorge! Hail, Jorge!"
           }
         ],
         "notas": [
           {
             "linha": 0,
-            "texto": "That is a salute to [**Ogun**](https://en.wikipedia.org/wiki/Ogun#:~:text=Ogun%20is%20known,6%5D%5B4%5D), a warrior deity in [Umbanda](https://en.wikipedia.org/wiki/Umbanda)  who is syncretized (combination of two beliefs) with  [Saint George](https://en.wikipedia.org/wiki/Saint_George). It’s believed that praying to Ogum \"opens paths\" and protects from evil."
+            "texto": "That is a salute to [**Ogun**](https://en.wikipedia.org/wiki/Ogun#:~:text=Ogun%20is%20known,6%5D%5B4%5D), a warrior deity in [**Umbanda**](https://en.wikipedia.org/wiki/Umbanda)  who is syncretized (combination of two beliefs) with [**Saint George**](https://en.wikipedia.org/wiki/Saint_George). It’s believed that praying to Ogum \"opens paths\" and protects from evil."
           },
           {
             "linha": 1,
-            "texto": "This is a cover of a [Jorge Ben](https://en.wikipedia.org/wiki/Jorge_Ben) song adapting a traditional prayer to [Saint George](https://en.wikipedia.org/wiki/Saint_George), venerated figure in Catholicism and Afro-Brazilian religions. The Catholic tradition tells that the saint was a **Cappadocian Greek soldier** in the Roman army, member of the **Praetorian Guard** for [Emperor Diocletian](https://en.wikipedia.org/wiki/Diocletian) (3rd-4th century), who was sentenced to death for refusing to renounce his Christian faith."
+            "texto": "This is a cover of a [Jorge Ben](https://en.wikipedia.org/wiki/Jorge_Ben) song adapting a traditional prayer to [**Saint George**](https://en.wikipedia.org/wiki/Saint_George), venerated figure in Catholicism and Afro-Brazilian religions. The Catholic tradition tells that the saint was a **Cappadocian Greek soldier** in the Roman army, member of the **Praetorian Guard** for [**Emperor Diocletian**](https://en.wikipedia.org/wiki/Diocletian) (3rd-4th century), who was sentenced to death for refusing to renounce his Christian faith."
           }
         ],
-        "introPosicao": "fim"
+        "introPosicao": "fim",
+        "introTempo": 127.9
+      },
+      {
+        "titulo": "Genesis",
+        "tituloTraduzido": "Genesis",
+        "autores": "Mano Brown",
+        "intro": "",
+        "introPosicao": "inicio",
+        "introTempo": null,
+        "duracao": "00:22",
+        "youtubeId": "MFbjD9SLT-0",
+        "linhas": [
+          {
+            "t": 1.23,
+            "pt": "Deus fez o mar, as árvore, as criança, o amor",
+            "en": "God makes the sea, the trees, the children, the love"
+          },
+          {
+            "t": 6,
+            "pt": "O homem me deu a favela",
+            "en": "The man gives me the favela"
+          },
+          {
+            "t": 8,
+            "pt": "O crack, a trairagem, as arma, as bebida, as puta",
+            "en": "The crack, the backstabbing, the guns, the boozes, the prostitutes"
+          },
+          {
+            "t": 12.7,
+            "pt": "Eu?",
+            "en": "Me?"
+          },
+          {
+            "t": 14,
+            "pt": "Eu tenho uma Bíblia velha, uma pistola automática",
+            "en": "I have an old Bible, an automatic pistol"
+          },
+          {
+            "t": 17.3,
+            "pt": "Um sentimento de revolta",
+            "en": "An outrage feeling"
+          },
+          {
+            "t": 19.25,
+            "pt": "E tô tentando sobreviver no inferno",
+            "en": "And I'm trying to survive in hell"
+          }
+        ],
+        "notas": [
+          {
+            "linha": 1,
+            "texto": "['Favela'](https://en.wikipedia.org/wiki/Favela)  is an informal and densely populated urban settlement characterized by makeshift housing, typically situated in high and peripheral areas. Due to the specific Brazilian context, the term can't be translated appropriately."
+          },
+          {
+            "linha": 2,
+            "texto": "Between 1995 and 1997, São Paulo saw an exponential growth of  [crack users](https://www.scielo.br/j/csc/a/vCGLjS5jHjRGXpPLGZNfxqQ/#:~:text=Entre%201995%20e%201997%2C%20a%20preval%C3%AAncia%20de%20uso%20aumentava%20de%205%2C2%25%2C%20antes%20de%201989%2C%20a%2065%2C1%25%2C%20tornando%20o%20crack%20e%20a%20coca%C3%ADna%20as%20principais%20drogas%20consumidas%20na%20cidade) and the emergence of the firsts  [“cracolândias”](https://en.wikipedia.org/wiki/Cracol%C3%A2ndia) (crack-lands), points of agglomeration of addicts."
+          }
+        ]
+      },
+      {
+        "titulo": "Capítulo 4, Versículo 3",
+        "tituloTraduzido": "Chapter 4, Verse 3",
+        "autores": "Mano Brown",
+        "intro": "",
+        "introPosicao": "inicio",
+        "introTempo": 480.8,
+        "duracao": "08:06",
+        "youtubeId": "gtFnJldA1Xg",
+        "linhas": [
+          {
+            "t": 0.09,
+            "pt": "60% dos jovens de periferia sem antecedentes criminais já sofreram violência policial",
+            "en": "60% of youths from ghettos with no criminal record have experienced police violence"
+          },
+          {
+            "t": 6.39,
+            "pt": "A cada quatro pessoas mortas pela polícia, três são negras",
+            "en": "For every four people killed by the police, three are black"
+          },
+          {
+            "t": 11.14,
+            "pt": "Nas universidades brasileiras, apenas 2% dos alunos são negros",
+            "en": "In Brazilian universities, only 2% of students are black"
+          },
+          {
+            "t": 15.8,
+            "pt": "A cada quatro horas, um jovem negro morre violentamente em São Paulo",
+            "en": "Every four hours, a young black person dies violently in São Paulo"
+          },
+          {
+            "t": 19.81,
+            "pt": "Aqui quem fala é Primo Preto, mais um sobrevivente",
+            "en": "This is Primo Preto speaking, another survivor"
+          },
+          {
+            "t": 22.49,
+            "pt": "",
+            "en": ""
+          },
+          {
+            "t": 48.29,
+            "pt": "Minha intenção é ruim, esvazia o lugar",
+            "en": "My intentions are bad, clears out the place"
+          },
+          {
+            "t": 50.71,
+            "pt": "Eu tô em cima, eu tô a fim, um, dois pra atirar",
+            "en": "I’m right here, in the mood, two shakes to shoot"
+          },
+          {
+            "t": 53.52,
+            "pt": "Eu sou bem pior do que você tá vendo",
+            "en": "I’m worse than what you’re seeing"
+          },
+          {
+            "t": 56,
+            "pt": "Preto aqui não tem dó, é 100% veneno",
+            "en": "Nigga here has no mercy, it’s 100% poison"
+          },
+          {
+            "t": 58.83,
+            "pt": "A primeira faz bum, a segunda faz tá",
+            "en": "The first one makes “boom”, the second makes “bap”"
+          },
+          {
+            "t": 61.45,
+            "pt": "Eu tenho uma missão e não vou parar",
+            "en": "I have a mission and I’m not gonna stop"
+          },
+          {
+            "t": 64.2,
+            "pt": "Meu estilo é pesado e faz tremer o chão",
+            "en": "My style is heavy and shakes the ground"
+          },
+          {
+            "t": 66.72,
+            "pt": "Minha palavra vale um tiro, eu tenho muita munição",
+            "en": "My word is worth a shot, and I’ve got a lot of ammo"
+          },
+          {
+            "t": 69.53,
+            "pt": "Na queda ou na ascensão minha atitude vai além",
+            "en": "In fall or rise, my attitude is unwavering"
+          },
+          {
+            "t": 72.55,
+            "pt": "E tenho disposição pro mal e pro bem",
+            "en": "And I have an inclination for evil and good"
+          },
+          {
+            "t": 74.82,
+            "pt": "Talvez eu seja um sádico, um anjo, um mágico",
+            "en": "Maybe I’m a sadist, an angel, a magician"
+          },
+          {
+            "t": 77.66,
+            "pt": "Juiz ou réu, um bandido do céu",
+            "en": "Or judge, or defendant, a thief from heaven"
+          },
+          {
+            "t": 80,
+            "pt": "Malandro ou otário, padre sanguinário",
+            "en": "Malandro or fool, bloodthirsty priest"
+          },
+          {
+            "t": 82.78999999999999,
+            "pt": "Franco atirador, se for necessário",
+            "en": "Free-shooter, if need be"
+          },
+          {
+            "t": 85.35,
+            "pt": "Revolucionário, insano ou marginal",
+            "en": "Revolutionary, insane or criminal"
+          },
+          {
+            "t": 88.58,
+            "pt": "Antigo e moderno, imortal",
+            "en": "Old and new, immortal"
+          },
+          {
+            "t": 90.49,
+            "pt": "Fronteira do Céu com o Inferno",
+            "en": "Border of Heaven and Hell"
+          },
+          {
+            "t": 92.25,
+            "pt": "Astral imprevisível, como um ataque cardíaco no verso",
+            "en": "Unpredictable vibe, like a heart attack in the verse"
+          },
+          {
+            "t": 96.24000000000001,
+            "pt": "Violentamente pacífico, verídico",
+            "en": "Violently peaceful, genuine"
+          },
+          {
+            "t": 98.94,
+            "pt": "Vim pra sabotar seu raciocínio",
+            "en": "I came to sabotage your reasoning"
+          },
+          {
+            "t": 100.94,
+            "pt": "Vim pra abalar seu sistema nervoso e sanguíneo",
+            "en": "I came to unsettle your nervous and circulatory systems"
+          },
+          {
+            "t": 104.34,
+            "pt": "Pra mim ainda é pouco, Brown cachorro louco",
+            "en": "It’s still not enough for me, Brown mad dog"
+          },
+          {
+            "t": 107.08,
+            "pt": "Número um guia terrorista da periferia",
+            "en": "Number one, guide, terrorist of the ghetto"
+          },
+          {
+            "t": 109.64,
+            "pt": "Uni-duni-tê o que eu tenho pra você",
+            "en": "Eeny, meeny, miny, moe, look what I have for you"
+          },
+          {
+            "t": 112.00999999999999,
+            "pt": "Um Rap venenoso ou uma rajada de PT",
+            "en": "A poisonous rap or a burst of PT [pistol]"
+          },
+          {
+            "t": 114.77000000000001,
+            "pt": "E a profecia se fez como previsto",
+            "en": "And the prophecy came true as predicted"
+          },
+          {
+            "t": 117.72,
+            "pt": "(1997) Depois de Cristo",
+            "en": "(One-nine-nine-seven!) After Christ"
+          },
+          {
+            "t": 120.32,
+            "pt": "A fúria negra ressuscita outra vez",
+            "en": "The black fury rises again"
+          },
+          {
+            "t": 122.84,
+            "pt": "Racionais, capítulo 4, versículo 3",
+            "en": "Racionais, chapter 4, verse 3"
+          },
+          {
+            "t": 127.66,
+            "pt": "Aleluia",
+            "en": "Hallelujah!"
+          },
+          {
+            "t": 138.27,
+            "pt": "Aleluia",
+            "en": "Hallelujah!"
+          },
+          {
+            "t": 145.99,
+            "pt": "Racionais no ar, filha da puta, pá, pá, pá",
+            "en": "(Racionais on air) Motherfucker, pow, pow, pow!"
+          },
+          {
+            "t": 149.48,
+            "pt": "Faz frio em São Paulo, pra mim tá sempre bom",
+            "en": "It’s cold in São Paulo, it’s always good for me"
+          },
+          {
+            "t": 152.42000000000002,
+            "pt": "Eu tô na rua de bombeta e moletom",
+            "en": "I’m on the street wearing a flat cap and hoodie"
+          },
+          {
+            "t": 155.02,
+            "pt": "Dim, dim, dom, Rap é o som",
+            "en": "Ding, ding, dong, rap is the sound"
+          },
+          {
+            "t": 157.68,
+            "pt": "Que emana do Opala marrom",
+            "en": "That emanates from the brown Opala"
+          },
+          {
+            "t": 160.18,
+            "pt": "E aí, chama o Guilherme, chama o Fanho, chama o Dinho",
+            "en": "What’s up… call Guilherme, call Fanho, call Dinho"
+          },
+          {
+            "t": 162.7,
+            "pt": "E o Di? Marquinho, chama o Éder, vamo aí",
+            "en": "And Di? Marquinho, call Éder, let’s go"
+          },
+          {
+            "t": 165.3,
+            "pt": "Se os outros mano vêm pela ordem, tudo bem, melhor",
+            "en": "If the other dudes come along, all right, even better"
+          },
+          {
+            "t": 168.06,
+            "pt": "Quem é quem no bilhar, no dominó",
+            "en": "Who is who at billiards, at dominoes"
+          },
+          {
+            "t": 171.13,
+            "pt": "Colou dois mano, um acenou pra mim",
+            "en": "Two dudes show up, one waved at me"
+          },
+          {
+            "t": 173.46,
+            "pt": "De jaco de cetim, de tênis, calça jeans",
+            "en": "Wearing a satin jacket, sneakers and jeans"
+          },
+          {
+            "t": 176.02,
+            "pt": "Ei, Brown, sai fora, nem vai, nem cola",
+            "en": "Hey, Brown, step off, stay away, don’t roll with them"
+          },
+          {
+            "t": 178.95,
+            "pt": "Não vale a pena dar ideia nesse tipo aí",
+            "en": "It’s not worth giving those kinds of dudes the time of day"
+          },
+          {
+            "t": 181.65,
+            "pt": "Ontem à noite eu vi na beira do asfalto",
+            "en": "Last night I saw them by the roadside"
+          },
+          {
+            "t": 184.78,
+            "pt": "Tragando a morte, soprando a vida pro alto",
+            "en": "Inhaling death, blowing their lives away"
+          },
+          {
+            "t": 187.77,
+            "pt": "Ó os cara, só o pó, pele e osso",
+            "en": "Look at these guys, finished, skin and bones"
+          },
+          {
+            "t": 189.86,
+            "pt": "No fundo do poço, mó flagrante no bolso",
+            "en": "At rock bottom, a lot of flagrants in their pockets"
+          },
+          {
+            "t": 192.07,
+            "pt": "Veja bem, ninguém é mais que ninguém",
+            "en": "Look, nobody is better than anybody"
+          },
+          {
+            "t": 193.96,
+            "pt": "Veja bem, veja bem, e eles são nossos irmãos também",
+            "en": "Look, look, and they’re our brothers too"
+          },
+          {
+            "t": 197.02,
+            "pt": "Mas de cocaína e crack, uísque e conhaque",
+            "en": "But with coke and crack, whisky and brandy"
+          },
+          {
+            "t": 199.71,
+            "pt": "Os mano morre rapidinho, sem lugar de destaque",
+            "en": "Bros die quickly, without a spotlight"
+          },
+          {
+            "t": 202.85,
+            "pt": "Mas quem sou eu pra falar de quem cheira ou quem fuma?",
+            "en": "But who am I to talk about who sniffs or smokes?"
+          },
+          {
+            "t": 205.54,
+            "pt": "Nem dá, nunca te dei porra nenhuma",
+            "en": "No way, I never gave a fuck about you"
+          },
+          {
+            "t": 207.98,
+            "pt": "Você fuma o que vem, entope o nariz",
+            "en": "You smoke whatever comes up, stuff your nose"
+          },
+          {
+            "t": 210.75,
+            "pt": "Bebe tudo que vê, faça o Diabo feliz",
+            "en": "Drink anything in sight, bring joy to the Devil"
+          },
+          {
+            "t": 213.29,
+            "pt": "Você vai terminar tipo o outro mano lá",
+            "en": "You’re gonna end up like that other dude"
+          },
+          {
+            "t": 215.82,
+            "pt": "Que era um preto tipo A, ninguém tava numa",
+            "en": "Who was a high-grade black, no one bothered him"
+          },
+          {
+            "t": 218.68,
+            "pt": "Mó estilo de calça Calvin Klein, tênis Puma, é",
+            "en": "Very stylish, Calvin Klein pants and Puma sneakers"
+          },
+          {
+            "t": 221.63,
+            "pt": "Um jeito humilde de ser, no trampo e no rolê",
+            "en": "A humble way of being, at work and out on the town"
+          },
+          {
+            "t": 224.18,
+            "pt": "Curtia um Funk, jogava uma bola",
+            "en": "He was into Funk, a football player"
+          },
+          {
+            "t": 226.75,
+            "pt": "Buscava a preta dele no portão da escola",
+            "en": "Used to pick up his girl at the school gate"
+          },
+          {
+            "t": 229.32999999999998,
+            "pt": "Exemplo pra nós, mó moral, mó IBOPE",
+            "en": "An example for us, great respect, great IBOPE"
+          },
+          {
+            "t": 232.17000000000002,
+            "pt": "Mas começou a colar com os branquinho do shopping (aí já era)",
+            "en": "But he started hanging out with the whiteys from the shopping center (he's done!)"
+          },
+          {
+            "t": 235.47,
+            "pt": "Ih, mano, outra vida, outro pique",
+            "en": "Shit, bro, a whole new life, a whole new level"
+          },
+          {
+            "t": 237.55,
+            "pt": "Só mina de elite, balada, vários drinques",
+            "en": "Hot bitches, parties, lots of drinks"
+          },
+          {
+            "t": 240.16,
+            "pt": "Puta de boutique, toda aquela porra",
+            "en": "Luxury prostitutes, all that shit"
+          },
+          {
+            "t": 242.56,
+            "pt": "Sexo sem limite, Sodoma e Gomorra",
+            "en": "Sex without limits, Sodom and Gomorrah"
+          },
+          {
+            "t": 246.05,
+            "pt": "Faz uns nove anos",
+            "en": "It’s been about nine years"
+          },
+          {
+            "t": 247.36,
+            "pt": "Tem uns quinze dias atrás eu vi o mano",
+            "en": "About fifteen days ag, I saw him"
+          },
+          {
+            "t": 250.22,
+            "pt": "Cê tem que ver, pedindo cigarro pros tiozinho no ponto",
+            "en": "You should’ve seen it, asking for cigarettes to the uncs at the bus stop"
+          },
+          {
+            "t": 253.29,
+            "pt": "Dente tudo zuado, bolso sem nenhum conto",
+            "en": "Screwed up teeth, not even a penny in his pocket"
+          },
+          {
+            "t": 256.04,
+            "pt": "O cara cheira mal, as tias sentem medo",
+            "en": "He's smells bad, the ladies are afraid of him"
+          },
+          {
+            "t": 258.75,
+            "pt": "Muito loco de sei lá o quê, logo cedo",
+            "en": "Stoned on who knows what, early in the morning"
+          },
+          {
+            "t": 261.55,
+            "pt": "Agora não oferece mais perigo",
+            "en": "Now he’s no longer dangerous"
+          },
+          {
+            "t": 263.89,
+            "pt": "Viciado, doente, fudido, inofensivo",
+            "en": "Addicted, sick, fucked, harmless"
+          },
+          {
+            "t": 266.63,
+            "pt": "Um dia um PM negro veio me embaçar",
+            "en": "One day a black cop came to bother me"
+          },
+          {
+            "t": 270.12,
+            "pt": "E disse pra eu me pôr no meu lugar",
+            "en": "And told me to put myself in my proper place"
+          },
+          {
+            "t": 272.74,
+            "pt": "Eu vejo um mano nessas condições, não dá",
+            "en": "I see a brother in these conditions, I can’t"
+          },
+          {
+            "t": 275.40999999999997,
+            "pt": "Será assim que eu deveria estar?",
+            "en": "Is this how I should be?"
+          },
+          {
+            "t": 277.68,
+            "pt": "Irmão, o demônio fode tudo ao seu redor",
+            "en": "Bro, the Devil fucks everything around you"
+          },
+          {
+            "t": 280.07,
+            "pt": "Pelo rádio, jornal, revista e outdoor",
+            "en": "Through the radio, newspaper, magazine and billboard"
+          },
+          {
+            "t": 282.82,
+            "pt": "Te oferece dinheiro, conversa com calma",
+            "en": "Offers you money, talks smoothly"
+          },
+          {
+            "t": 285.44,
+            "pt": "Contamina seu caráter, rouba sua alma",
+            "en": "Corrupts your character, steals your soul"
+          },
+          {
+            "t": 288.22,
+            "pt": "Depois te joga na merda, sozinho",
+            "en": "Then he throws you in the shit, alone"
+          },
+          {
+            "t": 290.71,
+            "pt": "É, transforma um preto tipo A num neguinho",
+            "en": "Yeah, turns a high-grade black into a little nigga"
+          },
+          {
+            "t": 293.59000000000003,
+            "pt": "Minha palavra alivia sua dor",
+            "en": "My word relieves your pain"
+          },
+          {
+            "t": 296.01,
+            "pt": "Ilumina minha alma, louvado seja o meu Senhor",
+            "en": "Illuminates my soul, praise be to my Lord"
+          },
+          {
+            "t": 299.24,
+            "pt": "Que não deixa o mano aqui desandar",
+            "en": "Who doesn’t let me here go off the rails"
+          },
+          {
+            "t": 301.47,
+            "pt": "E nem sentar o dedo em nenhum pilantra",
+            "en": "Nor pull the trigger on any crook"
+          },
+          {
+            "t": 304.25,
+            "pt": "Mas que nenhum filha da puta ignore a minha lei",
+            "en": "But let no motherfucker ignore my law"
+          },
+          {
+            "t": 307.03,
+            "pt": "Racionais, Capítulo 4, Versículo 3",
+            "en": "Racionais, chapter 4, verse 3"
+          },
+          {
+            "t": 309.32,
+            "pt": "Aleluia",
+            "en": "Hallelujah!"
+          },
+          {
+            "t": 319.58,
+            "pt": "Aleluia",
+            "en": "Hallelujah!"
+          },
+          {
+            "t": 327.3,
+            "pt": "Racionais no ar, filha da puta, pá, pá, pá",
+            "en": "(Racionais on air) Motherfucker, pow, pow, pow!"
+          },
+          {
+            "t": 331,
+            "pt": "Quatro minutos se passaram e ninguém viu",
+            "en": "Four minutes have passed and nobody saw"
+          },
+          {
+            "t": 333.53,
+            "pt": "O monstro que nasceu em algum lugar do Brasil",
+            "en": "The monster that was born somewhere in Brazil"
+          },
+          {
+            "t": 335.86,
+            "pt": "Talvez o mano que trampa debaixo do carro sujo de óleo",
+            "en": "Maybe the dude who works under a car, dirty with oil"
+          },
+          {
+            "t": 338.76,
+            "pt": "Que enquadra o carro forte na febre com o sangue nos olhos",
+            "en": "That feverish one who attacks an armored truck, with fire in his eyes"
+          },
+          {
+            "t": 341.59000000000003,
+            "pt": "O mano que entrega envelope o dia inteiro no sol",
+            "en": "The dude who spends all day delivering envelopes under the sun"
+          },
+          {
+            "t": 344.02,
+            "pt": "Ou o que vende chocolate de farol em farol",
+            "en": "Or the one who sells chocolate at traffic lights"
+          },
+          {
+            "t": 346.68,
+            "pt": "Talvez o cara que defende o pobre no tribunal",
+            "en": "Maybe the guy who defends poor people in court"
+          },
+          {
+            "t": 349.18,
+            "pt": "Ou o que procura vida nova na condicional",
+            "en": "Or the one who’s looking for a new life on parole"
+          },
+          {
+            "t": 352.26,
+            "pt": "Alguém no quarto de madeira, lendo à luz de vela",
+            "en": "Somebody in a wooden room, reading by candlelight"
+          },
+          {
+            "t": 354.93,
+            "pt": "Ouvindo um rádio velho no fundo de uma cela",
+            "en": "Listening to an old radio at the bottom of a cell"
+          },
+          {
+            "t": 357.43,
+            "pt": "Ou o da família real de negro, como eu sou",
+            "en": "Or the one from a black royal family, black like me"
+          },
+          {
+            "t": 360.84,
+            "pt": "O príncipe guerreiro que defende o gol",
+            "en": "The warrior prince who defends the goal"
+          },
+          {
+            "t": 363.17,
+            "pt": "E eu não mudo, mas eu não me iludo",
+            "en": "And I don’t change, but I don’t fool myself"
+          },
+          {
+            "t": 365.55,
+            "pt": "Os mano cu de burro tem, eu sei de tudo",
+            "en": "There are stupid dudes, and I know everything"
+          },
+          {
+            "t": 368.19,
+            "pt": "Em troca de dinheiro e um carro bom",
+            "en": "For money and a good car"
+          },
+          {
+            "t": 370.98,
+            "pt": "Tem mano que rebola e usa até batom",
+            "en": "Some dudes twerk and even wear lipstick"
+          },
+          {
+            "t": 373.23,
+            "pt": "Vários patrícios falam merda pra todo mundo rir",
+            "en": "Many patricians talk shit to make everyone laugh"
+          },
+          {
+            "t": 376.26,
+            "pt": "Haha, pra ver branquinho aplaudir",
+            "en": "Haha, just to see whitey applaud"
+          },
+          {
+            "t": 378.8,
+            "pt": "É, na sua área tem fulano até pior",
+            "en": "Yeah, there are even worse dudes in your hood"
+          },
+          {
+            "t": 381.67,
+            "pt": "Cada um cada um, você se sente só",
+            "en": "To each their own, you feel alone"
+          },
+          {
+            "t": 383.98,
+            "pt": "Tem mano que te aponta uma pistola e fala sério",
+            "en": "There are dudes who point a pistol at you and, serious"
+          },
+          {
+            "t": 386.91,
+            "pt": "Explode sua cara por um toca-fita velho",
+            "en": "Blow your face off for an old cassette player"
+          },
+          {
+            "t": 389.47,
+            "pt": "Click, plau, plau, plau e acabou",
+            "en": "Click, pow, pow, pow and it’s over"
+          },
+          {
+            "t": 392.2,
+            "pt": "Sem dó e sem dor, foda-se sua cor",
+            "en": "No pity and no pain, fuck your color"
+          },
+          {
+            "t": 394.65,
+            "pt": "Limpa o sangue com a camisa e manda se foder",
+            "en": "Wipe the blood with his shirt and tell you to fuck off"
+          },
+          {
+            "t": 397.34000000000003,
+            "pt": "Você sabe por quê, pra onde vai, pra quê",
+            "en": "You know why, where it’s going, and what for"
+          },
+          {
+            "t": 400.15,
+            "pt": "Vai de bar em bar, de esquina em esquina",
+            "en": "Goes from bar to bar, from corner to corner"
+          },
+          {
+            "t": 402.97,
+            "pt": "Pega cinquenta conto, trocar por cocaína",
+            "en": "Gets fifty bucks to trade for cocaine"
+          },
+          {
+            "t": 405.37,
+            "pt": "Enfim, o filme acabou pra você",
+            "en": "Anyway, the movie is over for you"
+          },
+          {
+            "t": 408.04,
+            "pt": "A bala não é de festim, aqui não tem dublê",
+            "en": "The bullet isn’t blank; there are no stuntmen here"
+          },
+          {
+            "t": 410.67,
+            "pt": "Para os mano da Baixada Fluminense à Ceilândia",
+            "en": "For the brothers from Baixada Fluminense to Ceilândia"
+          },
+          {
+            "t": 413.67,
+            "pt": "Eu sei, as ruas não são como a Disneylândia",
+            "en": "I know, the streets are not like Disneyland"
+          },
+          {
+            "t": 416.18,
+            "pt": "De Guaianases ao extremo sul de Santo Amaro",
+            "en": "From Guaianases to the southernmost end of Santo Amaro"
+          },
+          {
+            "t": 419.33,
+            "pt": "Ser um preto tipo A custa caro, é foda",
+            "en": "Being a high-grade black comes at a high cost... It’s fucked up"
+          },
+          {
+            "t": 422.33,
+            "pt": "Foda é assistir a propaganda e ver",
+            "en": "Fucked up is watching the ads and seeing"
+          },
+          {
+            "t": 424.68,
+            "pt": "Não dá pra ter aquilo pra você",
+            "en": "That you can’t have those things"
+          },
+          {
+            "t": 426.86,
+            "pt": "Playboy, forgado de brinco, um trouxa",
+            "en": "Lazy playboy wearing an earring, a fool"
+          },
+          {
+            "t": 429.62,
+            "pt": "Roubado dentro do carro na avenida Rebouças",
+            "en": "Robbed inside the car on Rebouças Avenue"
+          },
+          {
+            "t": 432.17,
+            "pt": "Correntinha das moça, as madame de bolsa",
+            "en": "The girls’ chain necklaces, the ladies’ handbags"
+          },
+          {
+            "t": 434.72,
+            "pt": "Dinheiro, não tive pai, não sou herdeiro",
+            "en": "Money… I didn’t have a father, I’m not an heir"
+          },
+          {
+            "t": 437.26,
+            "pt": "Se eu fosse aquele cara que se humilha no sinal",
+            "en": "If I were that guy who humiliates himself at the traffic light"
+          },
+          {
+            "t": 440.2,
+            "pt": "Por menos de um real, minha chance era pouca",
+            "en": "For less than one buck, I’d have little chance"
+          },
+          {
+            "t": 442.87,
+            "pt": "Mas se eu fosse aquele moleque de touca",
+            "en": "But if I were that hooded kid"
+          },
+          {
+            "t": 445.43,
+            "pt": "Que engatilha e enfia o cano dentro da sua boca",
+            "en": "Who cocks the gun and sticks the barrel in your mouth"
+          },
+          {
+            "t": 448.16,
+            "pt": "De quebrada sem roupa, você e sua mina",
+            "en": "Left on the street, naked, you and your girl"
+          },
+          {
+            "t": 450.76,
+            "pt": "Um, dois, nem me viu, já sumi na neblina",
+            "en": "One, two, you didn’t even see me; I’m already gone in the fog"
+          },
+          {
+            "t": 453.51,
+            "pt": "Mas não, permaneço vivo, prossigo a mística",
+            "en": "But no… I’m still alive, I continue the mystique"
+          },
+          {
+            "t": 456.29,
+            "pt": "Vinte e sete anos contrariando a estatística",
+            "en": "Twenty-seven years contradicting the statistics"
+          },
+          {
+            "t": 458.83,
+            "pt": "Seu comercial de TV não me engana",
+            "en": "Your TV advertisement doesn’t fool me"
+          },
+          {
+            "t": 461.62,
+            "pt": "Eu não preciso de status nem fama",
+            "en": "I don’t need status or fame"
+          },
+          {
+            "t": 464.17,
+            "pt": "Seu carro e sua grana já não me seduz",
+            "en": "Your car and money don’t seduce me anymore"
+          },
+          {
+            "t": 466.72,
+            "pt": "E nem a sua puta de olhos azuis",
+            "en": "Nor your blue-eyed bitch"
+          },
+          {
+            "t": 469.23,
+            "pt": "Eu sou apenas um rapaz latino-americano",
+            "en": "I’m just a Latin American boy"
+          },
+          {
+            "t": 472.24,
+            "pt": "Apoiado por mais de cinquenta mil manos",
+            "en": "Supported by more than fifty thousand dudes"
+          },
+          {
+            "t": 475.23,
+            "pt": "Efeito colateral que o seu sistema fez",
+            "en": "A side effect created by your system"
+          },
+          {
+            "t": 477.89,
+            "pt": "Racionais, capítulo 4, versículo 3",
+            "en": "Racionais, chapter four, verse three"
+          },
+          {
+            "t": 480.99,
+            "pt": "",
+            "en": ""
+          }
+        ],
+        "notas": [
+          {
+            "linha": 0,
+            "texto": "These are actual data that described the Brazilian reality during the 1990s. Many things change, many things remain the same. Here some updates about the [violence](https://www1.folha.uol.com.br/internacional/en/brazil/2022/11/murder-risk-is-3-times-higher-for-blacks-than-for-non-blacks-in-brazil.shtml), [police brutality](https://www.brasildefato.com.br/2023/11/21/in-2022-65-out-of-every-100-people-killed-by-the-police-in-brazil-are-black-a-study-found#:~:text=In%202022%2C%20the%20number%20of%20people%20killed%20by%20police%20in,proportion%20of%20blacks%20reaches%2087.4%25.) and the [racial inclusion in universities](https://blackbraziltoday.com/the-majority-in-public-universities-of-brazil-are-black-black-brazil/) in Brazil today."
+          },
+          {
+            "linha": 4,
+            "texto": "Primo Preto is an influential cultural producer in the Brazilian hip-hop scene, who hosted a rap show on MTV Brasil in the 90s."
+          },
+          {
+            "linha": 5,
+            "texto": "This track opens with a sample of [**Slippin’ Into Darkness**](https://youtu.be/pBNZevgJH1g?si=IzjN3Tug0lzIKb6b&t=113) by **War** (1971). Then enters [**Sneakin' in the Back**](https://youtu.be/vCJZZ2sOt6g) by **Tom Scott and The L.A. Express** (1974) and  [**Pride and Vanity**](https://www.youtube.com/watch?v=Pa1MOi5AXU0&t=3s&ab_channel=gebjgbtl571) by **Ohio Players** (1972) as main sample."
+          },
+          {
+            "linha": 10,
+            "texto": "This refers to an [old TV advertisement](https://youtu.be/2IeLkG-pWOI) of a disposable razor. The onomatopoeia could be referencing a gun firing sound or the hip-hop beat."
+          },
+          {
+            "linha": 18,
+            "texto": "[*‘Malandro’*](https://en.wikipedia.org/wiki/Malandragem) is a Brazilian term that designates someone who has a lifestyle of idleness, fast living and petty crime as a way to gain advantage and, more than anything, survive. Due to the specific cultural context, the term cannot be translated."
+          },
+          {
+            "linha": 19,
+            "texto": "In Portuguese, ‘franco-atirador’ usually means sniper, but here, Mano Brown may or may not be referring to the  [“francs-tireurs”](https://en.wikipedia.org/wiki/Francs-tireurs), the irregular military formations who fought the insurgents at the [French Revolution](https://en.wikipedia.org/wiki/French_Revolution)."
+          },
+          {
+            "linha": 34,
+            "texto": "The title alludes to the fact that it is the third track of the Racionais’ fourth album (including the EPs)."
+          },
+          {
+            "linha": 35,
+            "texto": "Here are samples of  [Pearls](https://youtu.be/lfxEbZr8Tjo?t=172)  by Sade (1992) and  [Eles Não Sabem Nada](https://youtu.be/EBdTIVm0imM?t=141)  by M.R.N. (1994)."
+          },
+          {
+            "linha": 41,
+            "texto": "[Chevrolet Opala](https://en.wikipedia.org/wiki/Chevrolet_Opala), a 60's muscle car popular in Brazil, which had a comeback in the 90s."
+          },
+          {
+            "linha": 43,
+            "texto": "Probably some close friends of the group."
+          },
+          {
+            "linha": 53,
+            "texto": "Only in 2006 the Brazilian legislature passed a law that makes a [legal distinction between drug users and drug dealers](https://sur.conectas.org/en/brazil-critical-reflections-repressive-drug-policy/#:~:text=In%202006%20Brazil,incarceration%20in%20Brazil.). Before that, anyone, under any circumstances, who was caught with any amount of an illicit substance could be arrested as a formal drug dealer."
+          },
+          {
+            "linha": 64,
+            "texto": "[Calvin Klein](https://en.wikipedia.org/wiki/Calvin_Klein_(fashion_house)) and [Puma](https://en.wikipedia.org/wiki/Puma_%28brand%29) are clothing brands from the **USA** and **Germany**, respectively. In the 90s Brazilian context, any foreign brand could be considered \"luxury clothing\"."
+          },
+          {
+            "linha": 68,
+            "texto": "IBOPE is the acronym for [Brazilian Institute of Public Opinion and Statistics](https://en.wikipedia.org/wiki/Brazilian_Institute_of_Public_Opinion_and_Statistics), known for television ratings in the country. The institute is typically used as slang for popularity or fame."
+          },
+          {
+            "linha": 73,
+            "texto": "[Sodom and Gomorrah](https://en.wikipedia.org/wiki/Sodom_and_Gomorrah) are the biblical cities destroyed by God due their wickedness ([Genesis 19](https://bible.oremus.org/?passage=Genesis%2019:13&version=nrsv)), particularly their lust."
+          },
+          {
+            "linha": 112,
+            "texto": "That may be a reference to [Edinho](https://en.wikipedia.org/wiki/Edinho_(footballer,_born_1970), main goalkeeper of [Santos FC](https://en.wikipedia.org/wiki/Santos_FC), between 1994 and 1998, and son of [Pelé](https://en.wikipedia.org/wiki/Pel%C3%A9), worldly considered the greatest player of all time and called \"the King\" — therefore Edinho would be the \"prince\". Also, **Santos** is the favorite football club of the **Racionais MC’s** members."
+          },
+          {
+            "linha": 117,
+            "texto": "The [patricians](https://en.wikipedia.org/wiki/Patrician_(ancient_Rome)) were a group of ruling class families in ancient [Rome](https://en.wikipedia.org/wiki/Ancient_Rome). In Brazil, the term is used to refer to rich people, or people who think they are wealthy or try to feign wealth."
+          },
+          {
+            "linha": 131,
+            "texto": "There are poor peripheral regions of [Rio de Janeiro](https://en.wikipedia.org/wiki/Baixada_Fluminense) and [Brasília](https://en.wikipedia.org/wiki/Ceil%C3%A2ndia), respectively."
+          },
+          {
+            "linha": 132,
+            "texto": "[Disneyland](https://en.wikipedia.org/wiki/Disneyland) the famous theme in California, USA, allegedly “the happiest place on earth”."
+          },
+          {
+            "linha": 133,
+            "texto": "Both are districts located in the eastern and southern extremes of **São Paulo** city, respectively."
+          },
+          {
+            "linha": 138,
+            "texto": "The [Rebouças Avenue](https://pt.wikipedia.org/wiki/Avenida_Rebou%C3%A7as) is one of the main and busiest avenues in **São Paulo**."
+          },
+          {
+            "linha": 153,
+            "texto": "A reference to the **Belchior's** song [Apenas Um Rapaz Latino-Americano](https://www.youtube.com/watch?v=p_xDKUQJlfM&ab_channel=Belchior-Topic)  (1976)."
+          }
+        ]
       }
     ]
   }
