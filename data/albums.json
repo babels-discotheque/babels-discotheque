@@ -3339,8 +3339,8 @@
         "titulo": "Capítulo 4, Versículo 3",
         "tituloTraduzido": "Chapter 4, Verse 3",
         "autores": "Mano Brown",
-        "intro": "This track opens with a sample of [**Slippin’ Into Darkness**](https://youtu.be/pBNZevgJH1g?si=IzjN3Tug0lzIKb6b&t=113) by **War** (1971). Then enters [**Sneakin' in the Back**](https://youtu.be/vCJZZ2sOt6g) by **Tom Scott and The L.A. Express** (1974) and  [**Pride and Vanity**](https://www.youtube.com/watch?v=Pa1MOi5AXU0&t=3s&ab_channel=gebjgbtl571) by **Ohio Players** (1972) as main sample.",
-        "introPosicao": "fim",
+        "intro": "",
+        "introPosicao": "inicio",
         "introTempo": 480.8,
         "duracao": "08:06",
         "youtubeId": "gtFnJldA1Xg",
@@ -4142,19 +4142,23 @@
             "texto": "These are old data from the 90s, many things change, many things remain the same. Here some updates about the [violence](https://www1.folha.uol.com.br/internacional/en/brazil/2022/11/murder-risk-is-3-times-higher-for-blacks-than-for-non-blacks-in-brazil.shtml), [police brutality](https://www.brasildefato.com.br/2023/11/21/in-2022-65-out-of-every-100-people-killed-by-the-police-in-brazil-are-black-a-study-found#:~:text=In%202022%2C%20the%20number%20of%20people%20killed%20by%20police%20in,proportion%20of%20blacks%20reaches%2087.4%25.) and the [racial inclusion in universities](https://blackbraziltoday.com/the-majority-in-public-universities-of-brazil-are-black-black-brazil/) in Brazil today."
           },
           {
-            "linha": 5,
+            "linha": 4,
             "texto": "Primo Preto is an influential cultural producer in the Brazilian hip-hop scene."
           },
           {
-            "linha": 11,
+            "linha": 5,
+            "texto": "This track opens with a sample of [**Slippin’ Into Darkness**](https://youtu.be/pBNZevgJH1g?si=IzjN3Tug0lzIKb6b&t=113) by **War** (1971). Then enters [**Sneakin' in the Back**](https://youtu.be/vCJZZ2sOt6g) by **Tom Scott and The L.A. Express** (1974) and  [**Pride and Vanity**](https://www.youtube.com/watch?v=Pa1MOi5AXU0&t=3s&ab_channel=gebjgbtl571) by **Ohio Players** (1972) as main sample."
+          },
+          {
+            "linha": 9,
             "texto": "This refers to an [old TV advertisement](https://youtu.be/2IeLkG-pWOI) of a disposable razor. The onomatopoeia could be referencing a gun firing sound or even the hip-hop beat."
           },
           {
-            "linha": 19,
+            "linha": 18,
             "texto": "[*‘Malandro’*](https://en.wikipedia.org/wiki/Malandragem) is a Brazilian term that designates someone who has a lifestyle of idleness, fast living and petty crime as a way to gain advantage and, more than anything, survive. Due to the specific cultural context, the term cannot be translated."
           },
           {
-            "linha": 20,
+            "linha": 19,
             "texto": "In Portuguese, ‘franco-atirador’ usually means sniper, but here, Mano Brown may or may not be referring to the  [“francs-tireurs”](https://en.wikipedia.org/wiki/Francs-tireurs), the irregular military formations who fought the insurgents at the [French Revolution](https://en.wikipedia.org/wiki/French_Revolution)."
           },
           {
