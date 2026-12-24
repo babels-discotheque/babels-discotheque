@@ -3363,12 +3363,12 @@
           {
             "t": 15.5,
             "pt": "A cada quatro horas, um jovem negro morre violentamente em São Paulo",
-            "en": "Every four hours, a young Black person dies violently in São Paulo¹"
+            "en": "Every four hours, a young Black person dies violently in São Paulo"
           },
           {
             "t": 19.81,
             "pt": "Aqui quem fala é Primo Preto, mais um sobrevivente",
-            "en": "This is Primo Preto² speaking, another survivor"
+            "en": "This is Primo Preto speaking, another survivor"
           },
           {
             "t": 22.49,
@@ -3398,7 +3398,7 @@
           {
             "t": 58.83,
             "pt": "A primeira faz bum, a segunda faz tá",
-            "en": "The first one goes boom, the second goes bap³"
+            "en": "The first one goes boom, the second goes bap"
           },
           {
             "t": 61.65,
@@ -3437,12 +3437,12 @@
           },
           {
             "t": 80,
-            "pt": "Malandro ou otário, padre sanguinário⁴",
+            "pt": "Malandro ou otário, padre sanguinário",
             "en": "A malandro or a fool, a bloodthirsty priest"
           },
           {
             "t": 82.78999999999999,
-            "pt": "Franco atirador, se for necessário⁵",
+            "pt": "Franco atirador, se for necessário",
             "en": "A sniper, if necessary"
           },
           {
@@ -3517,7 +3517,7 @@
           },
           {
             "t": 122.84,
-            "pt": "Racionais, capítulo 4, versículo 3⁶",
+            "pt": "Racionais, capítulo 4, versículo 3",
             "en": "Racionais, chapter 4, verse 3"
           },
           {
@@ -3552,7 +3552,7 @@
           },
           {
             "t": 157.68,
-            "pt": "Que emana do Opala marrom⁷",
+            "pt": "Que emana do Opala marrom",
             "en": "That emanates from the brown Opala"
           },
           {
@@ -3612,7 +3612,7 @@
           },
           {
             "t": 189.86,
-            "pt": "No fundo do poço, mó flagrante no bolso⁹",
+            "pt": "No fundo do poço, mó flagrante no bolso",
             "en": "At rock bottom, with a load of drugs in their pockets"
           },
           {
@@ -3667,7 +3667,7 @@
           },
           {
             "t": 218.68,
-            "pt": "Mó estilo de calça Calvin Klein, tênis Puma¹⁰, é",
+            "pt": "Mó estilo de calça Calvin Klein, tênis Puma, é",
             "en": "So stylish, in Calvin Klein pants and Puma sneakers"
           },
           {
@@ -3687,7 +3687,7 @@
           },
           {
             "t": 229.32999999999998,
-            "pt": "Exemplo pra nós, mó moral, mó Ibope¹¹",
+            "pt": "Exemplo pra nós, mó moral, mó Ibope",
             "en": "An example to us, highly respected, really popular"
           },
           {
@@ -3712,7 +3712,7 @@
           },
           {
             "t": 242.56,
-            "pt": "Sexo sem limite, Sodoma e Gomorra¹²",
+            "pt": "Sexo sem limite, Sodoma e Gomorra",
             "en": "Sex without limits, Sodom and Gomorrah"
           },
           {
@@ -3907,7 +3907,7 @@
           },
           {
             "t": 360.84,
-            "pt": "O príncipe guerreiro que defende o gol¹³",
+            "pt": "O príncipe guerreiro que defende o gol",
             "en": "The warrior prince who guards the goal"
           },
           {
@@ -3932,7 +3932,7 @@
           },
           {
             "t": 373.23,
-            "pt": "Vários patrícios falam merda pra todo mundo rir¹⁴",
+            "pt": "Vários patrícios falam merda pra todo mundo rir",
             "en": "Several patricians talk shit just to make everyone laugh"
           },
           {
@@ -4002,17 +4002,17 @@
           },
           {
             "t": 410.67,
-            "pt": "Para os mano da Baixada Fluminense à Ceilândia¹⁵",
+            "pt": "Para os mano da Baixada Fluminense à Ceilândia",
             "en": "For the brothers from Baixada Fluminense to Ceilândia"
           },
           {
             "t": 413.67,
-            "pt": "Eu sei, as ruas não são como a Disneylândia¹⁶",
+            "pt": "Eu sei, as ruas não são como a Disneylândia",
             "en": "I know, the streets aren't like Disneyland"
           },
           {
             "t": 416.18,
-            "pt": "De Guaianases ao extremo sul de Santo Amaro¹⁷",
+            "pt": "De Guaianases ao extremo sul de Santo Amaro",
             "en": "From Guaianases to the far south of Santo Amaro"
           },
           {
@@ -4037,7 +4037,7 @@
           },
           {
             "t": 429.62,
-            "pt": "Roubado dentro do carro na avenida Rebouças¹⁸",
+            "pt": "Roubado dentro do carro na avenida Rebouças",
             "en": "Robbed inside his car on Rebouças Avenue"
           },
           {
@@ -4112,7 +4112,7 @@
           },
           {
             "t": 469.23,
-            "pt": "Eu sou apenas um rapaz latino-americano¹⁹",
+            "pt": "Eu sou apenas um rapaz latino-americano",
             "en": "I'm just a Latin American boy"
           },
           {
@@ -4139,79 +4139,83 @@
         "notas": [
           {
             "linha": 0,
-            "texto": "<p>These are old data from the 90s. Many things change, many things remain the same. <strong>Here are some updates</strong> on violence, police brutality, and racial inclusion in Brazilian universities today.</p>"
+            "texto": "These are old data from the 90s, many things change, many things remain the same. Here some updates about the [violence](https://www1.folha.uol.com.br/internacional/en/brazil/2022/11/murder-risk-is-3-times-higher-for-blacks-than-for-non-blacks-in-brazil.shtml), [police brutality](https://www.brasildefato.com.br/2023/11/21/in-2022-65-out-of-every-100-people-killed-by-the-police-in-brazil-are-black-a-study-found#:~:text=In%202022%2C%20the%20number%20of%20people%20killed%20by%20police%20in,proportion%20of%20blacks%20reaches%2087.4%25.) and the [racial inclusion in universities](https://blackbraziltoday.com/the-majority-in-public-universities-of-brazil-are-black-black-brazil/) in Brazil today."
           },
           {
             "linha": 5,
-            "texto": "<p>Primo Preto is an influential cultural producer in the Brazilian hip-hop scene.</p>"
+            "texto": "Primo Preto is an influential cultural producer in the Brazilian hip-hop scene."
           },
           {
             "linha": 11,
-            "texto": "<p>This refers to an old TV advertisement for a disposable razor. The onomatopoeia could be referencing the sound of a gun firing or even the hip-hop beat.</p>"
+            "texto": "This refers to an [old TV advertisement](https://youtu.be/2IeLkG-pWOI) of a disposable razor. The onomatopoeia could be referencing a gun firing sound or even the hip-hop beat."
           },
           {
             "linha": 19,
-            "texto": "<p><em>Malandro</em> is a Brazilian term that describes someone who leads a lifestyle of idleness, fast living, and petty crime as a way to gain an advantage and, more than anything, survive. Due to its specific cultural context, the term cannot be translated.</p>"
+            "texto": "[*‘Malandro’*](https://en.wikipedia.org/wiki/Malandragem) is a Brazilian term that designates someone who has a lifestyle of idleness, fast living and petty crime as a way to gain advantage and, more than anything, survive. Due to the specific cultural context, the term cannot be translated."
           },
           {
             "linha": 20,
-            "texto": "<p>In Portuguese, <em>franco-atirador</em> usually means sniper, but here Mano Brown may or may not be referring to the <em>francs-tireurs</em>, the irregular military formations that fought the insurgents during the French Revolution.</p>"
+            "texto": "In Portuguese, ‘franco-atirador’ usually means sniper, but here, Mano Brown may or may not be referring to the  [“francs-tireurs”](https://en.wikipedia.org/wiki/Francs-tireurs), the irregular military formations who fought the insurgents at the [French Revolution](https://en.wikipedia.org/wiki/French_Revolution)."
+          },
+          {
+            "linha": 34,
+            "texto": "The title alludes to the fact that it is the third track of the Racionais’ fourth album (including the EPs)."
           },
           {
             "linha": 35,
-            "texto": "<p>The title alludes to the fact that this is the third track on Racionais' fourth album (including the EPs).</p>"
+            "texto": "Here are samples of  [Pearls](https://youtu.be/lfxEbZr8Tjo?t=172)  by Sade (1992) and  [Eles Não Sabem Nada](https://youtu.be/EBdTIVm0imM?t=141)  by M.R.N. (1994)."
           },
           {
-            "linha": 42,
-            "texto": "<p>Chevrolet Opala, a 1960s muscle car that was popular in Brazil and made a comeback in the 1990s.</p>"
+            "linha": 41,
+            "texto": "[Chevrolet Opala](https://en.wikipedia.org/wiki/Chevrolet_Opala), a 60's muscle car popular in Brazil, which had a comeback in the 90s."
           },
           {
-            "linha": 44,
-            "texto": "<p>Probably some close friends of the group.</p>"
+            "linha": 43,
+            "texto": "Probably some close friends of the group."
           },
           {
-            "linha": 54,
-            "texto": "<p>Only in 2006 did Brazilian lawmakers pass a law establishing a legal distinction between drug users and drug dealers. Before that, anyone caught with any amount of an illicit substance could be arrested as a drug dealer, regardless of the circumstances.</p>"
+            "linha": 53,
+            "texto": "Only in 2006 the Brazilian legislature passed a law that makes a [legal distinction between drug users and drug dealers](https://sur.conectas.org/en/brazil-critical-reflections-repressive-drug-policy/#:~:text=In%202006%20Brazil,incarceration%20in%20Brazil.). Before that, anyone, under any circumstances, who was caught with any amount of an illicit substance could be arrested as a formal drug dealer."
           },
           {
-            "linha": 65,
-            "texto": "<p>Calvin Klein and Puma are clothing brands from the USA and Germany, respectively. In the Brazilian context of the 1990s, any foreign brand could be considered luxury clothing.</p>"
+            "linha": 64,
+            "texto": "[Calvin Klein](https://en.wikipedia.org/wiki/Calvin_Klein_(fashion_house)) and [Puma](https://en.wikipedia.org/wiki/Puma_%28brand%29) are clothing brands from the **USA** and **Germany**, respectively. In the 90s Brazilian context, any foreign brand could be considered \"luxury clothing\"."
           },
           {
-            "linha": 69,
-            "texto": "<p>IBOPE is the acronym for the Brazilian Institute of Public Opinion and Statistics, known for measuring television ratings in the country. The institute's name is commonly used as slang for popularity or fame.</p>"
+            "linha": 68,
+            "texto": "IBOPE is the acronym for [Brazilian Institute of Public Opinion and Statistics](https://en.wikipedia.org/wiki/Brazilian_Institute_of_Public_Opinion_and_Statistics), known for television ratings in the country. The institute is typically used as slang for popularity or fame."
           },
           {
-            "linha": 74,
-            "texto": "<p>Sodom and Gomorrah were biblical cities destroyed by God because of their wickedness (Genesis 19), particularly their lust.</p>"
+            "linha": 73,
+            "texto": "[Sodom and Gomorrah](https://en.wikipedia.org/wiki/Sodom_and_Gomorrah) are the biblical cities destroyed by God due their wickedness ([Genesis 19](https://bible.oremus.org/?passage=Genesis%2019:13&version=nrsv)), particularly their lust."
           },
           {
-            "linha": 113,
-            "texto": "<p>This may be a reference to Edinho, the main goalkeeper for Santos FC between 1994 and 1998 and son of Pelé, widely regarded as the greatest football player of all time and popularly known as the \"King of Football\" — hence the reference to a \"royal family.\" Furthermore, Santos FC is the favorite club of the Racionais MC's members.</p>"
+            "linha": 112,
+            "texto": "That may be a reference to [Edinho](https://en.wikipedia.org/wiki/Edinho_(footballer,_born_1970)), main goalkeeper of [Santos FC](https://en.wikipedia.org/wiki/Santos_FC), between 1994 and 1998, and son of [Pelé](https://en.wikipedia.org/wiki/Pel%C3%A9), worldly regarded as the greatest player of all-time and popularly called “King of Football” — therefore he would be the \"prince\". **Santos** is the favorite football club of the **Racionais MC’s** members."
           },
           {
-            "linha": 118,
-            "texto": "<p>The patricians were a group of ruling-class families in ancient Rome. The meaning here is unclear, since in Brazil the term can refer either to wealthy people or to people in general, depending on the context and location.</p>"
+            "linha": 117,
+            "texto": "The [patricians](https://en.wikipedia.org/wiki/Patrician_(ancient_Rome)) were a group of ruling class families in ancient [Rome](https://en.wikipedia.org/wiki/Ancient_Rome). In Brazil, the term is used to refer to rich people, or people who think they are wealthy or try to feign wealth."
+          },
+          {
+            "linha": 131,
+            "texto": "There are poor peripheral regions of [Rio de Janeiro](https://en.wikipedia.org/wiki/Baixada_Fluminense) and [Brasília](https://en.wikipedia.org/wiki/Ceil%C3%A2ndia), respectively."
           },
           {
             "linha": 132,
-            "texto": "<p>These are poor peripheral regions of the metropolitan areas of Rio de Janeiro and Brasília, respectively.</p>"
+            "texto": "[Disneyland](https://en.wikipedia.org/wiki/Disneyland) the famous theme in California, USA, allegedly “the happiest place on earth”."
           },
           {
             "linha": 133,
-            "texto": "<p>Disneyland is the famous Disney theme park in California, USA, allegedly \"the happiest place on Earth.\"</p>"
+            "texto": "Both are districts located in the eastern and southern extremes of **São Paulo** city, respectively."
           },
           {
-            "linha": 134,
-            "texto": "<p>Both are districts located in the eastern and southern extremes of São Paulo city, respectively.</p>"
+            "linha": 138,
+            "texto": "The [Rebouças Avenue](https://pt.wikipedia.org/wiki/Avenida_Rebou%C3%A7as) is one of the main and busiest avenues in **São Paulo**."
           },
           {
-            "linha": 139,
-            "texto": "<p>One of the main and busiest avenues in São Paulo city.</p>"
-          },
-          {
-            "linha": 154,
-            "texto": "<p>This is a reference to Belchior's song <em>Apenas Um Rapaz Latino-Americano</em> (1976).</p>"
+            "linha": 153,
+            "texto": "A reference to the **Belchior's** song [Apenas Um Rapaz Latino-Americano](https://www.youtube.com/watch?v=p_xDKUQJlfM&ab_channel=Belchior-Topic)  (1976)."
           }
         ]
       }
