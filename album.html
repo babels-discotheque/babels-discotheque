@@ -105,8 +105,11 @@
   }
 
   (async () => {
-    const id = new URLSearchParams(location.search).get("id");
-    const albuns = await carregarAlbuns();
+    const params = new URLSearchParams(location.search);
+    const id = params.get("id");
+    const modoPreview = params.get("preview") === "1";
+
+    const albuns = await carregarAlbuns({ incluirRascunhos: modoPreview, usarPreview: modoPreview });
     const a = albuns.find(x => x.id === id);
     const main = document.getElementById("conteudo");
 
@@ -115,18 +118,21 @@
       return;
     }
 
+    if (modoPreview) mostrarBannerPreview(Boolean(a.rascunho));
+
     aplicarTema(a);
     document.title = a.titulo + " · Babel's Discotheque";
 
     // Origem: cidade, país + linha + ano (gravadora fica na ficha técnica)
     const local = [a.cidade, a.pais].filter(Boolean).join(", ");
     const temLinhaOrigem = Boolean(local && a.ano);
+    const sufixoPreview = modoPreview ? "&preview=1" : "";
 
     // Faixas: prontas desde que tenham vídeo no YouTube (inclusive faixas instrumentais sem letra)
     const faixas = (a.faixas || []).map((f, i) => {
       const pronta = Boolean(f && f.youtubeId);
       const instrumental = pronta && !(f.linhas && f.linhas.some(l => !ehLinhaPausa(l)));
-      const href = pronta ? `faixa.html?album=${encodeURIComponent(a.id)}&faixa=${i}` : "#";
+      const href = pronta ? `faixa.html?album=${encodeURIComponent(a.id)}&faixa=${i}${sufixoPreview}` : "#";
       return `<a class="faixa ${pronta ? "" : "fora"}" href="${href}">
                 <span class="faixa-nome">${i + 1}. ${esc(f.titulo)}${instrumental ? '<em class="faixa-tag">Instrumental</em>' : ""}</span>
                 <small>${esc(f.duracao || "")}</small>

@@ -1,5 +1,7 @@
 /* Funções usadas em todas as páginas. */
 
+const PREVIEW_STORAGE_KEY = "babels_preview_albuns";
+
 // Fontes que aparecem como sugestão no admin. Qualquer outro nome do Google Fonts também funciona.
 const FONTES_SUGERIDAS = [
   "Outfit", "Comfortaa", "Playfair Display", "Cormorant Garamond", "Cinzel", "Bebas Neue",
@@ -47,7 +49,7 @@ function hexValido(h) {
   return t.toLowerCase();
 }
 
-// Aplica as cores e a fonte especial do título do álbum e da música no player.
+// Aplica as cores, a fonte especial do título e a altura da linha do título do álbum.
 // Os demais títulos e subtítulos permanecem em Outfit (em maiúsculo).
 function aplicarTema(album) {
   const s = document.documentElement.style;
@@ -62,6 +64,9 @@ function aplicarTema(album) {
   s.setProperty("--fonte-titulo", `"${fonte.replace(/"/g, "")}", Outfit, Comfortaa, sans-serif`);
   s.setProperty("--titulo-transform", ehOutfit ? "uppercase" : "none");
   s.setProperty("--titulo-peso", ehOutfit ? "800" : "700");
+
+  const mapaLh = { estreita: "0.82", normal: "0.96", larga: "1.14" };
+  s.setProperty("--titulo-lh", mapaLh[album.tituloLinha] || mapaLh.normal);
 }
 
 // Escapa texto antes de colocá-lo no HTML.
@@ -76,6 +81,14 @@ function urlImagemValida(url) {
   const u = String(url || "").trim();
   if (!u || /\.\./.test(u)) return false;
   return /^(https?:\/\/|\/?imagens\/)[^\s"'<>]+$/i.test(u);
+}
+
+// Atributo de segurança/compatibilidade para imagens externas (evita bloqueio por Referer)
+function attrsImagem(url, lazy = true) {
+  const externa = /^https?:\/\//i.test(String(url || "").trim());
+  const loadAttr = lazy ? ' loading="lazy"' : "";
+  const refAttr = externa ? ' referrerpolicy="no-referrer"' : "";
+  return loadAttr + refAttr;
 }
 
 // Extrai alinhamento opcional no final da legenda: ![Legenda|left](url), |right, |center
@@ -98,9 +111,15 @@ function formatarEstilos(s) {
   return s;
 }
 
-// Marcação aceita no texto: **negrito**, *itálico*, [texto](https://endereco) e ![legenda](imagens/foto.jpg).
+// Regex para imagem Markdown que aceita parênteses balanceados em URLs (ex.: Wikipedia)
+const RE_IMG_INLINE = /!\[([^\]]*)\]\(((?:[^\s()]+|\([^\s()]*\))+)\)/g;
+const RE_IMG_BLOCO = /^!\[([^\]]*)\]\(((?:[^\s()]+|\([^\s()]*\))+)\)$/;
+const RE_LINK_INLINE = /\[([^\]]+)\]\(((?:https?:\/\/|mailto:)(?:[^\s()]+|\([^\s()]*\))+)\)/g;
+
+// Marcação aceita no texto: **negrito**, *itálico*, [texto](https://endereco) e ![legenda](url).
 // O texto é escapado primeiro, então nenhum HTML digitado é executado.
-function renderInline(txt) {
+function renderInline(txt, opcoes = {}) {
+  const lazy = opcoes.lazy !== false;
   let s = esc(txt);
   const tokens = [];
   const guardar = html => {
@@ -110,19 +129,19 @@ function renderInline(txt) {
   };
 
   // Imagens inline: ![legenda](url)
-  s = s.replace(/!\[([^\]]*)\]\(([^\s)]+)\)/g, (match, alt, url) => {
+  s = s.replace(RE_IMG_INLINE, (match, alt, url) => {
     if (!urlImagemValida(url)) return match;
     const { legenda } = parseLegendaAlinhamento(alt);
     return guardar(
       `<span class="midia-inline">` +
-        `<img src="${url}" alt="${legenda}" loading="lazy" data-zoom>` +
+        `<img src="${url}" alt="${legenda}"${attrsImagem(url, lazy)} data-zoom>` +
         (legenda ? `<span class="midia-legenda">${legenda}</span>` : "") +
       `</span>`
     );
   });
 
   // Links: [texto](url) — suporta negrito/itálico dentro do texto do link
-  s = s.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+|mailto:[^\s)]+)\)/g, (_, texto, url) =>
+  s = s.replace(RE_LINK_INLINE, (_, texto, url) =>
     guardar(`<a href="${url}" target="_blank" rel="noopener">${formatarEstilos(texto)}</a>`)
   );
 
@@ -135,7 +154,8 @@ function renderInline(txt) {
 
 // Transforma um texto com parágrafos (linha em branco separa parágrafos) em HTML.
 // Suporta: imagens em bloco (![legenda](url) ou ![legenda|right](url)) e citações em bloco (> texto).
-function paragrafos(txt) {
+function paragrafos(txt, opcoes = {}) {
+  const lazy = opcoes.lazy !== false;
   const blocos = String(txt || "").replace(/\r\n?/g, "\n").split(/\n\s*\n/);
   const html = [];
 
@@ -144,7 +164,7 @@ function paragrafos(txt) {
     if (!b) continue;
 
     // Parágrafo composto apenas por uma imagem vira figura
-    const mImg = b.match(/^!\[([^\]]*)\]\(([^\s)]+)\)$/);
+    const mImg = b.match(RE_IMG_BLOCO);
     if (mImg && urlImagemValida(mImg[2])) {
       const { legenda, alinhamento } = parseLegendaAlinhamento(mImg[1]);
       const alt = esc(legenda);
@@ -154,7 +174,7 @@ function paragrafos(txt) {
         alinhamento === "left" ? " flutuar-esq" : "";
       html.push(
         `<figure class="midia-bloco${clsExtra}" data-align="${alinhamento}">` +
-          `<img src="${url}" alt="${alt}" loading="lazy" data-zoom>` +
+          `<img src="${url}" alt="${alt}"${attrsImagem(url, lazy)} data-zoom>` +
           (alt ? `<figcaption>${alt}</figcaption>` : "") +
         `</figure>`
       );
@@ -173,7 +193,7 @@ function paragrafos(txt) {
         }
         const subBlocos = cit.join("\n").split(/\n\s*\n/).map(s => s.trim()).filter(Boolean);
         const interno = subBlocos
-          .map(sb => `<p>${renderInline(sb).replace(/\n/g, "<br>")}</p>`)
+          .map(sb => `<p>${renderInline(sb, { lazy }).replace(/\n/g, "<br>")}</p>`)
           .join("");
         if (interno) html.push(`<blockquote>${interno}</blockquote>`);
       } else {
@@ -183,12 +203,30 @@ function paragrafos(txt) {
           i++;
         }
         const texto = norm.join("\n").trim();
-        if (texto) html.push(`<p>${renderInline(texto).replace(/\n/g, "<br>")}</p>`);
+        if (texto) html.push(`<p>${renderInline(texto, { lazy }).replace(/\n/g, "<br>")}</p>`);
       }
     }
   }
 
   return html.join("");
+}
+
+// Renderiza o conteúdo de uma nota de rodapé (aceita texto, negrito, itálico, links, citações e imagens).
+function renderNota(num, txt) {
+  const limpo = String(txt || "").replace(/\r\n?/g, "\n").trim();
+  if (!limpo) return `<b>${num}</b>`;
+
+  const temBloco = /\n/.test(limpo) || /^\s*>/.test(limpo) || RE_IMG_BLOCO.test(limpo);
+  if (!temBloco) {
+    return `<b>${num}</b>${renderInline(limpo, { lazy: false })}`;
+  }
+
+  const corpo = paragrafos(limpo, { lazy: false });
+  // Se começa com <p>, insere o número dentro do primeiro parágrafo para manter a leitura fluida
+  if (corpo.startsWith("<p>")) {
+    return `<div class="nota-corpo">${corpo.replace("<p>", `<p><b>${num}</b>`)}</div>`;
+  }
+  return `<b>${num}</b><div class="nota-corpo">${corpo}</div>`;
 }
 
 // Diagrama automaticamente imagens verticais ou quase quadradas ao lado do texto (alternando direita/esquerda).
@@ -205,7 +243,6 @@ function diagramarMidiasTexto(container, aoAtualizar) {
     const aplicar = () => {
       if (align === "auto" && img.naturalWidth && img.naturalHeight) {
         const proporcao = img.naturalWidth / img.naturalHeight;
-        // Imagens verticais ou quase quadradas (<= 1.15) flutuam para o lado para o texto preencher o espaço
         if (proporcao <= 1.15) {
           const lado = (contadorAuto % 2 === 0) ? "flutuar-dir" : "flutuar-esq";
           contadorAuto++;
@@ -227,7 +264,7 @@ function ativarLightbox() {
   const box = document.createElement("div");
   box.id = "lightbox";
   box.className = "lightbox";
-  box.innerHTML = `<div class="lightbox-conteudo"><img alt=""><p class="lightbox-legenda"></p></div>`;
+  box.innerHTML = `<div class="lightbox-conteudo"><img alt="" referrerpolicy="no-referrer"><p class="lightbox-legenda"></p></div>`;
   document.body.appendChild(box);
 
   const img = box.querySelector("img");
@@ -248,16 +285,44 @@ function ativarLightbox() {
   });
 }
 
-// Lê /data/albums.json. Se não existir ou estiver inválido, devolve lista vazia.
-async function carregarAlbuns() {
+// Lê /data/albums.json (ou rascunho local em modo preview).
+// Por padrão oculta álbuns marcados como rascunho na interface pública.
+async function carregarAlbuns(opcoes = {}) {
+  const { incluirRascunhos = false, usarPreview = false } = opcoes;
+
+  if (usarPreview) {
+    try {
+      const salvo = localStorage.getItem(PREVIEW_STORAGE_KEY);
+      if (salvo) {
+        const dados = JSON.parse(salvo);
+        if (Array.isArray(dados)) {
+          return incluirRascunhos ? dados : dados.filter(a => !a.rascunho);
+        }
+      }
+    } catch (e) {}
+  }
+
   try {
     const r = await fetch("/data/albums.json?v=" + Date.now(), { cache: "no-store" });
     if (!r.ok) return [];
     const dados = await r.json();
-    return Array.isArray(dados) ? dados : [];
+    if (!Array.isArray(dados)) return [];
+    return incluirRascunhos ? dados : dados.filter(a => !a.rascunho);
   } catch (e) {
     return [];
   }
+}
+
+// Exibe faixa discreta de modo pré-visualização quando aberto a partir do admin.
+function mostrarBannerPreview(ehRascunho = false) {
+  if (document.getElementById("banner-preview")) return;
+  const bar = document.createElement("div");
+  bar.id = "banner-preview";
+  bar.className = "banner-preview";
+  bar.innerHTML =
+    `<span>Preview mode${ehRascunho ? " · Draft (not public)" : " · Unsaved preview"}</span>` +
+    `<a href="admin.html" class="banner-preview-link">Back to Admin</a>`;
+  document.body.prepend(bar);
 }
 
 /* ---------- tempos com centésimos: mm:ss.cc ---------- */

@@ -9,28 +9,61 @@
 </head>
 <body class="admin">
 <header class="topo">
-  <a href="index.html" class="btn-fantasma">← Acervo</a>
+  <a href="index.html" class="btn-fantasma">← Acervo público</a>
   <strong style="font-weight:600">Administração</strong>
   <a href="/cdn-cgi/access/logout" class="btn-fantasma" style="margin-left:auto">Sair</a>
 </header>
 
 <main>
-  <section class="glass bloco">
-    <h2>Álbuns</h2>
-    <div class="linha-botoes">
-      <select id="seletor" style="min-width:240px"></select>
-      <button class="btn" id="novo">Novo álbum</button>
-      <button class="btn-fantasma" id="excluir">Excluir álbum</button>
-      <label class="btn-fantasma" style="cursor:pointer">
-        Importar albums.json
-        <input type="file" id="importar" accept=".json,application/json" hidden>
-      </label>
-      <button class="btn-fantasma" id="baixar">Baixar cópia (backup)</button>
-      <button class="btn-fantasma" id="recarregar">Descartar alterações</button>
+  <!-- VISTA 1: BIBLIOTECA VISUAL DE ÁLBUNS -->
+  <section id="vista-lista" class="glass bloco">
+    <div class="cabeca" style="margin-bottom:16px">
+      <div>
+        <h2 style="margin-bottom:4px">Biblioteca de álbuns</h2>
+        <p class="ajuda" id="resumo-lista" style="margin:0">Escolha um álbum para editar ou crie um novo.</p>
+      </div>
+      <div class="linha-botoes">
+        <button type="button" class="btn" id="novo">+ Novo álbum</button>
+        <label class="btn-fantasma" style="cursor:pointer">
+          Importar albums.json
+          <input type="file" id="importar" accept=".json,application/json" hidden>
+        </label>
+        <button type="button" class="btn-fantasma" id="baixar">Baixar cópia (backup)</button>
+        <button type="button" class="btn-fantasma" id="recarregar">Descartar alterações</button>
+      </div>
     </div>
+
+    <div class="biblioteca-filtros">
+      <input type="search" id="busca-album" class="busca-album" placeholder="Buscar álbum ou artista…">
+      <div class="seg-pos" role="group" aria-label="Filtrar álbuns">
+        <button type="button" class="seg-btn ativo" data-filtro="todos">Todos</button>
+        <button type="button" class="seg-btn" data-filtro="publicados">Publicados</button>
+        <button type="button" class="seg-btn" data-filtro="rascunhos">Rascunhos</button>
+      </div>
+    </div>
+
+    <div id="grade-admin" class="admin-grade"></div>
+    <p id="vazio-admin" class="vazio" hidden>Nenhum álbum encontrado.</p>
   </section>
 
-  <div id="area" style="display:none">
+  <!-- VISTA 2: EDITOR DO ÁLBUM SELECIONADO -->
+  <div id="vista-editor" hidden>
+    <div class="editor-topo glass">
+      <button type="button" class="btn-fantasma" id="voltar-lista">← Todos os álbuns</button>
+      <div class="editor-identidade">
+        <strong id="editor-nome">Novo álbum</strong>
+        <span id="editor-badge" class="badge-status rascunho">Rascunho</span>
+      </div>
+      <div class="linha-botoes" style="margin-left:auto">
+        <div class="seg-pos" role="group" aria-label="Status do álbum">
+          <button type="button" class="seg-btn" id="btn-status-rascunho" data-status-album="rascunho">Rascunho</button>
+          <button type="button" class="seg-btn" id="btn-status-publicado" data-status-album="publicado">Publicado</button>
+        </div>
+        <button type="button" class="btn-fantasma" id="preview-album" title="Abrir visualização preliminar em uma nova aba">Pré-visualizar</button>
+        <button type="button" class="btn-fantasma" id="excluir">Excluir álbum</button>
+      </div>
+    </div>
+
     <section class="glass bloco">
       <h2>Dados do álbum</h2>
       <div class="grid-form">
@@ -45,11 +78,20 @@
           <input id="a-fonte" list="lista-fontes" placeholder="Outfit (padrão)">
         </label>
       </div>
-      <p class="ajuda">Padrão: <b>Outfit</b> (negrito e caixa alta). A fonte escolhida é aplicada apenas ao título do álbum e ao título da música no player; os demais títulos seguem em Outfit. Pré-visualização:
-        <span id="previa-fonte" style="font-size:20px;color:#fff">Babel's Discotheque</span>
-      </p>
 
-      <div class="grid-form" style="margin-top:14px">
+      <div class="linha-opcoes-titulo">
+        <div class="seg-pos" role="group" aria-label="Altura da linha do título do álbum">
+          <span class="seg-rot">Altura da linha do título:</span>
+          <button type="button" class="seg-btn" data-titulo-lh="estreita">Estreita</button>
+          <button type="button" class="seg-btn ativo" data-titulo-lh="normal">Normal</button>
+          <button type="button" class="seg-btn" data-titulo-lh="larga">Larga</button>
+        </div>
+        <p class="ajuda" style="margin:0">Pré-visualização da fonte:
+          <span id="previa-fonte" style="font-size:20px;color:#fff;margin-left:6px">Babel's Discotheque</span>
+        </p>
+      </div>
+
+      <div class="grid-form" style="margin-top:16px">
         <label>Cor de fundo (HEX)
           <div class="cor-par">
             <input type="color" id="p-fundo">
@@ -66,8 +108,8 @@
 
       <div class="grid-form">
         <label>Capa
-          <input id="a-capa" placeholder="imagens/acabou-chorare.jpg">
-          <span class="ajuda" style="margin:0">Você pode digitar o caminho ou enviar uma imagem abaixo.</span>
+          <input id="a-capa" placeholder="imagens/acabou-chorare.jpg ou https://...">
+          <span class="ajuda" style="margin:0">Digite um caminho, cole um link direto da internet ou envie abaixo.</span>
         </label>
         <label>Enviar capa (JPG, PNG ou WebP, até 5 MB)
           <input type="file" id="capa-arquivo" accept="image/jpeg,image/png,image/webp">
@@ -86,7 +128,8 @@
           <button type="button" class="btn-tool" data-md="link" data-alvo="a-intro" title="Hiperlink (Ctrl+K)">Link</button>
           <button type="button" class="btn-tool" data-md="quote" data-alvo="a-intro" title="Citação em bloco">“ Citação</button>
           <span class="md-sep" aria-hidden="true"></span>
-          <button type="button" class="btn-tool" data-inserir-img="a-intro" title="Enviar e inserir imagem">+ Imagem</button>
+          <button type="button" class="btn-tool" data-inserir-img="a-intro" title="Enviar imagem do computador para o GitHub">+ Upload imagem</button>
+          <button type="button" class="btn-tool" data-inserir-img-url="a-intro" title="Inserir imagem usando um link da internet">+ Imagem (URL)</button>
           <button type="button" class="btn-tool btn-preview-toggle" data-preview="a-intro" style="margin-left:auto" title="Visualizar formatação">Pré-visualizar</button>
         </div>
         <textarea id="a-intro" class="textarea-editorial textarea-intro" rows="15" placeholder="Escreva a introdução do álbum…"></textarea>
@@ -97,7 +140,7 @@
     <section class="glass bloco">
       <div class="cabeca">
         <h2>Ficha técnica</h2>
-        <button class="btn-fantasma" id="add-pessoa">Adicionar pessoa</button>
+        <button type="button" class="btn-fantasma" id="add-pessoa">Adicionar pessoa</button>
       </div>
       <p class="ajuda" style="margin-bottom:14px">
         Grupo é a categoria (ex.: Band Members, Technical Crew, Production). Funções são as contribuições, separadas por vírgula.
@@ -129,8 +172,9 @@
 
   <div class="barra glass">
     <span id="status"></span>
-    <button class="btn-fantasma" id="validar">Verificar</button>
-    <button class="btn" id="publicar">Salvar e publicar</button>
+    <button type="button" class="btn-fantasma" id="validar">Verificar</button>
+    <button type="button" class="btn-fantasma" id="salvar-rascunho" hidden>Salvar rascunho</button>
+    <button type="button" class="btn" id="publicar">Salvar alterações</button>
   </div>
 </main>
 

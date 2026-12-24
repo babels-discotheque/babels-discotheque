@@ -6,7 +6,7 @@
 <title>Track · Babel's Discotheque</title>
 <link rel="stylesheet" href="css/estilo.css">
 </head>
-<body>
+<body class="pagina-faixa">
 <header class="topo">
   <a id="voltar" href="index.html" class="btn-fantasma">← Album</a>
   <a href="index.html" class="marca">Babel's Discotheque</a>
@@ -51,8 +51,9 @@
   </div>
 </main>
 
-<footer class="rodape">
+<footer class="rodape rodape-faixa">
   <p>Babel's Discotheque - Created by Furman</p>
+  <span class="rodape-sep" aria-hidden="true">·</span>
   <p>This is a non-profit artistic dissemination project, all rights reserved to the authors.</p>
 </footer>
 
@@ -66,6 +67,7 @@
 
   let faixa = null, albumAtual = null, indiceAtual = -1;
   let indiceAnterior = -1, indiceProximo = -1;
+  let modoPreview = false;
   let player = null, playerPronto = false, ytPronto = false, videoPendente = null;
   let timer = null, ultimaAtiva = -1, itensNotas = [];
   let temIntroFaixa = false, introPosicao = "inicio", temLetra = false;
@@ -83,6 +85,16 @@
     }
   }
 
+  // Rola suavemente APENAS o container da letra, sem jamais mover a página inteira.
+  function centralizarVerso(el) {
+    const box = document.getElementById("letra");
+    if (!box || !el) return;
+    const boxRect = box.getBoundingClientRect();
+    const elRect = el.getBoundingClientRect();
+    const destino = box.scrollTop + (elRect.top - boxRect.top) - (box.clientHeight / 2) + (el.offsetHeight / 2);
+    box.scrollTo({ top: Math.max(0, destino), behavior: "smooth" });
+  }
+
   function carregarFaixa(novoIndice, opcoes = {}) {
     const { autoplay = false, historico = "none" } = opcoes;
     const novaFaixa = albumAtual && albumAtual.faixas && albumAtual.faixas[novoIndice];
@@ -96,15 +108,15 @@
     ultimoEstadoNotas = "";
     ultimoIdxNotas = -1;
 
-    // Atualiza URL sem recarregar a página para manter transições imediatas
-    const novaUrl = `faixa.html?album=${encodeURIComponent(albumAtual.id)}&faixa=${indiceAtual}`;
+    const sufixoPreview = modoPreview ? "&preview=1" : "";
+    const novaUrl = `faixa.html?album=${encodeURIComponent(albumAtual.id)}&faixa=${indiceAtual}${sufixoPreview}`;
     if (historico === "push") history.pushState({ faixa: indiceAtual }, "", novaUrl);
     else if (historico === "replace") history.replaceState({ faixa: indiceAtual }, "", novaUrl);
 
     aplicarTema(albumAtual);
     document.title = faixa.titulo + " · " + albumAtual.titulo;
     const btnVoltar = document.getElementById("voltar");
-    btnVoltar.href = "album.html?id=" + encodeURIComponent(albumAtual.id);
+    btnVoltar.href = "album.html?id=" + encodeURIComponent(albumAtual.id) + sufixoPreview;
     btnVoltar.textContent = "← " + albumAtual.titulo;
 
     document.getElementById("cabecalho-faixa").hidden = false;
@@ -120,7 +132,7 @@
       sub.hidden = true;
     }
 
-    // Reseta containers e rolagem
+    // Reseta containers e rolagem interna
     document.getElementById("janela-faixa").classList.remove("instrumental");
     document.getElementById("letra").hidden = false;
     document.getElementById("ctl-auto").hidden = false;
@@ -171,11 +183,12 @@
       if (faixaPronta(lista[i])) { indiceProximo = i; break; }
     }
 
+    const sufixoPreview = modoPreview ? "&preview=1" : "";
     const btnPrev = document.getElementById("btn-anterior");
     const btnNext = document.getElementById("btn-proxima");
 
     if (indiceAnterior >= 0) {
-      btnPrev.href = `faixa.html?album=${encodeURIComponent(albumAtual.id)}&faixa=${indiceAnterior}`;
+      btnPrev.href = `faixa.html?album=${encodeURIComponent(albumAtual.id)}&faixa=${indiceAnterior}${sufixoPreview}`;
       btnPrev.title = `${indiceAnterior + 1}. ${lista[indiceAnterior].titulo}`;
       btnPrev.classList.remove("desativado");
       btnPrev.removeAttribute("aria-disabled");
@@ -187,7 +200,7 @@
     }
 
     if (indiceProximo >= 0) {
-      btnNext.href = `faixa.html?album=${encodeURIComponent(albumAtual.id)}&faixa=${indiceProximo}`;
+      btnNext.href = `faixa.html?album=${encodeURIComponent(albumAtual.id)}&faixa=${indiceProximo}${sufixoPreview}`;
       btnNext.title = `${indiceProximo + 1}. ${lista[indiceProximo].titulo}`;
       btnNext.classList.remove("desativado");
       btnNext.removeAttribute("aria-disabled");
@@ -229,7 +242,6 @@
       : "";
 
     if (!temLetra) {
-      // Modo instrumental: player em destaque à esquerda e notas/créditos à direita
       document.getElementById("janela-faixa").classList.add("instrumental");
       document.getElementById("letra").hidden = true;
       document.getElementById("ctl-auto").hidden = true;
@@ -275,7 +287,6 @@
   }
 
   // Notas em pilha invertida (mais recente em cima, mais antigas abaixo).
-  // "About this track" entra na mesma linha do tempo: no começo (-Infinity), em introTempo configurado ou após a última nota.
   function montarNotas() {
     const lista = document.getElementById("lista-notas");
     const semNota = document.getElementById("sem-nota");
@@ -316,7 +327,6 @@
       semNota.textContent = "This is an instrumental piece with no lyrics.";
     }
 
-    // Ordenação cronológica crescente; no CSS flex-direction: column-reverse coloca o mais recente no topo.
     itensNotas.sort((a, b) => {
       if (a._t !== b._t) return a._t - b._t;
       if (a.tipo === b.tipo) return 0;
@@ -332,12 +342,12 @@
           `<div class="nota-inner">` +
             `<div class="nota nota-intro">` +
               `<span class="nota-tag">About this track</span>` +
-              `<div class="nota-corpo">${paragrafos(item.texto)}</div>` +
+              `<div class="nota-corpo">${paragrafos(item.texto, { lazy: false })}</div>` +
             `</div>` +
           `</div>`;
       } else {
         wrap.className = "nota-wrap nota-verso-wrap";
-        wrap.innerHTML = `<div class="nota-inner"><div class="nota"><b>${item.num}</b>${renderInline(item.texto)}</div></div>`;
+        wrap.innerHTML = `<div class="nota-inner"><div class="nota">${renderNota(item.num, item.texto)}</div></div>`;
       }
       lista.appendChild(wrap);
     });
@@ -353,7 +363,6 @@
     }
 
     const itemAtual = idxAtual >= 0 ? itensNotas[idxAtual] : null;
-    // Notas normais repousam suavemente após 18s; "About this track" permanece nítido enquanto estiver no topo.
     const descansando = Boolean(itemAtual && itemAtual.tipo === "nota" && t >= itemAtual._t + NOTA_DURACAO);
 
     const estado = `${idxAtual}:${descansando ? 1 : 0}`;
@@ -379,7 +388,6 @@
     const semNota = document.getElementById("sem-nota");
     semNota.classList.toggle("oculto", idxAtual >= 0);
 
-    // Mantém o card mais recente sempre visível por inteiro no topo do painel de notas.
     if (mudouIdx && idxAtual >= 0) {
       const box = document.getElementById("notas");
       box.scrollTo({ top: 0, behavior: "smooth" });
@@ -417,7 +425,6 @@
             atualizar();
           },
           onStateChange: ev => {
-            // Ao terminar a faixa, avança automaticamente e já começa a próxima sem recarregar a página
             if (window.YT && ev.data === YT.PlayerState.ENDED && indiceProximo >= 0) {
               carregarFaixa(indiceProximo, { autoplay: true, historico: "push" });
             }
@@ -450,7 +457,6 @@
     }
     const t = player.getCurrentTime();
 
-    // Letra sincronizada: linhas vazias com tempo (ex.: [01:00.00]) removem o destaque da anterior
     if (temLetra) {
       let melhorIdx = -1;
       let melhorTempo = -Infinity;
@@ -470,7 +476,7 @@
           if (el) {
             el.classList.add("ativa");
             if (document.getElementById("auto").checked) {
-              el.scrollIntoView({ block: "center", behavior: "smooth" });
+              centralizarVerso(el);
             }
           }
         }
@@ -482,7 +488,9 @@
 
   (async () => {
     const p = new URLSearchParams(location.search);
-    const albuns = await carregarAlbuns();
+    modoPreview = p.get("preview") === "1";
+
+    const albuns = await carregarAlbuns({ incluirRascunhos: modoPreview, usarPreview: modoPreview });
     albumAtual = albuns.find(x => x.id === p.get("album"));
     const idxInicial = parseInt(p.get("faixa"), 10);
     const autoplayInicial = p.get("autoplay") === "1";
@@ -491,6 +499,8 @@
       document.querySelector("main").innerHTML = '<p class="vazio">Track not found.</p>';
       return;
     }
+
+    if (modoPreview) mostrarBannerPreview(Boolean(albumAtual.rascunho));
 
     ligarBotoesNavegacao();
     carregarFaixa(idxInicial, { autoplay: autoplayInicial, historico: "replace" });

@@ -1,10 +1,12 @@
-/* Administração do acervo. Os dados vêm do servidor e são gravados com "Salvar e publicar". */
+/* Administração do acervo. Os dados vêm do servidor e são gravados como rascunho ou publicados. */
 
 const $ = id => document.getElementById(id);
 
 let albuns = [];
-let atual = -1;          // índice do álbum selecionado
-let sujo = false;        // há alterações não publicadas?
+let atual = -1;          // índice do álbum selecionado (-1 = vista da biblioteca)
+let filtroLista = "todos";
+let termoBusca = "";
+let sujo = false;        // há alterações não gravadas no GitHub?
 let ctxFaixa = -1;       // faixa cujo vídeo está no painel
 let playerAdmin = null, playerPronto = false, ytPronto = false, videoPendente = null;
 let alvoMidia = null;    // textarea aguardando inserção de imagem ilustrativa
@@ -15,7 +17,7 @@ function slug(s) {
   return String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "")
     .toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
 }
-function alb() { return albuns[atual]; }
+function alb() { return atual >= 0 ? albuns[atual] : null; }
 function msg(t, erro = false) {
   const el = $("status");
   el.textContent = t || "";
@@ -25,6 +27,37 @@ function marcarSujo() { sujo = true; }
 window.addEventListener("beforeunload", e => {
   if (sujo) { e.preventDefault(); e.returnValue = ""; }
 });
+
+/* ---------- pré-visualização preliminar (localStorage + ?preview=1) ---------- */
+function salvarEstadoPreview() {
+  try {
+    localStorage.setItem(PREVIEW_STORAGE_KEY, JSON.stringify(albuns));
+    return true;
+  } catch (e) {
+    msg("Não foi possível preparar a pré-visualização local.", true);
+    return false;
+  }
+}
+
+function abrirPreviewAlbum() {
+  const a = alb();
+  if (!a) return;
+  if (!a.id) { msg("Defina um título/endereço antes de pré-visualizar.", true); return; }
+  if (!salvarEstadoPreview()) return;
+  window.open(`album.html?id=${encodeURIComponent(a.id)}&preview=1`, "_blank", "noopener");
+}
+
+function abrirPreviewFaixa(indiceFaixa) {
+  const a = alb();
+  if (!a || !a.id) { msg("Defina um título/endereço do álbum antes de pré-visualizar.", true); return; }
+  const f = a.faixas && a.faixas[indiceFaixa];
+  if (!f || !f.youtubeId) {
+    msg("Informe o link ou ID do YouTube desta faixa antes de pré-visualizar.", true);
+    return;
+  }
+  if (!salvarEstadoPreview()) return;
+  window.open(`faixa.html?album=${encodeURIComponent(a.id)}&faixa=${indiceFaixa}&preview=1`, "_blank", "noopener");
+}
 
 /* ---------- editor Markdown: botões + atalhos ---------- */
 function dispararMudanca(ta) {
@@ -42,6 +75,42 @@ function inserirNoCursor(ta, trecho) {
   dispararMudanca(ta);
 }
 
+function inserirImagemNoTextarea(ta, url, legenda, emBloco) {
+  const md = `![${String(legenda || "").trim()}](${String(url || "").trim()})`;
+  const ehNotas = ta.matches("textarea[data-c='notas']");
+
+  if (ehNotas) {
+    // Nas notas de rodapé: se estiver vazio, cria nota da linha 1; caso contrário, insere na linha atual ou abaixo da nota
+    if (!ta.value.trim()) {
+      inserirNoCursor(ta, `1 | ${md}`);
+      return;
+    }
+    const inicio = ta.selectionStart ?? ta.value.length;
+    const antes = ta.value.slice(0, inicio);
+    const trecho = (antes && !antes.endsWith("\n")) ? `\n${md}` : md;
+    inserirNoCursor(ta, trecho);
+    return;
+  }
+
+  const trecho = emBloco ? `\n\n${md}\n\n` : ` ${md}`;
+  inserirNoCursor(ta, trecho);
+}
+
+function inserirImagemViaUrl(ta, emBloco = true) {
+  if (!ta) return;
+  if (ta.id === "a-intro" && ta.hidden) fecharPreviewIntro();
+  const url = prompt("Cole o link (URL) da imagem na internet:", "https://");
+  if (!url || !url.trim()) return;
+  const limpa = url.trim();
+  if (!urlImagemValida(limpa)) {
+    msg("Link de imagem inválido. Use um endereço completo começando com https:// (ou imagens/...).", true);
+    return;
+  }
+  const legenda = prompt("Legenda da imagem (opcional):", "") ?? "";
+  inserirImagemNoTextarea(ta, limpa, legenda, emBloco);
+  msg("Imagem por link inserida no texto.");
+}
+
 function envolverSelecao(ta, marcador, placeholder) {
   const valor = ta.value;
   let inicio = ta.selectionStart ?? valor.length;
@@ -49,7 +118,6 @@ function envolverSelecao(ta, marcador, placeholder) {
   const mLen = marcador.length;
   const sel = valor.slice(inicio, fim);
 
-  // Se o próprio trecho selecionado já está cercado pelo marcador, remove
   if (sel.length >= mLen * 2 && sel.startsWith(marcador) && sel.endsWith(marcador)) {
     const miolo = sel.slice(mLen, sel.length - mLen);
     ta.value = valor.slice(0, inicio) + miolo + valor.slice(fim);
@@ -59,7 +127,6 @@ function envolverSelecao(ta, marcador, placeholder) {
     return;
   }
 
-  // Se logo antes e logo depois da seleção já existe o marcador, remove
   if (inicio >= mLen && valor.slice(inicio - mLen, inicio) === marcador && valor.slice(fim, fim + mLen) === marcador) {
     ta.value = valor.slice(0, inicio - mLen) + sel + valor.slice(fim + mLen);
     ta.focus();
@@ -98,6 +165,7 @@ function alternarCitacao(ta) {
   const valor = ta.value;
   const inicio = ta.selectionStart ?? valor.length;
   const fim = ta.selectionEnd ?? valor.length;
+  const ehNotas = ta.matches("textarea[data-c='notas']");
 
   const inicioLinha = valor.lastIndexOf("\n", Math.max(0, inicio - 1)) + 1;
   let fimLinha = valor.indexOf("\n", fim);
@@ -105,10 +173,28 @@ function alternarCitacao(ta) {
 
   const bloco = valor.slice(inicioLinha, fimLinha);
   const linhas = bloco.split("\n");
-  const todasCitadas = linhas.every(l => !l.trim() || /^\s*>/.test(l));
+
+  const ehCitada = l => {
+    if (!l.trim()) return true;
+    if (ehNotas) {
+      const m = l.match(/^(\s*\d+\s*\|\s*)(.*)$/);
+      if (m) return /^\s*>/.test(m[2]);
+    }
+    return /^\s*>/.test(l);
+  };
+  const todasCitadas = linhas.every(ehCitada);
 
   const novoBloco = linhas
     .map(l => {
+      if (ehNotas) {
+        const m = l.match(/^(\s*\d+\s*\|\s*)(.*)$/);
+        if (m) {
+          const corpo = todasCitadas
+            ? m[2].replace(/^\s*>\s?/, "")
+            : (m[2].trim() ? `> ${m[2]}` : "> ");
+          return m[1] + corpo;
+        }
+      }
       if (todasCitadas) return l.replace(/^\s*>\s?/, "");
       return l.trim() ? `> ${l}` : ">";
     })
@@ -167,6 +253,18 @@ document.addEventListener("click", e => {
     return;
   }
 
+  const btnImgUrl = e.target.closest("button[data-inserir-img-url]");
+  if (btnImgUrl) {
+    const alvoId = btnImgUrl.dataset.inserirImgUrl;
+    let ta = alvoId ? $(alvoId) : null;
+    if (!ta) {
+      const editor = btnImgUrl.closest(".md-editor");
+      ta = editor ? editor.querySelector("textarea") : null;
+    }
+    if (ta) inserirImagemViaUrl(ta, !ta.matches("textarea[data-c='notas']"));
+    return;
+  }
+
   const btnMd = e.target.closest("button[data-md]");
   if (!btnMd) return;
 
@@ -201,7 +299,7 @@ document.addEventListener("keydown", e => {
   }
 });
 
-/* ---------- inserção de imagem ilustrativa em textos e notas ---------- */
+/* ---------- inserção de imagem ilustrativa por upload ---------- */
 function iniciarUploadMidia(textarea, emBloco = true) {
   if (!alb()) return;
   if (textarea && textarea.id === "a-intro" && textarea.hidden) fecharPreviewIntro();
@@ -313,7 +411,26 @@ function atualizarPreviaFonte() {
   el.style.textTransform = ehOutfit ? "uppercase" : "none";
 }
 
-/* ---------- álbuns ---------- */
+function atualizarCabecalhoEditor() {
+  const a = alb();
+  if (!a) return;
+  $("editor-nome").textContent = a.titulo || "(sem título)";
+  const rasc = Boolean(a.rascunho);
+  const badge = $("editor-badge");
+  badge.textContent = rasc ? "Rascunho" : "Publicado";
+  badge.className = "badge-status " + (rasc ? "rascunho" : "publicado");
+
+  $("btn-status-rascunho").classList.toggle("ativo", rasc);
+  $("btn-status-publicado").classList.toggle("ativo", !rasc);
+}
+
+function atualizarBotoesBarra() {
+  const editando = atual >= 0 && Boolean(alb());
+  $("salvar-rascunho").hidden = !editando;
+  $("publicar").textContent = editando ? "Salvar e publicar" : "Salvar alterações";
+}
+
+/* ---------- biblioteca visual de álbuns ---------- */
 function popularListas() {
   FONTES_SUGERIDAS.forEach(f => $("lista-fontes").appendChild(new Option(f, f)));
 }
@@ -329,19 +446,95 @@ function atualizarListasFicha() {
   $("lista-funcoes").innerHTML = [...funcoes].map(f => `<option value="${esc(f)}">`).join("");
 }
 
-function renderSeletor() {
-  const s = $("seletor");
-  s.innerHTML = "";
-  albuns.forEach((a, i) => s.add(new Option(a.titulo || "(sem título)", i)));
-  if (atual >= 0) s.value = atual;
+function renderBiblioteca() {
+  const grade = $("grade-admin");
+  const vazio = $("vazio-admin");
+  const resumo = $("resumo-lista");
+  grade.innerHTML = "";
+
+  const total = albuns.length;
+  const qtdRasc = albuns.filter(a => a.rascunho).length;
+  const qtdPub = total - qtdRasc;
+  resumo.textContent = total
+    ? `${total} ${total === 1 ? "álbum" : "álbuns"} (${qtdPub} publicado${qtdPub === 1 ? "" : "s"}, ${qtdRasc} em rascunho). Clique em um card para editar.`
+    : "Nenhum álbum cadastrado ainda. Clique em + Novo álbum para começar.";
+
+  const q = termoBusca.trim().toLowerCase();
+  const filtrados = albuns
+    .map((a, i) => ({ a, i }))
+    .filter(({ a }) => {
+      if (filtroLista === "publicados" && a.rascunho) return false;
+      if (filtroLista === "rascunhos" && !a.rascunho) return false;
+      if (q) {
+        const alvo = `${a.titulo || ""} ${a.artista || ""} ${a.ano || ""}`.toLowerCase();
+        if (!alvo.includes(q)) return false;
+      }
+      return true;
+    });
+
+  if (!filtrados.length) {
+    vazio.hidden = false;
+    vazio.textContent = total ? "Nenhum álbum corresponde ao filtro atual." : "Nenhum álbum cadastrado ainda.";
+    return;
+  }
+
+  vazio.hidden = true;
+  filtrados.forEach(({ a, i }) => {
+    const qtdFaixas = (a.faixas || []).length;
+    const rasc = Boolean(a.rascunho);
+    const card = document.createElement("button");
+    card.type = "button";
+    card.className = "admin-card glass";
+    card.dataset.i = i;
+    card.innerHTML = `
+      <div class="admin-card-capa">
+        ${a.capa
+          ? `<img src="${esc(a.capa)}" alt="" referrerpolicy="no-referrer">`
+          : `<span class="admin-card-vazio">${esc((a.titulo || "?").slice(0, 2).toUpperCase())}</span>`}
+        <span class="badge-status ${rasc ? "rascunho" : "publicado"}">${rasc ? "Rascunho" : "Publicado"}</span>
+      </div>
+      <div class="admin-card-info">
+        <strong>${esc(a.titulo || "(sem título)")}</strong>
+        <span>${esc(a.artista || "Artista não informado")}${a.ano ? " · " + esc(a.ano) : ""}</span>
+        <small>${qtdFaixas} ${qtdFaixas === 1 ? "faixa" : "faixas"}</small>
+      </div>`;
+    grade.appendChild(card);
+  });
+}
+
+function mostrarBiblioteca() {
+  atual = -1;
+  ctxFaixa = -1;
+  fecharPreviewIntro();
+  $("vista-editor").hidden = true;
+  $("vista-lista").hidden = false;
+  renderBiblioteca();
+  atualizarBotoesBarra();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function abrirAlbum(indice) {
+  if (indice < 0 || indice >= albuns.length) {
+    mostrarBiblioteca();
+    return;
+  }
+  atual = indice;
+  ctxFaixa = -1;
+  letrasRecolhidas.clear();
+  $("vista-lista").hidden = true;
+  $("vista-editor").hidden = false;
+  carregarForm();
+  atualizarBotoesBarra();
+  window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
 function carregarForm() {
   fecharPreviewIntro();
-  renderSeletor();
   const a = alb();
-  $("area").style.display = a ? "block" : "none";
-  if (!a) { $("faixas").innerHTML = ""; $("ficha").innerHTML = ""; return; }
+  if (!a) {
+    mostrarBiblioteca();
+    return;
+  }
 
   $("a-titulo").value = a.titulo || "";
   $("a-id").value = a.id || "";
@@ -357,6 +550,13 @@ function carregarForm() {
   $("p-acc").value = hexValido(a.corComplementar) || "#ffffff";
   $("a-capa").value = a.capa || "";
   $("a-intro").value = a.intro || "";
+
+  const lh = ["estreita", "normal", "larga"].includes(a.tituloLinha) ? a.tituloLinha : "normal";
+  document.querySelectorAll("button[data-titulo-lh]").forEach(b => {
+    b.classList.toggle("ativo", b.dataset.tituloLh === lh);
+  });
+
+  atualizarCabecalhoEditor();
   atualizarPrevia(a.capa);
   atualizarPreviaFonte();
   renderFicha();
@@ -368,13 +568,13 @@ function novoAlbum() {
     id: "novo-album-" + (albuns.length + 1),
     titulo: "Novo álbum", artista: "", ano: "", gravadora: "", cidade: "", pais: "",
     capa: "", corFundo: "#0b0b0b", corComplementar: "#ffffff", fonteTitulo: "Outfit",
+    tituloLinha: "normal",
+    rascunho: true,
     intro: "", ficha: [], faixas: []
   });
-  atual = albuns.length - 1;
-  letrasRecolhidas.clear();
   marcarSujo();
-  carregarForm();
-  msg("Álbum criado. Preencha os dados e adicione as faixas.");
+  abrirAlbum(albuns.length - 1);
+  msg("Novo álbum criado como rascunho. Você pode salvá-lo em rascunho ou publicar quando estiver pronto.");
 }
 
 // Campos de texto do álbum -> propriedades do objeto
@@ -392,9 +592,61 @@ function ligarCampos() {
       a[campo] = $(elId).value;
       if (campo === "capa") atualizarPrevia(a.capa);
       marcarSujo();
-      renderSeletor();
     });
   });
+
+  // Navegação Biblioteca <-> Editor
+  $("grade-admin").addEventListener("click", e => {
+    const card = e.target.closest(".admin-card");
+    if (!card) return;
+    abrirAlbum(parseInt(card.dataset.i, 10));
+  });
+
+  $("voltar-lista").addEventListener("click", () => mostrarBiblioteca());
+
+  $("busca-album").addEventListener("input", e => {
+    termoBusca = e.target.value;
+    renderBiblioteca();
+  });
+
+  document.querySelectorAll("button[data-filtro]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      filtroLista = btn.dataset.filtro || "todos";
+      document.querySelectorAll("button[data-filtro]").forEach(b => {
+        b.classList.toggle("ativo", b === btn);
+      });
+      renderBiblioteca();
+    });
+  });
+
+  // Status Rascunho / Publicado no editor
+  document.querySelectorAll("button[data-status-album]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const a = alb();
+      if (!a) return;
+      a.rascunho = btn.dataset.statusAlbum === "rascunho";
+      atualizarCabecalhoEditor();
+      marcarSujo();
+      msg(a.rascunho
+        ? "Marcado como rascunho (ficará oculto no site público após salvar)."
+        : "Marcado como publicado (ficará visível no site público após publicar).");
+    });
+  });
+
+  // Altura da linha do título (Estreita / Normal / Larga)
+  document.querySelectorAll("button[data-titulo-lh]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const a = alb();
+      if (!a) return;
+      a.tituloLinha = btn.dataset.tituloLh;
+      document.querySelectorAll("button[data-titulo-lh]").forEach(b => {
+        b.classList.toggle("ativo", b === btn);
+      });
+      marcarSujo();
+    });
+  });
+
+  $("preview-album").addEventListener("click", abrirPreviewAlbum);
 
   // Botão fechar do player flutuante
   const btnFechar = $("fechar-player-admin");
@@ -408,7 +660,7 @@ function ligarCampos() {
     });
   }
 
-  // Botão de inserir imagem ilustrativa na introdução do álbum
+  // Botão de upload de imagem ilustrativa na introdução do álbum
   document.querySelectorAll("button[data-inserir-img]").forEach(btn => {
     btn.addEventListener("click", () => {
       const ta = $(btn.dataset.inserirImg);
@@ -435,10 +687,8 @@ function ligarCampos() {
       const r = await fetch("/api/capa", { method: "POST", body: fd });
       const d = await r.json().catch(() => ({}));
       if (!r.ok) throw new Error(d.erro || "falha no envio");
-      const md = `![${legenda.trim()}](${d.caminho})`;
-      const trecho = alvo.emBloco ? `\n\n${md}\n\n` : ` ${md}`;
-      inserirNoCursor(alvo.textarea, trecho);
-      msg("Imagem inserida no texto. Clique em Salvar e publicar para aplicar.");
+      inserirImagemNoTextarea(alvo.textarea, d.caminho, legenda, alvo.emBloco);
+      msg("Imagem inserida no texto. Salve como rascunho ou publique para aplicar.");
     } catch (err) {
       msg("Não consegui enviar a imagem: " + err.message, true);
     }
@@ -454,8 +704,8 @@ function ligarCampos() {
       a.id = slug(a.titulo);
       $("a-id").value = a.id;
     }
+    atualizarCabecalhoEditor();
     marcarSujo();
-    renderSeletor();
   });
   $("a-id").addEventListener("change", () => {
     const a = alb();
@@ -493,7 +743,7 @@ function ligarCampos() {
       a.capa = d.caminho;
       $("a-capa").value = d.caminho;
       marcarSujo();
-      msg("Capa enviada. Clique em Salvar e publicar para exibi-la no acervo.");
+      msg("Capa enviada. Salve como rascunho ou publique para gravar no acervo.");
     } catch (err) {
       msg("Não consegui enviar a capa: " + err.message, true);
     } finally {
@@ -543,7 +793,7 @@ function renderFicha() {
       <label>Grupo<input data-f="grupo" list="lista-grupos" value="${esc(p.grupo)}"></label>
       <label>Nome<input data-f="nome" value="${esc(p.nome)}"></label>
       <label>Funções<input data-f="funcoes" list="lista-funcoes" value="${esc((p.funcoes || []).join(", "))}" placeholder="vocals, acoustic guitar"></label>
-      <button class="btn-fantasma" data-acao="remover-pessoa">Remover</button>`;
+      <button type="button" class="btn-fantasma" data-acao="remover-pessoa">Remover</button>`;
     c.appendChild(d);
   });
   if (!(a.ficha || []).length) c.innerHTML = '<p class="ajuda">Nenhuma pessoa cadastrada.</p>';
@@ -614,7 +864,10 @@ function renderFaixas() {
     d.innerHTML = `
       <div class="faixa-admin-cabeca">
         <strong>Faixa ${i + 1}${f.titulo ? " · " + esc(f.titulo) : ""}</strong>
-        <button type="button" class="btn-fantasma btn-mini" data-acao="toggle-letra">${rotuloToggleLetra(recolhida, qtd)}</button>
+        <div class="linha-botoes">
+          <button type="button" class="btn-fantasma btn-mini" data-acao="preview-faixa" title="Abrir pré-visualização desta faixa">Pré-visualizar</button>
+          <button type="button" class="btn-fantasma btn-mini" data-acao="toggle-letra">${rotuloToggleLetra(recolhida, qtd)}</button>
+        </div>
       </div>
       <div class="grid-form">
         <label>Título da faixa<input data-c="titulo" value="${esc(f.titulo)}"></label>
@@ -646,7 +899,8 @@ function renderFaixas() {
           <button type="button" class="btn-tool" data-md="link" title="Hiperlink (Ctrl+K)">Link</button>
           <button type="button" class="btn-tool" data-md="quote" title="Citação em bloco">“ Citação</button>
           <span class="md-sep" aria-hidden="true"></span>
-          <button type="button" class="btn-tool" data-acao="img-intro-faixa">+ Imagem</button>
+          <button type="button" class="btn-tool" data-acao="img-intro-faixa" title="Enviar imagem para o GitHub">+ Upload imagem</button>
+          <button type="button" class="btn-tool" data-inserir-img-url="" title="Inserir imagem via link da internet">+ Imagem (URL)</button>
         </div>
         <textarea data-c="intro" class="textarea-editorial" rows="5" placeholder="Contexto geral sobre a música…">${esc(f.intro || "")}</textarea>
       </div>
@@ -656,12 +910,20 @@ function renderFaixas() {
         </label>
         <div class="tempos" data-tempos></div>
       </div>
-      <div class="campo-com-midia" style="margin-top:14px">
+      <div class="campo-com-midia md-editor" style="margin-top:14px">
         <div class="campo-topo">
-          <span>Notas de rodapé: uma por linha, no formato “número da linha | texto”. Aceita <code>![legenda](imagens/foto.jpg)</code> e atalhos <code>Ctrl+B / I / K</code>.</span>
-          <button type="button" class="btn-fantasma btn-mini" data-acao="img-nota">+ Inserir imagem na nota</button>
+          <span><b>Notas de rodapé</b>: uma nota por entrada no formato <code>número da linha | texto</code> (linhas abaixo sem número continuam a mesma nota).</span>
         </div>
-        <textarea data-c="notas" rows="3">${esc(textoNotas(f))}</textarea>
+        <div class="md-toolbar" role="toolbar" aria-label="Formatação das notas de rodapé">
+          <button type="button" class="btn-tool" data-md="bold" title="Negrito (Ctrl+B)"><b>B</b></button>
+          <button type="button" class="btn-tool" data-md="italic" title="Itálico (Ctrl+I)"><i>I</i></button>
+          <button type="button" class="btn-tool" data-md="link" title="Hiperlink (Ctrl+K)">Link</button>
+          <button type="button" class="btn-tool" data-md="quote" title="Citação em bloco">“ Citação</button>
+          <span class="md-sep" aria-hidden="true"></span>
+          <button type="button" class="btn-tool" data-acao="img-nota" title="Enviar imagem para o GitHub">+ Upload imagem</button>
+          <button type="button" class="btn-tool" data-inserir-img-url="" title="Inserir imagem via link da internet">+ Imagem (URL)</button>
+        </div>
+        <textarea data-c="notas" class="textarea-editorial" rows="5" placeholder="Ex.: 4 | Explicação do termo…">${esc(textoNotas(f))}</textarea>
       </div>
       <div class="linha-botoes">
         <button type="button" class="btn-fantasma" data-acao="video">Carregar vídeo no painel</button>
@@ -688,13 +950,21 @@ function atualizarRotulosLetraFaixa(d, i, f) {
 function textoNotas(f) {
   return (f.notas || []).map(n => `${n.linha + 1} | ${n.texto}`).join("\n");
 }
+
+// Lê notas de rodapé suportando continuação em múltiplas linhas (ex.: imagem ou citação abaixo do texto).
 function parseNotas(txt) {
   const saida = [];
-  txt.split("\n").forEach(linha => {
-    const m = linha.match(/^\s*(\d+)\s*\|\s*(.+)$/);
-    if (m) saida.push({ linha: parseInt(m[1], 10) - 1, texto: m[2].trim() });
+  String(txt || "").replace(/\r\n?/g, "\n").split("\n").forEach(linha => {
+    const m = linha.match(/^\s*(\d+)\s*\|\s*(.*)$/);
+    if (m) {
+      saida.push({ linha: parseInt(m[1], 10) - 1, texto: m[2].trim() });
+    } else if (saida.length) {
+      saida[saida.length - 1].texto += "\n" + linha;
+    }
   });
-  return saida;
+  return saida
+    .map(n => ({ linha: n.linha, texto: n.texto.trim() }))
+    .filter(n => n.texto);
 }
 
 function renderTempos(d, f) {
@@ -716,7 +986,6 @@ function renderTempos(d, f) {
   }).join("");
 }
 
-// Atualiza o texto da letra para refletir os tempos atuais
 function atualizarTextoLetra(d, f) {
   const ta = d.querySelector("textarea[data-c='letra']");
   if (ta) ta.value = textoLetra(f.linhas);
@@ -740,6 +1009,30 @@ function aplicarLetra(d, f, txt) {
       : `${versos} verso(s)${extraPausa} lidos com tempo.`);
   }
 }
+
+// Sincroniza campos de texto da faixa também no evento input (para pré-visualização imediata sem precisar sair do campo)
+$("faixas").addEventListener("input", e => {
+  const el = e.target;
+  const d = el.closest(".faixa-admin");
+  if (!d || !el.dataset.c) return;
+  const a = alb();
+  if (!a) return;
+  const i = parseInt(d.dataset.f, 10);
+  const f = a.faixas[i];
+  const c = el.dataset.c;
+
+  if (c === "notas") {
+    f.notas = parseNotas(el.value);
+    marcarSujo();
+  } else if (c === "intro" || c === "titulo" || c === "tituloTraduzido" || c === "autores" || c === "duracao") {
+    f[c] = el.value;
+    if (c === "titulo") {
+      const cab = d.querySelector(".faixa-admin-cabeca strong");
+      if (cab) cab.textContent = `Faixa ${i + 1}${f.titulo ? " · " + f.titulo : ""}`;
+    }
+    marcarSujo();
+  }
+});
 
 $("faixas").addEventListener("change", e => {
   const el = e.target;
@@ -780,7 +1073,6 @@ $("faixas").addEventListener("change", e => {
   }
 });
 
-// Colar na letra também aplica na hora
 $("faixas").addEventListener("paste", e => {
   const el = e.target;
   if (!el.matches("textarea[data-c='letra']")) return;
@@ -821,6 +1113,13 @@ $("faixas").addEventListener("click", e => {
       marcarSujo();
       renderFaixas();
     }
+  } else if (acao === "preview-faixa") {
+    const campoYt = d.querySelector("input[data-c='youtubeId']");
+    if (campoYt && campoYt.value.trim()) {
+      const limpo = idYouTube(campoYt.value);
+      if (limpo) { f.youtubeId = limpo; campoYt.value = limpo; }
+    }
+    abrirPreviewFaixa(i);
   } else if (acao === "intro-pos") {
     const pos = btn.dataset.pos === "fim" ? "fim" : "inicio";
     f.introPosicao = pos;
@@ -934,24 +1233,15 @@ $("toggle-todas-letras").addEventListener("click", () => {
 });
 
 /* ---------- eventos gerais ---------- */
-$("seletor").addEventListener("change", e => {
-  atual = parseInt(e.target.value, 10);
-  ctxFaixa = -1;
-  letrasRecolhidas.clear();
-  carregarForm();
-});
-
 $("novo").addEventListener("click", novoAlbum);
 
 $("excluir").addEventListener("click", () => {
   const a = alb();
-  if (!a || !confirm(`Excluir o álbum “${a.titulo}”? Ele some do site depois de publicar.`)) return;
+  if (!a || !confirm(`Excluir o álbum “${a.titulo}”? Ele some do site depois de salvar.`)) return;
   albuns.splice(atual, 1);
-  atual = albuns.length ? 0 : -1;
-  letrasRecolhidas.clear();
   marcarSujo();
-  carregarForm();
-  msg("Álbum removido da lista. Clique em Salvar e publicar para confirmar.");
+  mostrarBiblioteca();
+  msg("Álbum removido da lista. Clique em Salvar alterações para confirmar.");
 });
 
 $("importar").addEventListener("change", e => {
@@ -963,11 +1253,9 @@ $("importar").addEventListener("change", e => {
       const dados = JSON.parse(leitor.result);
       if (!Array.isArray(dados)) throw new Error("formato inválido");
       albuns = dados;
-      atual = albuns.length ? 0 : -1;
-      letrasRecolhidas.clear();
       marcarSujo();
-      carregarForm();
-      msg(`${albuns.length} álbum(ns) importado(s). Clique em Salvar e publicar para aplicar.`);
+      mostrarBiblioteca();
+      msg(`${albuns.length} álbum(ns) importado(s). Clique em Salvar alterações para gravar.`);
     } catch (err) {
       msg("Não foi possível importar: o arquivo precisa ser um albums.json válido.", true);
     }
@@ -982,20 +1270,18 @@ $("baixar").addEventListener("click", () => {
   link.href = URL.createObjectURL(blob);
   link.download = "albums.json";
   link.click();
-  msg("Cópia baixada. Ela não foi publicada.");
+  msg("Cópia baixada. Ela não foi enviada ao servidor.");
 });
 
 $("recarregar").addEventListener("click", async () => {
-  if (sujo && !confirm("Descartar as alterações que ainda não foram publicadas?")) return;
-  albuns = await carregarAlbuns();
-  atual = albuns.length ? 0 : -1;
-  letrasRecolhidas.clear();
+  if (sujo && !confirm("Descartar as alterações que ainda não foram gravadas?")) return;
+  albuns = await carregarAlbuns({ incluirRascunhos: true });
   sujo = false;
-  carregarForm();
-  msg("Dados recarregados do site publicado.");
+  mostrarBiblioteca();
+  msg("Dados recarregados do servidor.");
 });
 
-// Confere os dados antes de publicar
+// Confere os dados antes de gravar
 function validar() {
   const erros = [];
   const ids = new Set();
@@ -1016,34 +1302,49 @@ function validar() {
   return erros;
 }
 
-function contarSemTempo() {
-  return albuns.reduce((n, a) =>
+function contarSemTempo(listaAlbuns) {
+  return (listaAlbuns || []).reduce((n, a) =>
     n + (a.faixas || []).reduce((m, f) => m + (f.linhas || []).filter(l => l.t == null).length, 0), 0);
 }
 
 $("validar").addEventListener("click", () => {
   const erros = validar();
   if (erros.length) { msg(erros[0], true); alert(erros.join("\n")); return; }
-  const sem = contarSemTempo();
-  msg(sem ? `Tudo certo, mas ${sem} linha(s) ainda sem tempo.` : "Tudo certo para publicar.");
+  const publicados = albuns.filter(a => !a.rascunho);
+  const sem = contarSemTempo(publicados);
+  msg(sem ? `Tudo certo nos dados, mas ${sem} linha(s) em álbuns publicados ainda estão sem tempo.` : "Tudo certo para salvar ou publicar.");
 });
 
-$("publicar").addEventListener("click", async () => {
+async function gravarNoGitHub(modo) {
+  const a = alb();
+  if (a && modo === "rascunho") {
+    a.rascunho = true;
+    atualizarCabecalhoEditor();
+  } else if (a && modo === "publicar") {
+    a.rascunho = false;
+    atualizarCabecalhoEditor();
+  }
+
   const erros = validar();
   if (erros.length) { msg(erros[0], true); alert(erros.join("\n")); return; }
 
-  // normaliza cores antes de gravar
-  albuns.forEach(a => {
-    a.corFundo = hexValido(a.corFundo);
-    a.corComplementar = hexValido(a.corComplementar);
+  albuns.forEach(item => {
+    item.corFundo = hexValido(item.corFundo);
+    item.corComplementar = hexValido(item.corComplementar);
   });
 
-  const sem = contarSemTempo();
-  if (sem && !confirm(`${sem} linha(s) ainda não têm tempo e não vão sincronizar. Publicar mesmo assim?`)) return;
+  if (modo === "publicar") {
+    const alvoTempo = a ? [a] : albuns.filter(x => !x.rascunho);
+    const sem = contarSemTempo(alvoTempo);
+    if (sem && !confirm(`${sem} linha(s) ainda não têm tempo e não vão sincronizar. Publicar mesmo assim?`)) return;
+  }
 
-  const botao = $("publicar");
-  botao.disabled = true;
-  msg("Publicando no GitHub…");
+  const btnPub = $("publicar");
+  const btnRasc = $("salvar-rascunho");
+  btnPub.disabled = true;
+  btnRasc.disabled = true;
+  msg(modo === "rascunho" ? "Salvando rascunho no GitHub…" : "Publicando no GitHub…");
+
   try {
     const r = await fetch("/api/publicar", {
       method: "POST",
@@ -1057,13 +1358,21 @@ $("publicar").addEventListener("click", async () => {
     }
     if (!r.ok) throw new Error(d.erro || "falha desconhecida");
     sujo = false;
-    msg("Publicado. A página pública atualiza em cerca de 1 minuto.");
+    salvarEstadoPreview();
+    if (atual < 0) renderBiblioteca();
+    msg(modo === "rascunho"
+      ? "Rascunho salvo com segurança (oculto no site público)."
+      : "Publicado! A página pública atualiza em cerca de 1 minuto.");
   } catch (err) {
-    msg("Não foi possível publicar: " + err.message, true);
+    msg("Não foi possível gravar: " + err.message, true);
   } finally {
-    botao.disabled = false;
+    btnPub.disabled = false;
+    btnRasc.disabled = false;
   }
-});
+}
+
+$("salvar-rascunho").addEventListener("click", () => gravarNoGitHub("rascunho"));
+$("publicar").addEventListener("click", () => gravarNoGitHub(alb() ? "publicar" : "geral"));
 
 /* ---------- início ---------- */
 (async () => {
@@ -1071,7 +1380,6 @@ $("publicar").addEventListener("click", async () => {
   checarYouTubePronto();
   popularListas();
   ligarCampos();
-  albuns = await carregarAlbuns();
-  atual = albuns.length ? 0 : -1;
-  carregarForm();
+  albuns = await carregarAlbuns({ incluirRascunhos: true });
+  mostrarBiblioteca();
 })();
