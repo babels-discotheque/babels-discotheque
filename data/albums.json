@@ -3182,7 +3182,7 @@
           {
             "t": 63.77,
             "pt": "Armas de fogo",
-            "en": "Firearms"
+            "en": "Fire weapons"
           },
           {
             "t": 66.38,
@@ -3226,13 +3226,8 @@
           },
           {
             "t": 100.25999999999999,
-            "pt": "Salve, Jorge",
-            "en": "Hail, Jorge"
-          },
-          {
-            "t": 101.8,
-            "pt": "Salve, Jorge",
-            "en": "Hail, Jorge"
+            "pt": "Salve, Jorge! Salve, Jorge!",
+            "en": "Hail, Jorge! Hail, Jorge!"
           },
           {
             "t": 106.37,
@@ -3241,13 +3236,8 @@
           },
           {
             "t": 108.22999999999999,
-            "pt": "Salve, Jorge",
-            "en": "Hail, Jorge"
-          },
-          {
-            "t": 110.56,
-            "pt": "Salve, Jorge",
-            "en": "Hail, Jorge"
+            "pt": "Salve, Jorge! Salve, Jorge!",
+            "en": "Hail, Jorge! Hail, Jorge!"
           },
           {
             "t": 114.75999999999999,
@@ -3256,13 +3246,8 @@
           },
           {
             "t": 116.91,
-            "pt": "Salve, Jorge",
-            "en": "Hail, Jorge"
-          },
-          {
-            "t": 118.89,
-            "pt": "Salve, Jorge",
-            "en": "Hail, Jorge"
+            "pt": "Salve, Jorge! Salve, Jorge!",
+            "en": "Hail, Jorge! Hail, Jorge!"
           }
         ],
         "notas": [
