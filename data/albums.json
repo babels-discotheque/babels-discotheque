@@ -4231,7 +4231,7 @@
           {
             "t": 25.9,
             "pt": "Parece um mano meu, é voz de homem",
-            "en": "Sounds like a brother of mine; it's a man's voice"
+            "en": "Sounds like a brother of mine, it's a man's voice"
           },
           {
             "t": 29.49,
@@ -4245,31 +4245,26 @@
           },
           {
             "t": 33.39,
-            "pt": "Não, não, não, o Guina tá em cana",
-            "en": "No, no, no, Guina's in jail"
+            "pt": "— Não, não, não, o Guina tá em cana",
+            "en": "— No, no, no, Guina's in jail"
           },
           {
             "t": 35.25,
-            "pt": "Será? Ouvi dizer que morreu",
-            "en": "Could it be? I heard he was dead"
+            "pt": "Será? Ouvi dizer que morreu — Sei lá!",
+            "en": "Is he really? I heard he was dead — I don't know!"
           },
           {
-            "t": 37.42,
-            "pt": "Sei lá!",
-            "en": "I don't know!"
-          },
-          {
-            "t": 39.71,
+            "t": 38.5,
             "pt": "Última vez que eu o vi",
             "en": "The last time I saw him"
           },
           {
-            "t": 39.82,
+            "t": 40.2,
             "pt": "Eu lembro até que eu não quis ir, ele foi",
             "en": "I remember I didn't want to go, but he went"
           },
           {
-            "t": 42.39,
+            "t": 43.4,
             "pt": "Parceria forte aqui era nós dois",
             "en": "We had a strong partnership, just the two of us"
           },
@@ -4335,13 +4330,8 @@
           },
           {
             "t": 74.75,
-            "pt": "Pensei",
-            "en": "I thought"
-          },
-          {
-            "t": 76.46000000000001,
-            "pt": "Entrei",
-            "en": "I went in"
+            "pt": "Pensei, entrei",
+            "en": "I thought, I went in"
           },
           {
             "t": 77.01,
