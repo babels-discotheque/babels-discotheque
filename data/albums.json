@@ -2987,7 +2987,8 @@
         "notas": []
       }
     ],
-    "rascunho": false
+    "rascunho": false,
+    "tituloLinha": "estreita"
   },
   {
     "id": "sobrevivendo-no-inferno",
