@@ -236,8 +236,12 @@ function alternarPreviewIntro() {
     return;
   }
 
-  pv.style.setProperty("--bg", hexValido(a.corFundo) || "#0b0b0b");
-  pv.style.setProperty("--acc", hexValido(a.corComplementar) || "#ffffff");
+  const bgPv = hexValido(a.corFundo) || "#0b0b0b";
+  const accPv = hexValido(a.corComplementar) || "#ffffff";
+  pv.dataset.tema = corClara(bgPv) ? "claro" : "escuro";
+  pv.style.setProperty("--bg", bgPv);
+  pv.style.setProperty("--acc", accPv);
+  pv.style.setProperty("--acc-texto", corTextoSobreDestaque(bgPv, accPv));
   pv.innerHTML = ta.value.trim() ? paragrafos(ta.value) : '<p class="ajuda">Nada escrito ainda.</p>';
   diagramarMidiasTexto(pv);
   ta.hidden = true;
@@ -402,13 +406,87 @@ function tempoAtual() {
 
 /* ---------- prévias ---------- */
 function atualizarPreviaFonte() {
-  const nome = $("a-fonte").value.trim() || "Outfit";
+  const a = alb();
+  const nome = ($("a-fonte").value || "").trim() || "Outfit";
   const ehOutfit = nome.toLowerCase() === "outfit";
   carregarFonteTitulo(nome);
+
+  const bg = hexValido($("a-fundo").value) || (a && hexValido(a.corFundo)) || "#0b0b0b";
+  const acc = hexValido($("a-acc").value) || (a && hexValido(a.corComplementar)) || "#ffffff";
+  const claro = corClara(bg);
+
+  const infoTema = $("previa-tema-info");
+  if (infoTema) {
+    infoTema.textContent = claro
+      ? "Tema automático: fundo claro (texto geral preto)"
+      : "Tema automático: fundo escuro (texto geral branco)";
+  }
+
+  const cartao = $("previa-titulo-cartao");
+  if (cartao) {
+    cartao.dataset.tema = claro ? "claro" : "escuro";
+    cartao.style.setProperty("--bg", bg);
+    cartao.style.setProperty("--acc", acc);
+  }
+
   const el = $("previa-fonte");
+  if (!el) return;
+
+  const titulo = ($("a-titulo").value || "").trim() || "Babel's Discotheque";
+  const mapaLh = { estreita: "0.82", normal: "0.96", larga: "1.14" };
+  const lh = mapaLh[(a && a.tituloLinha) || "normal"] || mapaLh.normal;
+
+  el.textContent = titulo;
   el.style.fontFamily = `"${nome.replace(/"/g, "")}", Outfit, Comfortaa, sans-serif`;
   el.style.fontWeight = ehOutfit ? "800" : "700";
   el.style.textTransform = ehOutfit ? "uppercase" : "none";
+  el.style.lineHeight = lh;
+  el.style.color = acc;
+
+  ajustarTamanhoPreviaTitulo();
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(ajustarTamanhoPreviaTitulo);
+  }
+}
+
+// Simula o ajuste de fonte e quebra em até 2 linhas do site público dentro do cartão de pré-visualização.
+function ajustarTamanhoPreviaTitulo() {
+  const el = $("previa-fonte");
+  if (!el || !el.parentElement) return;
+  const largura = el.parentElement.clientWidth;
+  if (!largura) return;
+
+  const maxFont = Math.min(82, Math.max(42, Math.round(largura * 0.145)));
+  const minFont = 20;
+  const maxAltura = 152;
+
+  el.style.overflowWrap = "normal";
+  el.style.wordBreak = "normal";
+
+  let lo = minFont, hi = maxFont, melhor = minFont;
+  for (let step = 0; step < 14; step++) {
+    const mid = (lo + hi) / 2;
+    el.style.fontSize = mid + "px";
+    const rect = el.getBoundingClientRect();
+    const cs = getComputedStyle(el);
+    const lh = parseFloat(cs.lineHeight) || (mid * 0.96);
+    const linhas = Math.round(rect.height / lh);
+    const cabeLargura = el.scrollWidth <= largura + 1.5;
+    const cabeLinhas = linhas <= 2;
+    const cabeAltura = rect.height <= maxAltura + 2;
+
+    if (cabeLargura && cabeLinhas && cabeAltura) {
+      melhor = mid;
+      lo = mid;
+    } else {
+      hi = mid;
+    }
+  }
+
+  el.style.fontSize = Math.floor(melhor) + "px";
+  if (el.scrollWidth > largura + 1.5) {
+    el.style.overflowWrap = "break-word";
+  }
 }
 
 function atualizarCabecalhoEditor() {
@@ -642,6 +720,7 @@ function ligarCampos() {
       document.querySelectorAll("button[data-titulo-lh]").forEach(b => {
         b.classList.toggle("ativo", b === btn);
       });
+      atualizarPreviaFonte();
       marcarSujo();
     });
   });
@@ -705,6 +784,7 @@ function ligarCampos() {
       $("a-id").value = a.id;
     }
     atualizarCabecalhoEditor();
+    atualizarPreviaFonte();
     marcarSujo();
   });
   $("a-id").addEventListener("change", () => {
@@ -769,13 +849,13 @@ function ligarCor(textId, pickId, campo) {
     if (!v) return;
     $(pickId).value = v;
     const a = alb();
-    if (a) { a[campo] = v; marcarSujo(); }
+    if (a) { a[campo] = v; atualizarPreviaFonte(); marcarSujo(); }
   });
   $(pickId).addEventListener("input", () => {
     const v = $(pickId).value;
     $(textId).value = v;
     const a = alb();
-    if (a) { a[campo] = v; marcarSujo(); }
+    if (a) { a[campo] = v; atualizarPreviaFonte(); marcarSujo(); }
   });
 }
 
@@ -872,7 +952,7 @@ function renderFaixas() {
       <div class="grid-form">
         <label>Título da faixa<input data-c="titulo" value="${esc(f.titulo)}"></label>
         <label>Tradução do título (inglês)<input data-c="tituloTraduzido" value="${esc(f.tituloTraduzido || "")}" placeholder="Ex.: Brazil Tambourine"></label>
-        <label>Autores / Compositores<input data-c="autores" value="${esc(f.autores || "")}" placeholder="Ex.: Assis Valente"></label>
+        <label>Autores / Compositores<input data-c="autores" value="${esc(f.autores || "")}" placeholder="Ex.: Assis Valente ou [Assis Valente](https://...)" title="Aceita hiperlinks no formato [Nome](https://...)"></label>
         <label>Duração (m:ss)<input data-c="duracao" value="${esc(f.duracao)}"></label>
         <label>Link ou ID do YouTube<input data-c="youtubeId" value="${esc(f.youtubeId)}"></label>
       </div>
@@ -967,23 +1047,135 @@ function parseNotas(txt) {
     .filter(n => n.texto);
 }
 
+function mapaNotasPorLinha(f) {
+  const mapa = new Map();
+  (f.notas || []).forEach((n, idx) => {
+    if (!mapa.has(n.linha)) mapa.set(n.linha, []);
+    mapa.get(n.linha).push(idx + 1);
+  });
+  return mapa;
+}
+
+function htmlBadgeNotaLinha(nums, numLinha) {
+  if (!nums || !nums.length) return '<span class="badge-nota-vazio" aria-hidden="true"></span>';
+  const rotulo = nums.length === 1 ? `Nota #${nums[0]}` : `Notas (${nums.length})`;
+  const titulo = nums.length === 1
+    ? `Ir para a nota #${nums[0]} vinculada à linha ${numLinha}`
+    : `Ir para as notas vinculadas à linha ${numLinha}`;
+  return `<button type="button" class="badge-nota-link" data-acao="ir-nota-linha" title="${titulo}">${rotulo}</button>`;
+}
+
+function atualizarIndicadoresNotas(d, f) {
+  if (!d || !f) return;
+  const mapa = mapaNotasPorLinha(f);
+  d.querySelectorAll(".tempo-linha").forEach(row => {
+    const k = parseInt(row.dataset.k, 10);
+    const slot = row.querySelector("[data-slot-nota]");
+    if (slot) slot.innerHTML = htmlBadgeNotaLinha(mapa.get(k), k + 1);
+  });
+}
+
 function renderTempos(d, f) {
   const c = d.querySelector("[data-tempos]");
   if (!(f.linhas || []).length) {
     c.innerHTML = '<p class="ajuda">Sem letra cadastrada (faixa instrumental) — ou cole a letra acima para criar as linhas.</p>';
     return;
   }
+  const mapaNotas = mapaNotasPorLinha(f);
   c.innerHTML = f.linhas.map((l, k) => {
     const pausa = ehLinhaPausa(l);
     return `
     <div class="tempo-linha${pausa ? " pausa" : ""}" data-k="${k}">
       <span>${k + 1}</span>
       <span class="txt${pausa ? " pausa-txt" : ""}">${pausa ? "pausa — remove destaque" : esc(l.pt)}</span>
+      <span class="slot-nota" data-slot-nota>${htmlBadgeNotaLinha(mapaNotas.get(k), k + 1)}</span>
       <input data-t value="${l.t == null ? "" : fmtTempo(l.t)}" placeholder="00:00.00">
       <button type="button" class="btn-fantasma" data-acao="marcar">marcar</button>
       <button type="button" class="btn-fantasma" data-acao="ir" title="Ir para este tempo">▶</button>
+      <button type="button" class="btn-fantasma" data-acao="ir-texto" title="Ir para esta linha no texto da letra">✎</button>
     </div>`;
   }).join("");
+}
+
+// Seleciona, centraliza e destaca um intervalo [inicio, fim] dentro de um textarea.
+function focarTrechoTextarea(ta, inicio, fim) {
+  if (!ta) return;
+  const antes = ta.value.slice(0, inicio);
+  const numLinha = antes.split("
+").length - 1;
+  const cs = getComputedStyle(ta);
+  const lh = parseFloat(cs.lineHeight) || 20;
+  const padTop = parseFloat(cs.paddingTop) || 0;
+  const destinoScroll = Math.max(0, padTop + numLinha * lh - (ta.clientHeight / 2) + (lh / 2));
+
+  ta.scrollIntoView({ behavior: "smooth", block: "center" });
+  ta.focus({ preventScroll: true });
+  ta.setSelectionRange(inicio, fim);
+  ta.scrollTop = destinoScroll;
+
+  ta.classList.remove("destaque-pulso");
+  void ta.offsetWidth;
+  ta.classList.add("destaque-pulso");
+  setTimeout(() => ta.classList.remove("destaque-pulso"), 1200);
+}
+
+// Localiza a k-ésima linha útil (correspondente a f.linhas[k]) dentro do textarea da letra.
+function irParaLinhaNoCodigo(d, k) {
+  const ta = d.querySelector("textarea[data-c='letra']");
+  if (!ta) return;
+  const linhas = ta.value.split("
+");
+  let offset = 0;
+  let indiceUtil = 0;
+
+  for (let i = 0; i < linhas.length; i++) {
+    const bruta = linhas[i];
+    const limpa = bruta.trim();
+    if (limpa) {
+      if (indiceUtil === k) {
+        focarTrechoTextarea(ta, offset, offset + bruta.length);
+        msg(`Linha ${k + 1} destacada no texto da letra.`);
+        return;
+      }
+      indiceUtil++;
+    }
+    offset += bruta.length + 1;
+  }
+  msg(`Não encontrei a linha ${k + 1} no texto da letra.`, true);
+}
+
+// Localiza a nota vinculada à linha k (1-indexed: k + 1) dentro do textarea de notas de rodapé.
+function irParaNotaNoCodigo(d, k) {
+  const ta = d.querySelector("textarea[data-c='notas']");
+  if (!ta) return;
+  const alvoNum = k + 1;
+  const linhas = ta.value.split("
+");
+  let offset = 0;
+  let inicio = -1;
+  let fim = -1;
+
+  for (let i = 0; i < linhas.length; i++) {
+    const bruta = linhas[i];
+    const m = bruta.match(/^\s*(\d+)\s*\|/);
+    if (inicio < 0) {
+      if (m && parseInt(m[1], 10) === alvoNum) {
+        inicio = offset;
+        fim = offset + bruta.length;
+      }
+    } else {
+      if (m) break;
+      if (bruta.trim()) fim = offset + bruta.length;
+    }
+    offset += bruta.length + 1;
+  }
+
+  if (inicio >= 0) {
+    focarTrechoTextarea(ta, inicio, fim);
+    msg(`Nota vinculada à linha ${alvoNum} destacada.`);
+  } else {
+    msg(`Nenhuma nota encontrada para a linha ${alvoNum}.`, true);
+  }
 }
 
 function atualizarTextoLetra(d, f) {
@@ -1023,6 +1215,7 @@ $("faixas").addEventListener("input", e => {
 
   if (c === "notas") {
     f.notas = parseNotas(el.value);
+    atualizarIndicadoresNotas(d, f);
     marcarSujo();
   } else if (c === "intro" || c === "titulo" || c === "tituloTraduzido" || c === "autores" || c === "duracao") {
     f[c] = el.value;
@@ -1048,7 +1241,7 @@ $("faixas").addEventListener("change", e => {
       aplicarLetra(d, f, el.value);
       return;
     }
-    if (c === "notas") f.notas = parseNotas(el.value);
+    if (c === "notas") { f.notas = parseNotas(el.value); atualizarIndicadoresNotas(d, f); }
     else if (c === "introTempo") {
       const v = lerTempo(el.value);
       f.introTempo = v;
@@ -1167,6 +1360,12 @@ $("faixas").addEventListener("click", e => {
     const k = parseInt(btn.closest(".tempo-linha").dataset.k, 10);
     const t = f.linhas[k].t;
     if (t != null && playerAdmin && playerPronto && playerAdmin.seekTo) playerAdmin.seekTo(t, true);
+  } else if (acao === "ir-texto") {
+    const k = parseInt(btn.closest(".tempo-linha").dataset.k, 10);
+    irParaLinhaNoCodigo(d, k);
+  } else if (acao === "ir-nota-linha") {
+    const k = parseInt(btn.closest(".tempo-linha").dataset.k, 10);
+    irParaNotaNoCodigo(d, k);
   }
 });
 
@@ -1373,6 +1572,10 @@ async function gravarNoGitHub(modo) {
 
 $("salvar-rascunho").addEventListener("click", () => gravarNoGitHub("rascunho"));
 $("publicar").addEventListener("click", () => gravarNoGitHub(alb() ? "publicar" : "geral"));
+
+window.addEventListener("resize", () => {
+  if (atual >= 0) ajustarTamanhoPreviaTitulo();
+});
 
 /* ---------- início ---------- */
 (async () => {

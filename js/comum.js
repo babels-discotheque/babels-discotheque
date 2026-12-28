@@ -49,12 +49,49 @@ function hexValido(h) {
   return t.toLowerCase();
 }
 
-// Aplica as cores, a fonte especial do título e a altura da linha do título do álbum.
+// Calcula a luminância relativa WCAG (0 = preto, 1 = branco) de uma cor HEX.
+function luminanciaHex(hex) {
+  const h = hexValido(hex);
+  if (!h) return 0;
+  const canais = [1, 3, 5].map(i => {
+    const v = parseInt(h.slice(i, i + 2), 16) / 255;
+    return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4);
+  });
+  return 0.2126 * canais[0] + 0.7152 * canais[1] + 0.0722 * canais[2];
+}
+
+// Identifica se uma cor de fundo é clara o suficiente para exigir fonte geral escura.
+function corClara(hex) {
+  return luminanciaHex(hex) > 0.38;
+}
+
+// Razão de contraste WCAG entre duas cores HEX.
+function contrasteHex(hexA, hexB) {
+  const a = luminanciaHex(hexA);
+  const b = luminanciaHex(hexB);
+  const maior = Math.max(a, b);
+  const menor = Math.min(a, b);
+  return (maior + 0.05) / (menor + 0.05);
+}
+
+// Escolhe a cor de texto sobre superfícies na cor complementar (botões e faixa do artista).
+function corTextoSobreDestaque(bg, acc) {
+  if (contrasteHex(bg, acc) >= 3.2) return bg;
+  return corClara(acc) ? "#141414" : "#ffffff";
+}
+
+// Aplica as cores, o modo claro/escuro automático, a fonte especial do título e a altura da linha.
 // Os demais títulos e subtítulos permanecem em Outfit (em maiúsculo).
 function aplicarTema(album) {
-  const s = document.documentElement.style;
-  s.setProperty("--bg", hexValido(album.corFundo) || "#0b0b0b");
-  s.setProperty("--acc", hexValido(album.corComplementar) || "#ffffff");
+  const root = document.documentElement;
+  const s = root.style;
+  const bg = hexValido(album.corFundo) || "#0b0b0b";
+  const acc = hexValido(album.corComplementar) || "#ffffff";
+
+  root.dataset.tema = corClara(bg) ? "claro" : "escuro";
+  s.setProperty("--bg", bg);
+  s.setProperty("--acc", acc);
+  s.setProperty("--acc-texto", corTextoSobreDestaque(bg, acc));
 
   const fonteInformada = (album.fonteTitulo || "").trim();
   const fonte = fonteInformada || "Outfit";

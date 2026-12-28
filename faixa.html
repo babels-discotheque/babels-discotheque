@@ -238,7 +238,7 @@
   function montarLetra() {
     const autores = (faixa.autores || "").trim();
     const autoresHtml = autores
-      ? `<span class="autores-rot">Written by</span><span class="autores-nomes">${esc(autores)}</span>`
+      ? `<span class="autores-rot">Written by</span><span class="autores-nomes">${renderInline(autores)}</span>`
       : "";
 
     if (!temLetra) {
@@ -425,8 +425,13 @@
             atualizar();
           },
           onStateChange: ev => {
-            if (window.YT && ev.data === YT.PlayerState.ENDED && indiceProximo >= 0) {
-              carregarFaixa(indiceProximo, { autoplay: true, historico: "push" });
+            if (window.YT && ev.data === YT.PlayerState.ENDED) {
+              if (indiceProximo >= 0) {
+                carregarFaixa(indiceProximo, { autoplay: true, historico: "push" });
+              } else if (albumAtual) {
+                const sufixoPreview = modoPreview ? "&preview=1" : "";
+                location.href = `album.html?id=${encodeURIComponent(albumAtual.id)}${sufixoPreview}`;
+              }
             }
           }
         }
