@@ -1101,8 +1101,7 @@ function renderTempos(d, f) {
 function focarTrechoTextarea(ta, inicio, fim) {
   if (!ta) return;
   const antes = ta.value.slice(0, inicio);
-  const numLinha = antes.split("
-").length - 1;
+  const numLinha = antes.split("\n").length - 1;
   const cs = getComputedStyle(ta);
   const lh = parseFloat(cs.lineHeight) || 20;
   const padTop = parseFloat(cs.paddingTop) || 0;
@@ -1123,8 +1122,7 @@ function focarTrechoTextarea(ta, inicio, fim) {
 function irParaLinhaNoCodigo(d, k) {
   const ta = d.querySelector("textarea[data-c='letra']");
   if (!ta) return;
-  const linhas = ta.value.split("
-");
+  const linhas = ta.value.split("\n");
   let offset = 0;
   let indiceUtil = 0;
 
@@ -1149,8 +1147,7 @@ function irParaNotaNoCodigo(d, k) {
   const ta = d.querySelector("textarea[data-c='notas']");
   if (!ta) return;
   const alvoNum = k + 1;
-  const linhas = ta.value.split("
-");
+  const linhas = ta.value.split("\n");
   let offset = 0;
   let inicio = -1;
   let fim = -1;
