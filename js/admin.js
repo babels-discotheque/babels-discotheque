@@ -9,6 +9,7 @@ let termoBusca = "";
 let sujo = false;        // há alterações não gravadas no GitHub?
 let ctxFaixa = -1;       // faixa cujo vídeo está no painel
 let playerAdmin = null, playerPronto = false, ytPronto = false, videoPendente = null;
+let timerAdmin = null, ultimaTocandoKey = "", seguirVideoAdmin = false;
 let alvoMidia = null;    // textarea aguardando inserção de imagem ilustrativa
 let letrasRecolhidas = new Set(); // índices das faixas com a letra recolhida
 
@@ -360,9 +361,12 @@ function carregarVideo(idBruto, indiceFaixa) {
     return;
   }
 
+  limparDestaqueTocando();
+
   if (playerAdmin) {
     if (playerPronto && typeof playerAdmin.loadVideoById === "function") {
       playerAdmin.loadVideoById(id);
+      iniciarMonitorPlayerAdmin();
       msg("Vídeo carregado no painel. Toque a música e clique em marcar ou pressione M.");
     } else {
       videoPendente = { id, i: indiceFaixa };
@@ -390,6 +394,7 @@ function carregarVideo(idBruto, indiceFaixa) {
           atualizarTituloPlayer(v.i);
           playerAdmin.loadVideoById(v.id);
         }
+        iniciarMonitorPlayerAdmin();
         msg("Vídeo carregado no painel. Toque a música e clique em marcar ou pressione M.");
       },
       onError: ev => {
@@ -397,6 +402,66 @@ function carregarVideo(idBruto, indiceFaixa) {
       }
     }
   });
+}
+
+function limparDestaqueTocando() {
+  ultimaTocandoKey = "";
+  document.querySelectorAll(".tempo-linha.tocando").forEach(el => el.classList.remove("tocando"));
+}
+
+function iniciarMonitorPlayerAdmin() {
+  if (timerAdmin) clearInterval(timerAdmin);
+  timerAdmin = setInterval(atualizarDestaqueAdmin, 90);
+}
+
+function pararMonitorPlayerAdmin() {
+  if (timerAdmin) {
+    clearInterval(timerAdmin);
+    timerAdmin = null;
+  }
+  limparDestaqueTocando();
+}
+
+// Acompanha o tempo do vídeo no painel do admin e destaca a linha correspondente da faixa carregada.
+function atualizarDestaqueAdmin() {
+  if (!playerAdmin || !playerPronto || !playerAdmin.getCurrentTime) return;
+  const box = $("player-admin-box");
+  if (!box || box.hidden) return;
+  const a = alb();
+  if (!a || ctxFaixa < 0 || !a.faixas || !a.faixas[ctxFaixa]) return;
+  const f = a.faixas[ctxFaixa];
+
+  if (playerAdmin.getVideoData && f.youtubeId) {
+    const vd = playerAdmin.getVideoData();
+    if (vd && vd.video_id && vd.video_id !== f.youtubeId) return;
+  }
+
+  const t = playerAdmin.getCurrentTime();
+  let melhorIdx = -1;
+  let melhorTempo = -Infinity;
+  (f.linhas || []).forEach((l, k) => {
+    if (l.t != null && l.t <= t && l.t >= melhorTempo) {
+      melhorTempo = l.t;
+      melhorIdx = k;
+    }
+  });
+
+  const ativa = (melhorIdx >= 0 && !ehLinhaPausa(f.linhas[melhorIdx])) ? melhorIdx : -1;
+  const key = `${atual}:${ctxFaixa}:${ativa}`;
+  if (key === ultimaTocandoKey) return;
+  ultimaTocandoKey = key;
+
+  document.querySelectorAll(".tempo-linha.tocando").forEach(el => el.classList.remove("tocando"));
+  if (ativa < 0) return;
+
+  const row = document.querySelector(`.faixa-admin[data-f="${ctxFaixa}"] .tempo-linha[data-k="${ativa}"]`);
+  if (row) {
+    row.classList.add("tocando");
+    const editando = document.activeElement && document.activeElement.matches("input, textarea, select");
+    if (seguirVideoAdmin && !editando) {
+      row.scrollIntoView({ block: "center", behavior: "smooth" });
+    }
+  }
 }
 
 function tempoAtual() {
@@ -418,8 +483,8 @@ function atualizarPreviaFonte() {
   const infoTema = $("previa-tema-info");
   if (infoTema) {
     infoTema.textContent = claro
-      ? "Tema automático: fundo claro (texto geral preto)"
-      : "Tema automático: fundo escuro (texto geral branco)";
+      ? "Fundo claro · texto preto"
+      : "Fundo escuro · texto branco";
   }
 
   const cartao = $("previa-titulo-cartao");
@@ -583,6 +648,7 @@ function renderBiblioteca() {
 function mostrarBiblioteca() {
   atual = -1;
   ctxFaixa = -1;
+  limparDestaqueTocando();
   fecharPreviewIntro();
   $("vista-editor").hidden = true;
   $("vista-lista").hidden = false;
@@ -598,6 +664,7 @@ function abrirAlbum(indice) {
   }
   atual = indice;
   ctxFaixa = -1;
+  limparDestaqueTocando();
   letrasRecolhidas.clear();
   $("vista-lista").hidden = true;
   $("vista-editor").hidden = false;
@@ -727,6 +794,25 @@ function ligarCampos() {
 
   $("preview-album").addEventListener("click", abrirPreviewAlbum);
 
+  // Botão Enviar sintetizado no campo Capa
+  const btnEnviarCapa = $("btn-enviar-capa");
+  if (btnEnviarCapa) {
+    btnEnviarCapa.addEventListener("click", () => $("capa-arquivo").click());
+  }
+
+  // Botão Seguir do player flutuante
+  const btnSeguir = $("btn-seguir-video");
+  if (btnSeguir) {
+    btnSeguir.addEventListener("click", () => {
+      seguirVideoAdmin = !seguirVideoAdmin;
+      btnSeguir.classList.toggle("ativo", seguirVideoAdmin);
+      if (seguirVideoAdmin) {
+        const atualRow = document.querySelector(".tempo-linha.tocando");
+        if (atualRow) atualRow.scrollIntoView({ block: "center", behavior: "smooth" });
+      }
+    });
+  }
+
   // Botão fechar do player flutuante
   const btnFechar = $("fechar-player-admin");
   if (btnFechar) {
@@ -734,6 +820,7 @@ function ligarCampos() {
       if (playerAdmin && playerPronto && typeof playerAdmin.pauseVideo === "function") {
         playerAdmin.pauseVideo();
       }
+      pararMonitorPlayerAdmin();
       const box = $("player-admin-box");
       if (box) box.hidden = true;
     });
@@ -834,12 +921,16 @@ function ligarCampos() {
 
 function atualizarPrevia(src) {
   const img = $("previa-capa");
-  if (src) {
-    img.src = src;
+  const vazio = $("previa-capa-vazio");
+  const limpa = String(src || "").trim();
+  if (limpa) {
+    img.src = limpa;
     img.hidden = false;
+    if (vazio) vazio.hidden = true;
   } else {
     img.removeAttribute("src");
     img.hidden = true;
+    if (vazio) vazio.hidden = false;
   }
 }
 
@@ -1084,10 +1175,13 @@ function renderTempos(d, f) {
   const mapaNotas = mapaNotasPorLinha(f);
   c.innerHTML = f.linhas.map((l, k) => {
     const pausa = ehLinhaPausa(l);
+    const miolo = pausa
+      ? `<span class="pausa-txt">pausa — remove destaque</span>`
+      : `<span class="txt-pt">${esc(l.pt)}</span>${l.en ? `<span class="txt-en">${esc(l.en)}</span>` : ""}`;
     return `
     <div class="tempo-linha${pausa ? " pausa" : ""}" data-k="${k}">
-      <span>${k + 1}</span>
-      <span class="txt${pausa ? " pausa-txt" : ""}">${pausa ? "pausa — remove destaque" : esc(l.pt)}</span>
+      <span class="tempo-num">${k + 1}</span>
+      <div class="txt-bloco">${miolo}</div>
       <span class="slot-nota" data-slot-nota>${htmlBadgeNotaLinha(mapaNotas.get(k), k + 1)}</span>
       <input data-t value="${l.t == null ? "" : fmtTempo(l.t)}" placeholder="00:00.00">
       <button type="button" class="btn-fantasma" data-acao="marcar">marcar</button>
@@ -1095,6 +1189,8 @@ function renderTempos(d, f) {
       <button type="button" class="btn-fantasma" data-acao="ir-texto" title="Ir para esta linha no texto da letra">✎</button>
     </div>`;
   }).join("");
+  ultimaTocandoKey = "";
+  atualizarDestaqueAdmin();
 }
 
 // Seleciona, centraliza e destaca um intervalo [inicio, fim] dentro de um textarea.
@@ -1356,7 +1452,10 @@ $("faixas").addEventListener("click", e => {
   } else if (acao === "ir") {
     const k = parseInt(btn.closest(".tempo-linha").dataset.k, 10);
     const t = f.linhas[k].t;
-    if (t != null && playerAdmin && playerPronto && playerAdmin.seekTo) playerAdmin.seekTo(t, true);
+    if (t != null && playerAdmin && playerPronto && playerAdmin.seekTo) {
+      playerAdmin.seekTo(t, true);
+      setTimeout(atualizarDestaqueAdmin, 60);
+    }
   } else if (acao === "ir-texto") {
     const k = parseInt(btn.closest(".tempo-linha").dataset.k, 10);
     irParaLinhaNoCodigo(d, k);

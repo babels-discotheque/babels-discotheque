@@ -66,17 +66,22 @@
 
     <section class="glass bloco">
       <h2>Dados do álbum</h2>
-      <div class="grid-form">
+      <div class="grid-form grid-album-meta">
         <label>Título<input id="a-titulo"></label>
-        <label>Endereço da página (sem espaços)<input id="a-id"></label>
+        <label>Endereço da página<input id="a-id"></label>
         <label>Artista<input id="a-artista"></label>
         <label>Ano<input id="a-ano"></label>
         <label>Gravadora<input id="a-gravadora"></label>
         <label>Cidade<input id="a-cidade"></label>
         <label>País<input id="a-pais"></label>
-        <label>Fonte especial (título do álbum e da música)
-          <input id="a-fonte" list="lista-fontes" placeholder="Outfit (padrão)">
-        </label>
+        <div class="campo-grupo">
+          <span class="campo-label">Capa</span>
+          <div class="capa-inline">
+            <input id="a-capa" placeholder="URL ou arquivo">
+            <button type="button" class="btn-fantasma btn-upload-capa" id="btn-enviar-capa" title="Enviar imagem do computador">Enviar</button>
+            <input type="file" id="capa-arquivo" accept="image/jpeg,image/png,image/webp" hidden>
+          </div>
+        </div>
       </div>
 
       <div class="linha-opcoes-titulo">
@@ -86,40 +91,38 @@
           <button type="button" class="seg-btn ativo" data-titulo-lh="normal">Normal</button>
           <button type="button" class="seg-btn" data-titulo-lh="larga">Larga</button>
         </div>
-        <span class="ajuda" id="previa-tema-info" style="margin:0">Tema automático: fundo escuro (texto branco)</span>
+        <span class="ajuda" id="previa-tema-info" style="margin:0">Fundo escuro · texto branco</span>
       </div>
 
-      <div class="previa-titulo-cartao" id="previa-titulo-cartao">
-        <span class="previa-titulo-rot">Pré-visualização do título no site público</span>
-        <div class="previa-titulo-palco">
-          <div id="previa-fonte" class="previa-titulo-texto">Babel's Discotheque</div>
-        </div>
-      </div>
-
-      <div class="grid-form" style="margin-top:16px">
-        <label>Cor de fundo (HEX)
+      <div class="grid-estilo-album">
+        <label>Cor de fundo
           <div class="cor-par">
             <input type="color" id="p-fundo">
             <input id="a-fundo" placeholder="#0b0b0b">
           </div>
         </label>
-        <label>Cor complementar: títulos, links e botões (HEX)
+        <label>Cor complementar
           <div class="cor-par">
             <input type="color" id="p-acc">
             <input id="a-acc" placeholder="#ffffff">
           </div>
         </label>
+        <label>Fonte especial
+          <input id="a-fonte" list="lista-fontes" placeholder="Outfit">
+        </label>
       </div>
 
-      <div class="grid-form">
-        <label>Capa
-          <input id="a-capa" placeholder="imagens/acabou-chorare.jpg ou https://...">
-          <span class="ajuda" style="margin:0">Digite um caminho, cole um link direto da internet ou envie abaixo.</span>
-        </label>
-        <label>Enviar capa (JPG, PNG ou WebP, até 5 MB)
-          <input type="file" id="capa-arquivo" accept="image/jpeg,image/png,image/webp">
-          <img id="previa-capa" class="previa-capa" alt="" hidden>
-        </label>
+      <div class="previa-titulo-cartao" id="previa-titulo-cartao">
+        <span class="previa-titulo-rot">Pré-visualização</span>
+        <div class="previa-album-grid">
+          <div class="previa-titulo-palco">
+            <div id="previa-fonte" class="previa-titulo-texto">Babel's Discotheque</div>
+          </div>
+          <div class="previa-capa-palco" id="previa-capa-palco">
+            <img id="previa-capa" alt="" referrerpolicy="no-referrer" hidden>
+            <span class="previa-capa-vazio" id="previa-capa-vazio">Sem capa</span>
+          </div>
+        </div>
       </div>
 
       <div class="campo-com-midia md-editor" data-editor="a-intro">
@@ -192,7 +195,10 @@
 <div class="player-admin glass" id="player-admin-box" hidden>
   <div class="player-admin-topo">
     <span id="player-admin-titulo">Player</span>
-    <button type="button" class="player-admin-fechar" id="fechar-player-admin" title="Fechar player">×</button>
+    <div class="player-admin-acoes">
+      <button type="button" class="player-admin-seguir" id="btn-seguir-video" title="Rolar automaticamente até o trecho que está tocando">Seguir</button>
+      <button type="button" class="player-admin-fechar" id="fechar-player-admin" title="Fechar player">×</button>
+    </div>
   </div>
   <div class="player-admin-corpo">
     <div id="player-admin"></div>
