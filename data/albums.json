@@ -4212,1179 +4212,1165 @@
         "titulo": "Tô Ouvindo Alguém Me Chamar",
         "tituloTraduzido": "I Hear Someone Calling Me",
         "autores": "Mano Brown",
-        "intro": "",
+        "intro": "This track opens with samples of [Do It To Me Now](https://youtu.be/vr0Akwzrjgg?si=4DipK5Fjb-0cVI4t&t=90), by Fatback Band  (1982),  and  [Poor Abbey Walsh](https://youtu.be/z_NHPlcvEE4?si=3JL5X87tnreNIC88&t=116), by Marvin Gaye (1972); then enters [Charisma](https://www.youtube.com/watch?v=REKgLaZBTrY&ab_channel=TomBrowne-Topic), by Tom Browne (1981).",
         "introPosicao": "inicio",
         "introTempo": null,
         "duracao": "11:13",
         "youtubeId": "tPVX6VYLI1A",
         "linhas": [
           {
-            "t": 23.94,
+            "t": 21.4,
+            "pt": "(\"Aí mano, o Guina mandou isso aqui pra você!\")",
+            "en": "(\"Ayo bro, Guina sent that for you!\")"
+          },
+          {
+            "t": 23.64,
             "pt": "Tô ouvindo alguém gritar meu nome",
             "en": "I hear someone screaming my name"
           },
           {
-            "t": 26.2,
+            "t": 25.9,
             "pt": "Parece um mano meu, é voz de homem",
             "en": "Sounds like a brother of mine; it's a man's voice"
           },
           {
-            "t": 29.79,
+            "t": 29.49,
             "pt": "Eu não consigo ver quem me chama",
             "en": "I can't see who's calling me"
           },
           {
-            "t": 32.13,
+            "t": 31.83,
             "pt": "É tipo a voz do Guina",
             "en": "It sounds like Guina's voice"
           },
           {
-            "t": 33.69,
+            "t": 33.39,
             "pt": "Não, não, não, o Guina tá em cana",
-            "en": "No, no, no, Guina's in jail¹"
+            "en": "No, no, no, Guina's in jail"
           },
           {
-            "t": 35.55,
+            "t": 35.25,
             "pt": "Será? Ouvi dizer que morreu",
             "en": "Could it be? I heard he was dead"
           },
           {
-            "t": 37.72,
+            "t": 37.42,
             "pt": "Sei lá!",
             "en": "I don't know!"
           },
           {
-            "t": 40.01,
+            "t": 39.71,
             "pt": "Última vez que eu o vi",
             "en": "The last time I saw him"
           },
           {
-            "t": 40.12,
+            "t": 39.82,
             "pt": "Eu lembro até que eu não quis ir, ele foi",
             "en": "I remember I didn't want to go, but he went"
           },
           {
-            "t": 42.69,
+            "t": 42.39,
             "pt": "Parceria forte aqui era nós dois",
             "en": "We had a strong partnership, just the two of us"
           },
           {
-            "t": 46.47,
+            "t": 46.17,
             "pt": "Louco, louco, louco e como era",
             "en": "Crazy, crazy, that's how crazy he was"
           },
           {
-            "t": 49.05,
-            "pt": "Cheirava pra caralho, (vixe) sem miséria",
-            "en": "He sniffed a hell of a lot, shit, no holding back"
+            "t": 48.75,
+            "pt": "Cheirava pra caralho — vixe, sem miséria",
+            "en": "He sniffed a hell of a lot — shit, no holding back"
           },
           {
-            "t": 52.04,
+            "t": 51.74,
             "pt": "Todo ponta firme, foi professor no crime",
             "en": "A real stand-up guy, he was my teacher in crime"
           },
           {
-            "t": 54.81,
+            "t": 54.51,
             "pt": "Também mó sangue frio, não dava boi pra ninguém",
             "en": "Also ice-cold, he never cut anyone any slack"
           },
           {
-            "t": 57.85,
+            "t": 57.55,
             "pt": "Puta aquele mano era foda!",
             "en": "Shit, that dude was something else!"
           },
           {
-            "t": 59.8,
+            "t": 59.5,
             "pt": "Só moto nervosa",
             "en": "Only badass motorcycles"
           },
           {
-            "t": 61.38,
+            "t": 61.08,
             "pt": "Só mina da hora",
             "en": "Only hot girls"
           },
           {
-            "t": 62.66,
+            "t": 62.36,
             "pt": "Só roupa da moda",
             "en": "Only trendy clothes"
           },
           {
-            "t": 64.28,
+            "t": 63.98,
             "pt": "Deu uma pá de blusa pra mim",
             "en": "He gave me a bunch of shirts"
           },
           {
-            "t": 66.05,
+            "t": 65.75,
             "pt": "Naquela fita na butique do Itaim",
-            "en": "That time at the boutique in Itaim²"
+            "en": "That time at the boutique in Itaim"
           },
           {
-            "t": 68.88,
+            "t": 68.58,
             "pt": "Mas sem essa de sermão, mano, eu também quero ser assim",
             "en": "But spare me the lecture, bro, I wanna be like that too"
           },
           {
-            "t": 72.42,
+            "t": 72.12,
             "pt": "Vida de ladrão não é tão ruim!",
             "en": "A thief's life ain't so bad!"
           },
           {
-            "t": 75.05,
+            "t": 74.75,
             "pt": "Pensei",
             "en": "I thought"
           },
           {
-            "t": 76.76,
+            "t": 76.46000000000001,
             "pt": "Entrei",
             "en": "I went in"
           },
           {
-            "t": 77.31,
+            "t": 77.01,
             "pt": "No outro assalto eu colei e pronto",
             "en": "I joined the next robbery, just like that"
           },
           {
-            "t": 78.55,
+            "t": 78.25,
             "pt": "Aí o Guina deu mó ponto",
             "en": "Then Guina set it all up"
           },
           {
-            "t": 81.35,
-            "pt": "\"Aí é um assalto, todo mundo pro chão, pro chão...!\"",
-            "en": "\"This is a robbery! Everybody down, get down...!\""
+            "t": 81.05,
+            "pt": "(\"Aí é um assalto, todo mundo pro chão, pro chão...!\")",
+            "en": "(\"This is a robbery! Everybody down, get down...!\")"
           },
           {
-            "t": 84.33,
-            "pt": "\"Aí filho-da-puta, aqui ninguém tá de brincadeira não!\"",
-            "en": "\"Hey, motherfucker, nobody's fucking around here!\""
+            "t": 84.03,
+            "pt": "(\"Aí filho-da-puta, aqui ninguém tá de brincadeira não!\")",
+            "en": "(\"Hey, motherfucker, nobody's fucking around here!\")"
           },
           {
-            "t": 86.98,
-            "pt": "\"Mais eu ofereço o cofre mano, o cofre, o cofre...\"",
-            "en": "\"But I'll give you the vault, man, the vault, the vault...\""
+            "t": 86.68,
+            "pt": "(\"Mas eu ofereço o cofre mano, o cofre, o cofre...\")",
+            "en": "(\"But I'll give you the vault, man, the vault, the vault...\")"
           },
           {
-            "t": 89.94,
-            "pt": "\"Vamo lá que o bicho vai pegar!\"",
-            "en": "\"Come on, things are about to get real!\""
+            "t": 89.64,
+            "pt": "(\"Vamo lá que o bicho vai pegar!\")",
+            "en": "(\"Come on, things are about to get real!\")"
           },
           {
-            "t": 92.39,
+            "t": 92.09,
             "pt": "Pela primeira vez vi o sistema aos meu pés",
             "en": "For the first time, I saw the system at my feet"
           },
           {
-            "t": 95.22,
+            "t": 94.92,
             "pt": "Apavorei, desempenho nota dez",
             "en": "I was terrified, but my performance was top-notch"
           },
           {
-            "t": 97.74000000000001,
+            "t": 97.44,
             "pt": "Dinheiro na mão, o cofre já tava aberto",
             "en": "Money in hand, the vault was already open"
           },
           {
-            "t": 100.88,
+            "t": 100.58,
             "pt": "O segurança tentou ser mais esperto",
             "en": "The security guard tried to outsmart us"
           },
           {
-            "t": 103.95,
-            "pt": "Foi defender o patrimônio do playboy (tiros)",
-            "en": "He went to defend the rich kid's property (gunshots)"
+            "t": 103.65,
+            "pt": "Foi defender o patrimônio do playboy",
+            "en": "He went to defend the rich kid's property"
           },
           {
-            "t": 106.83,
+            "t": 106.53,
             "pt": "Não vai dar mais pra ser super-herói!",
             "en": "You can't play superhero anymore!"
           },
           {
-            "t": 109.72999999999999,
-            "pt": "Se o seguro vai cobrir (Ha! Ha!)",
-            "en": "Whether insurance will cover it (Ha! Ha!)"
+            "t": 109.43,
+            "pt": "Se o seguro vai cobrir — Ha! Ha!",
+            "en": "Whether insurance will cover it — Ha! Ha!"
           },
           {
-            "t": 113.47999999999999,
+            "t": 113.18,
             "pt": "Foda-se, e daí?",
             "en": "Fuck it, so what?"
           },
           {
-            "t": 115.75,
+            "t": 115.45,
             "pt": "O Guina não tinha dó:",
             "en": "Guina had no mercy:"
           },
           {
-            "t": 117.95,
+            "t": 117.65,
             "pt": "Se reagir, Bum!, vira pó",
             "en": "If you fight back, boom!, you're dust"
           },
           {
-            "t": 120.87,
+            "t": 120.57,
             "pt": "Sinto a garganta ressecada",
             "en": "I feel my throat drying up"
           },
           {
-            "t": 123.82,
+            "t": 123.52,
             "pt": "E a minha vida escorrer pela escada",
             "en": "And my life draining away down the stairs"
           },
           {
-            "t": 126.81,
+            "t": 126.51,
             "pt": "Mas se eu sair daqui eu vou mudar",
             "en": "But if I get out of here, I'll change"
           },
           {
-            "t": 130.31,
+            "t": 130.01,
             "pt": "Eu to ouvindo alguém me chamar",
             "en": "I hear someone calling me"
           },
           {
-            "t": 136.14,
+            "t": 135.84,
             "pt": "Eu to ouvindo alguém me chamar",
             "en": "I hear someone calling me"
           },
           {
-            "t": 155.87,
+            "t": 140,
+            "pt": "",
+            "en": ""
+          },
+          {
+            "t": 155.57,
             "pt": "Tinha um maluco lá na rua de trás",
             "en": "There was a dude on the back street"
           },
           {
-            "t": 158.02,
+            "t": 157.72,
             "pt": "Que tava com moral até demais",
             "en": "Who had way too much clout"
           },
           {
-            "t": 160.62,
+            "t": 160.32,
             "pt": "Ladrão, e dos bons",
             "en": "A thief, and a damn good one"
           },
           {
-            "t": 163.64,
+            "t": 163.34,
             "pt": "Especialista em invadir mansão",
             "en": "An expert at breaking into mansions"
           },
           {
-            "t": 166.51,
+            "t": 166.21,
             "pt": "Comprava brinquedo a reviria",
             "en": "He used to buy toys in abundance"
           },
           {
-            "t": 169.37,
+            "t": 169.07,
             "pt": "Chamava a molecada e distribuía",
             "en": "He'd call the kids over and hand them out"
           },
           {
-            "t": 172.32,
+            "t": 172.02,
             "pt": "Sempre que eu via ele tava só",
             "en": "Whenever I saw him, he was alone"
           },
           {
-            "t": 175.03,
+            "t": 174.73,
             "pt": "O cara é gente fina mas eu sou melhor",
             "en": "The guy's cool, but I'm better"
           },
           {
-            "t": 177.73,
+            "t": 177.43,
             "pt": "Eu aqui na pior, ele tem o que eu quero",
             "en": "Here I am at rock bottom, and he's got what I want"
           },
           {
-            "t": 180.88,
+            "t": 180.58,
             "pt": "Jóia escondida e uma 380",
             "en": "Hidden jewels and a .380"
           },
           {
-            "t": 183.75,
+            "t": 183.45,
             "pt": "No desbaratino ele até se crescia",
             "en": "When he was showing off, he even acted tough"
           },
           {
-            "t": 186.39,
+            "t": 186.09,
             "pt": "Se pan, ignorava até que eu existia",
             "en": "Maybe he even ignored the fact that I existed"
           },
           {
-            "t": 189.24,
+            "t": 188.94,
             "pt": "Tem um brilho na janela, é então",
             "en": "There's a light in the window, that's it"
           },
           {
-            "t": 192.09,
+            "t": 191.79,
             "pt": "A bola da vez",
             "en": "The man of the moment"
           },
           {
-            "t": 193.27,
+            "t": 192.97,
             "pt": "Tá vendo televisão",
-            "en": "He's watching TV³"
+            "en": "He's watching TV"
           },
           {
-            "t": 195.38,
-            "pt": "(Psiu... Vamo, vai, entrando)",
-            "en": "(Shh... Come on, go, get in)"
+            "t": 195.08,
+            "pt": "(\"Psiu... Vamo, vai, entrando\")",
+            "en": "(\"Shh... Come on, go, get in\")"
           },
           {
-            "t": 197.98,
+            "t": 197.68,
             "pt": "Guina no portão, eu e mais um mano",
             "en": "Guina at the gate, me and another brother"
           },
           {
-            "t": 201.4,
-            "pt": "\"Como é que é neguinho?\"",
-            "en": "\"What's up, nigga?\""
+            "t": 201.1,
+            "pt": "(\"Como é que é neguinho?\")",
+            "en": "(\"What's up, nigga?\")"
           },
           {
-            "t": 203.53,
+            "t": 203.23,
             "pt": "Se dirigia a mim, e ria, ria, como se eu não fosse nada",
             "en": "He was talking to me, laughing and laughing as if I were nothing"
           },
           {
-            "t": 209.37,
+            "t": 209.07,
             "pt": "Ria, como fosse ter virada",
             "en": "Laughing as if there was going to be a comeback"
           },
           {
-            "t": 212.46,
-            "pt": "Estava em jogo, meu nome e atitude. (tiros)",
-            "en": "My name and my nerve were at stake. (gunshots)"
+            "t": 212.16,
+            "pt": "Estava em jogo, meu nome e atitude",
+            "en": "My name and my nerve were at stake"
           },
           {
-            "t": 215.96,
+            "t": 215.66,
             "pt": "Era uma vez Robin Hood",
-            "en": "Once upon a time, there was Robin Hood⁴"
+            "en": "Once upon a time, there was Robin Hood"
           },
           {
-            "t": 218.01,
+            "t": 217.71,
             "pt": "Fulano sangue-ruim, caiu de olho aberto",
             "en": "That son of a bitch fell with his eyes open"
           },
           {
-            "t": 220.94,
+            "t": 220.64,
             "pt": "Tipo me olhando, eh, me jurando",
             "en": "As if he were looking at me, yeah, cursing me"
           },
           {
-            "t": 223.82,
+            "t": 223.52,
             "pt": "Eu tava bem de perto e acertei uns seis",
             "en": "I was real close and hit him about six times"
           },
           {
-            "t": 227.47,
+            "t": 227.17000000000002,
             "pt": "O Guina foi e deu mais três",
             "en": "Guina went and put three more in him"
           },
           {
-            "t": 229.51,
+            "t": 229.21,
             "pt": "Lembro que um dia o Guina me falou",
             "en": "I remember one day Guina told me"
           },
           {
-            "t": 232.25,
+            "t": 231.95,
             "pt": "Que não sabia bem o que era amor",
             "en": "That he didn't really know what love was"
           },
           {
-            "t": 235.48,
+            "t": 235.18,
             "pt": "Falava quando era criança",
             "en": "He told me about when he was a child"
           },
           {
-            "t": 238.23,
+            "t": 237.93,
             "pt": "Uma mistura de ódio, frustração e dor",
             "en": "A mixture of hatred, frustration, and pain"
           },
           {
-            "t": 241.39,
+            "t": 241.09,
             "pt": "De como era humilhante ir pra escola",
             "en": "About how humiliating it was to go to school"
           },
           {
-            "t": 244.15,
+            "t": 243.85,
             "pt": "Usando a roupa dada de esmola",
             "en": "Wearing clothes given to him as charity"
           },
           {
-            "t": 246.66,
+            "t": 246.36,
             "pt": "De ter um pai inútil, digno de dó",
             "en": "About having a useless, pitiful father"
           },
           {
-            "t": 249.81,
+            "t": 249.51,
             "pt": "Mais um bêbado, filho da puta e só",
             "en": "Just another drunk, lonely son of a bitch"
           },
           {
-            "t": 252.48,
+            "t": 252.18,
             "pt": "Sempre a mesma merda, todo dia igual",
             "en": "Always the same shit, every day the same"
           },
           {
-            "t": 255.07,
+            "t": 254.77,
             "pt": "Sem feliz aniversário, Páscoa ou Natal",
             "en": "No birthdays, Easter, or Christmas"
           },
           {
-            "t": 258.09,
+            "t": 257.79,
             "pt": "Longe dos cadernos, bem depois",
             "en": "Far from schoolbooks, much later on"
           },
           {
-            "t": 260.52,
+            "t": 260.22,
             "pt": "A primeira mulher e o 22",
             "en": "His first woman and the .22"
           },
           {
-            "t": 263.6,
+            "t": 263.3,
             "pt": "Prestou vestibular no assalto do busão",
             "en": "He took his entrance exam in a bus robbery"
           },
           {
-            "t": 266.32,
+            "t": 266.02,
             "pt": "Numa agência bancária se formou ladrão",
             "en": "He graduated as a thief at a bank branch"
           },
           {
-            "t": 269.2,
+            "t": 268.9,
             "pt": "Não, não se sente mais inferior",
             "en": "No, he doesn't feel inferior anymore"
           },
           {
-            "t": 272.27,
+            "t": 271.97,
             "pt": "Aí neguinho, agora eu tenho o meu valor",
             "en": "Hey, nigga, now I have my own worth"
           },
           {
-            "t": 275.32,
+            "t": 275.02,
             "pt": "Guina, eu tinha mó admiração, ó",
             "en": "Guina, I admired him so much, man"
           },
           {
-            "t": 278.33,
+            "t": 278.03,
             "pt": "Considerava mais do que meu próprio irmão, ó",
             "en": "I thought more of him than my own brother, man"
           },
           {
-            "t": 281.45,
+            "t": 281.15,
             "pt": "Ele tinha um certo dom pra comandar",
             "en": "He had a certain gift for leadership"
           },
           {
-            "t": 283.6,
+            "t": 283.3,
             "pt": "Tipo, linha de frente em qualquer lugar",
             "en": "The kind of guy who could lead the charge anywhere"
           },
           {
-            "t": 286.21,
+            "t": 285.90999999999997,
             "pt": "Tipo, condição de ocupar um cargo bom e tal",
             "en": "The kind who could hold a good position and all"
           },
           {
-            "t": 290.24,
+            "t": 289.94,
             "pt": "Talvez em uma multinacional",
             "en": "Maybe at a multinational corporation"
           },
           {
-            "t": 292.3,
+            "t": 292,
             "pt": "É foda...",
             "en": "That's fucked up..."
           },
           {
-            "t": 294.44,
+            "t": 294.14,
             "pt": "Pensando bem que desperdício",
             "en": "Thinking about it, what a waste"
           },
           {
-            "t": 295.63,
+            "t": 295.33,
             "pt": "Aqui na área acontece muito disso",
             "en": "That happens a lot around here"
           },
           {
-            "t": 298.37,
+            "t": 298.07,
             "pt": "Inteligência e personalidade",
             "en": "Intelligence and personality"
           },
           {
-            "t": 301.41,
+            "t": 301.11,
             "pt": "Mofando atrás da porra de uma grade",
             "en": "Rotting behind fucking bars"
           },
           {
-            "t": 304.03,
+            "t": 303.73,
             "pt": "Eu só queria ter moral e mais nada",
             "en": "I just wanted to earn some respect, nothing more"
           },
           {
-            "t": 306.72,
+            "t": 306.42,
             "pt": "Mostrar pro meu irmão",
             "en": "Show my brother"
           },
           {
-            "t": 308.63,
+            "t": 308.33,
             "pt": "Pros cara da quebrada",
             "en": "The guys from the hood"
           },
           {
-            "t": 309.91,
+            "t": 309.61,
             "pt": "Uma caranga e uma mina de esquema",
             "en": "A nice car and a girl on the side"
           },
           {
-            "t": 312.74,
+            "t": 312.44,
             "pt": "Algum dinheiro resolvia o meu problema",
             "en": "Some money would solve my problem"
           },
           {
-            "t": 315.58,
+            "t": 315.28,
             "pt": "O que eu tô fazendo aqui?",
             "en": "What am I doing here?"
           },
           {
-            "t": 317.7,
+            "t": 317.4,
             "pt": "Meu tênis sujo de sangue, aquele cara no chão",
             "en": "My sneakers covered in blood, that guy on the floor"
           },
           {
-            "t": 320.78,
+            "t": 320.48,
             "pt": "Uma criança chorando e eu com um revolver na mão",
             "en": "A child crying, and me with a revolver in my hand"
           },
           {
-            "t": 323.68,
+            "t": 323.38,
             "pt": "Aquele é o quadro do terror, e eu que fui ao autor",
             "en": "That's a portrait of horror, and I'm the one who painted it"
           },
           {
-            "t": 327.06,
+            "t": 326.76,
             "pt": "Agora é tarde, eu já não podia mais",
             "en": "Now it's too late, I couldn't"
           },
           {
-            "t": 329.94,
+            "t": 329.64,
             "pt": "Parar com tudo, nem tentar voltar atrás",
             "en": "Stop it all, or even try to turn back"
           },
           {
-            "t": 332.99,
+            "t": 332.69,
             "pt": "Mas no fundo, mano, eu sabia",
             "en": "But deep down, bro, I knew"
           },
           {
-            "t": 335.84000000000003,
+            "t": 335.54,
             "pt": "Que essa porra ia zoar a minha vida um dia",
             "en": "That this shit would ruin my life one day"
           },
           {
-            "t": 338.61,
+            "t": 338.31,
             "pt": "Me olhei no espelho e não reconheci",
             "en": "I looked in the mirror and didn't recognize myself"
           },
           {
-            "t": 340.99,
+            "t": 340.69,
             "pt": "Estava enlouquecendo, não podia mais dormir",
             "en": "I was going crazy, I couldn't sleep anymore"
           },
           {
-            "t": 344.25,
+            "t": 343.95,
             "pt": "Preciso ir até o fim",
             "en": "I need to see this through"
           },
           {
-            "t": 347.02,
+            "t": 346.72,
             "pt": "Será que Deus ainda olha pra mim?",
             "en": "Does God still look down on me?"
           },
           {
-            "t": 350.02,
+            "t": 349.72,
             "pt": "Eu sonho toda madrugada",
             "en": "I dream every night"
           },
           {
-            "t": 352.04,
+            "t": 351.74,
             "pt": "Com criança chorando e alguém dando risada",
             "en": "Of children crying and someone laughing"
           },
           {
-            "t": 355.58,
+            "t": 355.28,
             "pt": "Não confiava nem na minha própria sombra",
             "en": "I didn't even trust my own shadow"
           },
           {
-            "t": 358.44,
+            "t": 358.14,
             "pt": "Mas segurava a minha onda",
             "en": "But I kept it together"
           },
           {
-            "t": 360.98,
+            "t": 360.68,
             "pt": "Sonhei que uma mulher me falou, eu não sei o lugar",
             "en": "I dreamed a woman told me, I don't know where"
           },
           {
-            "t": 364.24,
-            "pt": "Que um conhecido meu (quem?) ia me matar",
-            "en": "That someone I knew (who?) was going to kill me"
+            "t": 363.94,
+            "pt": "Que um conhecido meu — quem? — ia me matar",
+            "en": "That someone I knew — who? — was going to kill me"
           },
           {
-            "t": 367.34,
+            "t": 367.04,
             "pt": "Precisava acalmar a adrenalina",
             "en": "I needed to calm my adrenaline"
           },
           {
-            "t": 370.09,
+            "t": 369.79,
             "pt": "Precisava parar com a cocaína",
             "en": "I needed to stop using cocaine"
           },
           {
-            "t": 372.99,
+            "t": 372.69,
             "pt": "Não to sentindo meu braço",
             "en": "I can't feel my arm"
           },
           {
-            "t": 375.55,
+            "t": 375.25,
             "pt": "Nem me mexer da cintura pra baixo",
             "en": "I can't move from the waist down either"
           },
           {
-            "t": 378.84,
+            "t": 378.54,
             "pt": "Ninguém na multidão vem me ajudar?",
             "en": "Won't anyone in the crowd come help me?"
           },
           {
-            "t": 381.01,
+            "t": 380.71,
             "pt": "Que sede da porra, eu preciso respirar!",
             "en": "I'm fucking thirsty, I need to breathe!"
           },
           {
-            "t": 384.53,
+            "t": 384.23,
             "pt": "Cadê meu irmão?",
             "en": "Where's my brother?"
           },
           {
-            "t": 387.96,
+            "t": 387.66,
             "pt": "Eu to ouvindo alguém me chamar",
             "en": "I hear someone calling me"
           },
           {
-            "t": 407.65,
-            "pt": "Eu to ouvindo alguém me chamar",
-            "en": "I hear someone calling me"
+            "t": 393,
+            "pt": "",
+            "en": ""
           },
           {
-            "t": 412.95,
+            "t": 412.65,
             "pt": "Nunca mais vi meu irmão",
             "en": "I never saw my brother again"
           },
           {
-            "t": 416,
+            "t": 415.7,
             "pt": "Diz que ele pergunta de mim, não sei não",
             "en": "They say he asks about me — I don't know"
           },
           {
-            "t": 418.96,
+            "t": 418.65999999999997,
             "pt": "A gente nunca teve muito a ver",
             "en": "We never had much in common"
           },
           {
-            "t": 421.4,
+            "t": 421.1,
             "pt": "Outra idéia, outro rolê",
             "en": "Different ideas, different paths"
           },
           {
-            "t": 424.39,
+            "t": 424.09,
             "pt": "Os malucos lá do bairro",
             "en": "The dudes from the neighborhood"
           },
           {
-            "t": 426.66,
+            "t": 426.36,
             "pt": "Já falava de revolver, droga, carro",
             "en": "Were already talking about guns, drugs, and cars"
           },
           {
-            "t": 429.78,
+            "t": 429.48,
             "pt": "Pela janela da classe eu olhava lá fora",
             "en": "Through the classroom window, I used to look outside"
           },
           {
-            "t": 433.17,
+            "t": 432.87,
             "pt": "A rua me atraia mais do que a escola",
             "en": "The street attracted me more than school"
           },
           {
-            "t": 435.62,
+            "t": 435.32,
             "pt": "Fiz 17, tinha que sobreviver",
             "en": "I turned seventeen; I had to survive"
           },
           {
-            "t": 438.92,
+            "t": 438.62,
             "pt": "Agora eu era um homem, tinha que correr",
             "en": "Now I was a man; I had to hustle"
           },
           {
-            "t": 441.67,
+            "t": 441.37,
             "pt": "No mundão você vale o que tem",
             "en": "Out in the world, you're worth what you have"
           },
           {
-            "t": 444.46,
+            "t": 444.16,
             "pt": "Eu não podia contar com ninguém",
             "en": "I couldn't count on anyone"
           },
           {
-            "t": 446.54,
-            "pt": "Cuzão",
-            "en": "Asshole"
+            "t": 446.24,
+            "pt": "\"Cuzão, fica você com seu sonho de doutor!\"",
+            "en": "\"Asshole, keep dreaming about becoming a doctor!\""
           },
           {
-            "t": 448.16,
-            "pt": "Fica você com seu sonho de doutor!",
-            "en": "You can keep your dream of becoming a doctor!"
+            "t": 449.61,
+            "pt": "\"Quando acordar cê me avisa, morô?\"",
+            "en": "\"Let me know when you wake up, okay?\""
           },
           {
-            "t": 449.91,
-            "pt": "Quando acordar cê me avisa, morô?",
-            "en": "Let me know when you wake up, got it?"
-          },
-          {
-            "t": 452.65999999999997,
+            "t": 452.36,
             "pt": "Eu e meu irmão era como óleo e água",
             "en": "My brother and I were like oil and water"
           },
           {
-            "t": 456.08,
+            "t": 455.78,
             "pt": "Quando eu sai de casa trouxe muita mágoa",
             "en": "When I left home, I carried a lot of resentment"
           },
           {
-            "t": 458.15999999999997,
+            "t": 457.86,
             "pt": "Isso há mais ou menos seis anos atrás",
             "en": "That was about six years ago"
           },
           {
-            "t": 461.85,
+            "t": 461.55,
             "pt": "Porra, mó saudade do meu pai!",
             "en": "Fuck, I miss my dad so much!"
           },
           {
-            "t": 464.73,
+            "t": 464.43,
             "pt": "Me chamaram para roubar um posto",
             "en": "They called me to rob a gas station"
           },
           {
-            "t": 467.34000000000003,
+            "t": 467.04,
             "pt": "Eu tava duro, era mês de agosto",
             "en": "I was broke; it was August"
           },
           {
-            "t": 469.3,
+            "t": 469,
             "pt": "Mais ou menos três e meia, luz do dia",
             "en": "Around three-thirty in the afternoon, broad daylight"
           },
           {
-            "t": 472.88,
+            "t": 472.58,
             "pt": "Tudo fácil demais, só tinha um vigia",
             "en": "It was all too easy; there was only one guard"
           },
           {
-            "t": 475.64,
+            "t": 475.34000000000003,
             "pt": "Não sei, não deu tempo, eu não vi, ninguém viu",
             "en": "I don't know, there was no time; I didn't see it, nobody saw"
           },
           {
-            "t": 478.59000000000003,
+            "t": 478.29,
             "pt": "Atiraram na gente, um moleque caiu",
             "en": "They shot at us, and a kid fell"
           },
           {
-            "t": 481.83,
+            "t": 481.53,
             "pt": "Prometi pra mim mesmo, era a última vez...",
             "en": "I promised myself it would be the last time..."
           },
           {
-            "t": 485.08,
+            "t": 484.78,
             "pt": "Porra, ele só tinha 16!",
             "en": "Fuck, he was only sixteen!"
           },
           {
-            "t": 487.31,
+            "t": 487.01,
             "pt": "Não, não, não, tô afim de parar",
             "en": "No, no, no, I want to quit"
           },
           {
-            "t": 490.36,
+            "t": 490.06,
             "pt": "Mudar de vida, ir pra outro lugar",
             "en": "Change my life, go somewhere else"
           },
           {
-            "t": 493.25,
+            "t": 492.95,
             "pt": "Um emprego decente, sei lá",
             "en": "A decent job, I don't know"
           },
           {
-            "t": 495.86,
+            "t": 495.56,
             "pt": "Talvez eu volte a estudar",
             "en": "Maybe I'll go back to school"
           },
           {
-            "t": 498.92,
+            "t": 498.62,
             "pt": "Dormir a noite era difícil pra mim",
             "en": "It was hard for me to sleep at night"
           },
           {
-            "t": 502.25,
+            "t": 501.95,
             "pt": "Medo, pensamento ruim",
             "en": "Fear, bad thoughts"
           },
           {
-            "t": 504.63,
+            "t": 504.33,
             "pt": "Ainda ouço gargalhadas, choro, vozes",
             "en": "I still hear laughter, crying, voices"
           },
           {
-            "t": 507.82,
-            "pt": "A noite era longa",
-            "en": "The night was long"
+            "t": 507.52,
+            "pt": "A noite era longa, mó neurose",
+            "en": "The night was long, such a nightmare"
           },
           {
-            "t": 509.34,
-            "pt": "Mó neurose",
-            "en": "Such a nightmare"
+            "t": 510.1,
+            "pt": "Tem uns malucos atrás de mim — qual que é? Eu nem sei",
+            "en": "There are some dudes looking for me — what’s going on? I don’t know"
           },
           {
-            "t": 510.4,
-            "pt": "Tem uns malucos atrás de mim",
-            "en": "There are some dudes after me"
+            "t": 513.73,
+            "pt": "Diz que o Guina tá em cana e eu que caguetei",
+            "en": "They say Guina's in jail and I snitch him"
           },
           {
-            "t": 512.7,
-            "pt": "Qual que é?",
-            "en": "What's going on?"
-          },
-          {
-            "t": 513.41,
-            "pt": "Eu nem sei",
-            "en": "I don't even know"
-          },
-          {
-            "t": 514.03,
-            "pt": "Diz que o Guina tá em cana e eu que cagüetei",
-            "en": "They say Guina's in jail and I'm the one who snitched"
-          },
-          {
-            "t": 516.23,
+            "t": 515.93,
             "pt": "Pô, logo quem, logo eu, olha só, ó!",
-            "en": "Damn, of all people, me? Just look at that!"
+            "en": "Damn, of all people, me? Just look at that, yo!"
           },
           {
-            "t": 519.19,
+            "t": 518.89,
             "pt": "Que sempre segurei os B.O.!",
             "en": "The one who always took the heat!"
           },
           {
-            "t": 521.49,
+            "t": 521.19,
             "pt": "Não, eu não sou bobo, eu sei qual é que é!",
-            "en": "No, I'm not stupid, I know what's going on!"
+            "en": "No, I’m not a fool, I know what’s the deal"
           },
           {
-            "t": 524.68,
+            "t": 524.38,
             "pt": "Mas eu não to com esse dinheiro que os cara quer",
             "en": "But I don't have the money those guys want"
           },
           {
-            "t": 527.65,
+            "t": 527.35,
             "pt": "Maior que o medo, o que eu tinha era decepção",
             "en": "More than fear, what I felt was disappointment"
           },
           {
-            "t": 530.41,
-            "pt": "A trairagem",
-            "en": "The backstabbing"
+            "t": 530.11,
+            "pt": "A trairagem, a pilantragem, a traição",
+            "en": "The backstabbing, the dirty tricks, the betrayal"
           },
           {
-            "t": 531.33,
-            "pt": "A pilantragem",
-            "en": "The dirty tricks"
-          },
-          {
-            "t": 532.04,
-            "pt": "A traição",
-            "en": "The betrayal"
-          },
-          {
-            "t": 533.37,
+            "t": 533.07,
             "pt": "Meus aliado, meus mano, meus parceiro",
             "en": "My allies, my brothers, my partners"
           },
           {
-            "t": 536.39,
+            "t": 536.09,
             "pt": "Querendo me matar por dinheiro",
             "en": "Wanting to kill me for money"
           },
           {
-            "t": 539.28,
+            "t": 538.98,
             "pt": "Vivi sete anos em vão",
             "en": "I lived seven years in vain"
           },
           {
-            "t": 541.1,
+            "t": 540.8,
             "pt": "Tudo que eu acreditava não tem mais razão, não...",
             "en": "Everything I believed in no longer makes sense, no..."
           },
           {
-            "t": 545.79,
+            "t": 545.49,
             "pt": "Meu sobrinho nasceu",
             "en": "My nephew was born"
           },
           {
-            "t": 547.36,
+            "t": 547.06,
             "pt": "Diz que o rosto dele é parecido com o meu",
             "en": "They say his face looks like mine"
           },
           {
-            "t": 549.84,
+            "t": 549.54,
             "pt": "Eh, diz... um pivete eu sempre quis",
             "en": "Yeah, they say... I've always wanted a kid"
           },
           {
-            "t": 553.59,
+            "t": 553.29,
             "pt": "Meu irmão merece ser feliz",
             "en": "My brother deserves to be happy"
           },
           {
-            "t": 556.39,
+            "t": 556.09,
             "pt": "Deve estar a essa altura",
             "en": "By now, he must be"
           },
           {
-            "t": 558.73,
+            "t": 558.43,
             "pt": "Bem perto de fazer a formatura",
             "en": "Pretty close to graduating"
           },
           {
-            "t": 561.5,
+            "t": 561.2,
             "pt": "Acho que é direito, advocacia",
             "en": "I think it's law, a career in law"
           },
           {
-            "t": 564.66,
+            "t": 564.36,
             "pt": "Acho que era isso que ele queria",
             "en": "I think that's what he wanted"
           },
           {
-            "t": 567.6,
+            "t": 567.3,
             "pt": "Sinceramente eu me sinto feliz",
             "en": "Honestly, I feel happy"
           },
           {
-            "t": 570.08,
+            "t": 569.78,
             "pt": "Graças a Deus, não fez o que eu fiz",
             "en": "Thank God he didn't do what I did"
           },
           {
-            "t": 572.89,
+            "t": 572.59,
             "pt": "Minha finada mãe, proteja o seu menino",
             "en": "My late mother, protect your boy"
           },
           {
-            "t": 576.24,
+            "t": 575.94,
             "pt": "O diabo agora guia o meu destino",
             "en": "The Devil now guides my destiny"
           },
           {
-            "t": 578.9,
+            "t": 578.6,
             "pt": "Se o júri for generoso comigo",
             "en": "If the jury is generous with me"
           },
           {
-            "t": 582.02,
+            "t": 581.72,
             "pt": "Quinze anos para cada latrocínio...",
             "en": "Fifteen years for each robbery-murder...⁵"
           },
           {
-            "t": 584.79,
+            "t": 584.49,
             "pt": "Sem dinheiro pra me defender",
             "en": "With no money to defend myself"
           },
           {
-            "t": 587.41,
+            "t": 587.11,
             "pt": "Homem morto, cagueta, sem ser",
             "en": "A dead man, a snitch when I'm not one"
           },
           {
-            "t": 590.62,
+            "t": 590.32,
             "pt": "Que se foda, deixa acontecer",
             "en": "Fuck it, let it happen"
           },
           {
-            "t": 593.2,
+            "t": 592.9,
             "pt": "Não há mais nada a fazer",
             "en": "There's nothing else to do"
           },
           {
-            "t": 596.24,
+            "t": 595.94,
             "pt": "Essa noite eu resolvi sair",
             "en": "Tonight I decided to go out"
           },
           {
-            "t": 598.66,
+            "t": 598.36,
             "pt": "Tava calor demais, não dava pra dormir",
             "en": "It was too hot to sleep"
           },
           {
-            "t": 601.1,
+            "t": 600.8,
             "pt": "Ia levar meu canhão",
             "en": "I was going to take my gun"
           },
           {
-            "t": 603.52,
+            "t": 603.22,
             "pt": "Sei lá, decidi que não",
             "en": "I don't know, I decided not to"
           },
           {
-            "t": 604.93,
+            "t": 604.63,
             "pt": "É rapidinho, não tem precisão",
             "en": "It'll be quick, there's no need"
           },
           {
-            "t": 607.05,
+            "t": 606.75,
             "pt": "Muita criança, pouco carro, vou tomar um ar",
             "en": "Lots of kids, few cars; I'm going out for some air"
           },
           {
-            "t": 609.92,
+            "t": 609.62,
             "pt": "Acabou meu cigarro, vou até o bar",
             "en": "I ran out of cigarettes, so I'll go to the bar"
           },
           {
-            "t": 612.96,
-            "pt": "(E aí, como é que é, e aquela lá ó?)",
-            "en": "(Hey, what's up? What about that one over there?)"
+            "t": 612.66,
+            "pt": "(\"E aí, como é que é, e aquela lá ó?\")",
+            "en": "(\"Hey, what's up? What about that one?\")"
           },
           {
-            "t": 616,
-            "pt": "To devagar, to devagar",
-            "en": "I'm taking it slow, taking it slow"
+            "t": 615.7,
+            "pt": "\"To devagar, to devagar\"",
+            "en": "\"I'm taking it slow, taking it slow\""
           },
           {
-            "t": 619.2,
+            "t": 618.9,
             "pt": "Tem uns baratos que não dá pra perceber",
             "en": "There are some things you just don't notice"
           },
           {
-            "t": 621.75,
+            "t": 621.45,
             "pt": "Que tem mó valor e você não vê",
             "en": "That are worth so much, but you don't see"
           },
           {
-            "t": 624.28,
-            "pt": "Uma pá de árvore na praça",
-            "en": "A whole lot of trees in the square"
+            "t": 623.98,
+            "pt": "Uma pá de árvore na praça, as crianças na rua",
+            "en": "A whole lot of trees in the square, the children in the street"
           },
           {
-            "t": 625.89,
-            "pt": "As criança na rua",
-            "en": "The children in the street"
+            "t": 626.85,
+            "pt": "O vento fresco na cara, as estrela, a lua",
+            "en": "The cool wind on face, the stars, the moon"
           },
           {
-            "t": 627.15,
-            "pt": "O vento fresco na cara",
-            "en": "The cool breeze on my face"
-          },
-          {
-            "t": 628.55,
-            "pt": "As estrela",
-            "en": "The stars"
-          },
-          {
-            "t": 629.34,
-            "pt": "A lua",
-            "en": "The moon"
-          },
-          {
-            "t": 630.34,
+            "t": 630.04,
             "pt": "Dez minutos atrás, foi como uma premonição",
             "en": "Ten minutes ago, it was like a premonition"
           },
           {
-            "t": 633.54,
+            "t": 633.24,
             "pt": "Dois moleques caminhando em minha direção",
             "en": "Two kids walking toward me"
           },
           {
-            "t": 636.38,
+            "t": 636.08,
             "pt": "Não vou correr, eu sei do que se trata",
             "en": "I'm not gonna run; I know what this is about"
           },
           {
-            "t": 639.44,
+            "t": 639.14,
             "pt": "Se é isso que eles querem",
             "en": "If that's what they want"
           },
           {
-            "t": 641.21,
+            "t": 640.91,
             "pt": "Então vem, me mata!",
             "en": "Then come on, kill me!"
           },
           {
-            "t": 642.07,
+            "t": 641.77,
             "pt": "Disse algum barato pra mim que eu não escutei",
             "en": "One of them said something to me, but I didn't hear it"
           },
           {
-            "t": 644.92,
+            "t": 644.62,
             "pt": "Eu conhecia aquela arma, é do Guina, eu sei!",
             "en": "I knew that gun; it's Guina's, I know!"
           },
           {
-            "t": 647.92,
+            "t": 647.62,
             "pt": "Uma 380 prateada, que eu mesmo dei",
             "en": "A silver .380, the one I gave him myself"
           },
           {
-            "t": 652.94,
+            "t": 652.64,
             "pt": "Um moleque novato com a cara assustada",
             "en": "A rookie kid with a frightened look on his face"
           },
           {
-            "t": 655.76,
+            "t": 655.46,
             "pt": "(\"Aí mano, o Guina mandou isso aqui pra você\")",
             "en": "(\"Hey, bro, Guina sent this for you\")"
           },
           {
-            "t": 656.37,
+            "t": 656.07,
             "pt": "Mas depois do quarto tiro eu não vi mais nada",
             "en": "But after the fourth shot, I didn't see anything else"
           },
           {
-            "t": 659.29,
+            "t": 658.99,
             "pt": "Sinto a roupa grudada no corpo",
             "en": "I feel my clothes sticking to my body"
           },
           {
-            "t": 661.58,
+            "t": 660.78,
             "pt": "Eu quero viver",
             "en": "I want to live"
           },
           {
-            "t": 663.02,
+            "t": 662.72,
             "pt": "Não posso estar morto!",
             "en": "I can't be dead!"
           },
           {
-            "t": 665.02,
+            "t": 664.72,
             "pt": "Mas se eu sair daqui eu vou mudar",
             "en": "But if I get out of here, I'll change"
           },
           {
-            "t": 668.48,
+            "t": 668.18,
             "pt": "Eu tô ouvindo alguém me chamar",
             "en": "I hear someone calling me"
           },
           {
-            "t": 670.08,
+            "t": 669.78,
             "pt": "",
             "en": ""
           }
         ],
-        "notas": []
+        "notas": [
+          {
+            "linha": 4,
+            "texto": "[According to Brown](https://www.youtube.com/watch?v=B-7OkZdTG9E), Guina is a fictional character inspired by parts of real cases. A few years after the album release, a supposed Guina became famous giving testimonies in evangelical churches, claiming to be the same person from the song and even having been a member of the Racionais MC's, [allegations that were denied by the group](https://portalrapmais.com/rapper-ice-blue-conta-quando-foi-cobrar-o-falso-guina-na-igreja/)."
+          },
+          {
+            "linha": 20,
+            "texto": "[Itaim Bibi](https://maps.app.goo.gl/Zsdh1woepshinkkx5) is a district in São Paulo, known for hosting financial centers, high-end shops and restaurants, and desirable residential areas."
+          },
+          {
+            "linha": 59,
+            "texto": "*\"A Bola da Vez\"* (Ball of the Moment) was an actual sports show on Brazilian television; its title is a common expression used to indicate that someone or something is in the spotlight — or, in this case, a target."
+          },
+          {
+            "linha": 66,
+            "texto": "[Robin Hood](https://en.wikipedia.org/wiki/Robin_Hood), the legendary heroic outlaw of English folklore who stole from the rich to give to the poor."
+          },
+          {
+            "linha": 195,
+            "texto": "*Latrocínio* is a legal term in Portuguese that specifically means robbery followed by murder."
+          }
+        ]
       }
     ],
     "rascunho": true,
