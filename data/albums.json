@@ -2988,7 +2988,52 @@
       }
     ],
     "rascunho": false,
-    "tituloLinha": "estreita"
+    "tituloLinha": "estreita",
+    "referencias": [
+      {
+        "titulo": "O Som do Vinil: Moraes Moreira, \"Acabou Chorare\" e os Novos Baianos",
+        "url": "https://www.youtube.com/watch?v=ksm3rrWWGag&t=9s",
+        "autoria": "Canal Brasil",
+        "ano": "2008",
+        "descricao": "Episode of a TV documentary series, presented by Charles Gavin."
+      },
+      {
+        "titulo": "Filhos de João: O Admirável Mundo Novo Baiano",
+        "url": "https://www.youtube.com/watch?v=oBTE5oHMDYg&ab_channel=CinegrafiaFilmes",
+        "autoria": "Henrique Dantas",
+        "ano": "2009",
+        "descricao": "Documentary film, directed by Henrique Dantas."
+      },
+      {
+        "titulo": "Tinindo Trincando: Novos Baianos e o Melhor da Música Brasileira",
+        "url": "https://rollingstone.com.br/artigo/tinindo-trincando-novos-baianos-e-o-melhor-da-musica-brasileira/",
+        "autoria": "Rollin Stone Brasil",
+        "ano": "2010",
+        "descricao": "Article by Cristiano Bastos."
+      },
+      {
+        "titulo": "Os Novos Baianos",
+        "url": "https://osnovosbaianos.wordpress.com/",
+        "autoria": "Luís Galvão",
+        "ano": "2012",
+        "descricao": "Blog on internet run by Luís Galvão."
+      },
+      {
+        "titulo": "Novos Baianos: A História do Grupo que Mudou a MPB",
+        "url": "https://drive.google.com/file/d/1kz4zC7zbs-j2f3L3noEcohO0QP_ZCg2U/view?usp=drive_link",
+        "autoria": "Luís Galvão",
+        "ano": "2014",
+        "descricao": "Biography by Luís Galvão, release by Lazuli."
+      },
+      {
+        "titulo": "Acabou Chorare - Novos Baianos",
+        "url": "https://open.spotify.com/episode/70yFH3Yz0cKnmAOooI1hpj?si=0b433e4f045f4823",
+        "autoria": "Discoteca Básica",
+        "ano": "2022",
+        "descricao": "Podcast episode, presented by Ricardo Alexandre."
+      }
+    ],
+    "publicadoEm": "2026-12-29T14:08:43.584Z"
   },
   {
     "id": "sobrevivendo-no-inferno",
