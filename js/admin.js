@@ -9,7 +9,7 @@ let termoBusca = "";
 let sujo = false;        // há alterações não gravadas no GitHub?
 let ctxFaixa = -1;       // faixa cujo vídeo está no painel
 let playerAdmin = null, playerPronto = false, ytPronto = false, videoPendente = null;
-let timerAdmin = null, ultimaTocandoKey = "", seguirVideoAdmin = false;
+let timerAdmin = null, ultimaTocandoKey = "", seguirVideoAdmin = true, ultimoTecladoTextoTs = 0;
 let alvoMidia = null;    // textarea aguardando inserção de imagem ilustrativa
 let letrasRecolhidas = new Set(); // índices das faixas com a letra recolhida
 
@@ -397,6 +397,11 @@ function carregarVideo(idBruto, indiceFaixa) {
         iniciarMonitorPlayerAdmin();
         msg("Vídeo carregado no painel. Toque a música e clique em marcar ou pressione M.");
       },
+      onStateChange: ev => {
+        if (window.YT && ev.data === YT.PlayerState.PLAYING) {
+          atualizarDestaqueAdmin(true);
+        }
+      },
       onError: ev => {
         msg(`O YouTube não conseguiu reproduzir este vídeo (erro ${ev.data}). Verifique o link ou se a incorporação está liberada.`, true);
       }
@@ -422,8 +427,16 @@ function pararMonitorPlayerAdmin() {
   limparDestaqueTocando();
 }
 
+// Verifica se o elemento está fora da área confortável visível da janela.
+function elementoForaDaTela(el) {
+  if (!el || el.offsetParent === null) return false;
+  const r = el.getBoundingClientRect();
+  return r.top < 96 || r.bottom > (window.innerHeight - 110);
+}
+
 // Acompanha o tempo do vídeo no painel do admin e destaca a linha correspondente da faixa carregada.
-function atualizarDestaqueAdmin() {
+// Quando o vídeo está tocando e o verso ativo está fora da área visível, rola automaticamente até ele.
+function atualizarDestaqueAdmin(forcarScroll = false) {
   if (!playerAdmin || !playerPronto || !playerAdmin.getCurrentTime) return;
   const box = $("player-admin-box");
   if (!box || box.hidden) return;
@@ -448,19 +461,35 @@ function atualizarDestaqueAdmin() {
 
   const ativa = (melhorIdx >= 0 && !ehLinhaPausa(f.linhas[melhorIdx])) ? melhorIdx : -1;
   const key = `${atual}:${ctxFaixa}:${ativa}`;
-  if (key === ultimaTocandoKey) return;
-  ultimaTocandoKey = key;
+  const mudouLinha = key !== ultimaTocandoKey;
 
-  document.querySelectorAll(".tempo-linha.tocando").forEach(el => el.classList.remove("tocando"));
+  if (mudouLinha) {
+    ultimaTocandoKey = key;
+    document.querySelectorAll(".tempo-linha.tocando").forEach(el => el.classList.remove("tocando"));
+  }
+
   if (ativa < 0) return;
 
   const row = document.querySelector(`.faixa-admin[data-f="${ctxFaixa}"] .tempo-linha[data-k="${ativa}"]`);
-  if (row) {
-    row.classList.add("tocando");
-    const editando = document.activeElement && document.activeElement.matches("input, textarea, select");
-    if (seguirVideoAdmin && !editando) {
-      row.scrollIntoView({ block: "center", behavior: "smooth" });
-    }
+  if (!row) return;
+  if (mudouLinha) row.classList.add("tocando");
+
+  const tocando = Boolean(playerAdmin.getPlayerState && playerAdmin.getPlayerState() === 1);
+  if (!seguirVideoAdmin || (!mudouLinha && !forcarScroll) || (!tocando && !forcarScroll)) return;
+
+  // Permite rolar mesmo com foco em inputs de tempo ou na área de versos; só pausa se estiver digitando ativamente em textos fora dos tempos
+  const foco = document.activeElement;
+  const digitandoOutroCampo = Boolean(
+    foco &&
+    foco.matches("input:not([data-t]), textarea:not([data-c='letra']), select")
+  );
+  const digitandoLetraAgora = Boolean(
+    foco && foco.matches("textarea[data-c='letra']") && (Date.now() - ultimoTecladoTextoTs < 1400)
+  );
+  if (digitandoOutroCampo || digitandoLetraAgora) return;
+
+  if (elementoForaDaTela(row)) {
+    row.scrollIntoView({ block: "center", behavior: "smooth" });
   }
 }
 
@@ -492,6 +521,7 @@ function atualizarPreviaFonte() {
     cartao.dataset.tema = claro ? "claro" : "escuro";
     cartao.style.setProperty("--bg", bg);
     cartao.style.setProperty("--acc", acc);
+    cartao.style.setProperty("--acc-texto", corTextoSobreDestaque(bg, acc));
   }
 
   const el = $("previa-fonte");
@@ -508,22 +538,56 @@ function atualizarPreviaFonte() {
   el.style.lineHeight = lh;
   el.style.color = acc;
 
-  ajustarTamanhoPreviaTitulo();
-  if (document.fonts && document.fonts.ready) {
-    document.fonts.ready.then(ajustarTamanhoPreviaTitulo);
+  // Atualiza barra do artista e origem (cidade, país — ano) na prévia
+  const artista = ($("a-artista").value || "").trim();
+  const boxArt = $("previa-artista");
+  if (boxArt) {
+    const spanArt = boxArt.querySelector(".artista-texto-real");
+    if (artista) {
+      if (spanArt) spanArt.textContent = artista;
+      boxArt.hidden = false;
+    } else {
+      if (spanArt) spanArt.textContent = "";
+      boxArt.hidden = true;
+    }
   }
+
+  const local = [($("a-cidade").value || "").trim(), ($("a-pais").value || "").trim()].filter(Boolean).join(", ");
+  const ano = ($("a-ano").value || "").trim();
+  const boxOrig = $("previa-origem");
+  if (boxOrig) {
+    boxOrig.hidden = !(local || ano);
+    $("previa-local").textContent = local;
+    $("previa-local").hidden = !local;
+    $("previa-ano").textContent = ano;
+    $("previa-ano").hidden = !ano;
+    $("previa-linha").hidden = !(local && ano);
+  }
+
+  const refinar = () => {
+    ajustarTamanhoPreviaTitulo();
+    if (boxArt && !boxArt.hidden) aplicarFaixaVazada(boxArt);
+  };
+  requestAnimationFrame(refinar);
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(refinar);
+  }
+  setTimeout(refinar, 300);
 }
 
-// Simula o ajuste de fonte e quebra em até 2 linhas do site público dentro do cartão de pré-visualização.
+// Replica exatamente o cálculo da página pública (album.html): maior tamanho em até 2 linhas proporcional à altura da capa.
 function ajustarTamanhoPreviaTitulo() {
   const el = $("previa-fonte");
   if (!el || !el.parentElement) return;
   const largura = el.parentElement.clientWidth;
   if (!largura) return;
 
-  const maxFont = Math.min(82, Math.max(42, Math.round(largura * 0.145)));
-  const minFont = 20;
-  const maxAltura = 152;
+  const capa = $("previa-capa-palco");
+  const alturaCapa = capa ? capa.getBoundingClientRect().height : 280;
+  const isMobile = window.innerWidth <= 760;
+  const maxFont = isMobile ? 64 : 136;
+  const minFont = 22;
+  const maxAltura = isMobile ? 150 : Math.max(150, Math.min(230, alturaCapa * 0.66));
 
   el.style.overflowWrap = "normal";
   el.style.wordBreak = "normal";
@@ -666,6 +730,8 @@ function abrirAlbum(indice) {
   ctxFaixa = -1;
   limparDestaqueTocando();
   letrasRecolhidas.clear();
+  const alvo = albuns[indice];
+  ((alvo && alvo.faixas) || []).forEach((_, idx) => letrasRecolhidas.add(idx));
   $("vista-lista").hidden = true;
   $("vista-editor").hidden = false;
   carregarForm();
@@ -705,6 +771,7 @@ function carregarForm() {
   atualizarPrevia(a.capa);
   atualizarPreviaFonte();
   renderFicha();
+  renderReferencias();
   renderFaixas();
 }
 
@@ -715,7 +782,7 @@ function novoAlbum() {
     capa: "", corFundo: "#0b0b0b", corComplementar: "#ffffff", fonteTitulo: "Outfit",
     tituloLinha: "normal",
     rascunho: true,
-    intro: "", ficha: [], faixas: []
+    intro: "", ficha: [], referencias: [], faixas: []
   });
   marcarSujo();
   abrirAlbum(albuns.length - 1);
@@ -736,6 +803,9 @@ function ligarCampos() {
       if (!a) return;
       a[campo] = $(elId).value;
       if (campo === "capa") atualizarPrevia(a.capa);
+      if (campo === "artista" || campo === "cidade" || campo === "pais" || campo === "ano") {
+        atualizarPreviaFonte();
+      }
       marcarSujo();
     });
   });
@@ -1002,6 +1072,68 @@ $("ficha").addEventListener("click", e => {
   alb().ficha.splice(i, 1);
   marcarSujo();
   renderFicha();
+});
+
+/* ---------- referências bibliográficas ---------- */
+function renderReferencias() {
+  const c = $("referencias");
+  const a = alb();
+  if (!c || !a) return;
+  c.innerHTML = "";
+  const lista = a.referencias || [];
+  if (!lista.length) {
+    c.innerHTML = '<p class="ajuda">Nenhuma referência cadastrada.</p>';
+    return;
+  }
+  lista.forEach((r, i) => {
+    const d = document.createElement("div");
+    d.className = "ref-admin";
+    d.dataset.r = i;
+    d.innerHTML = `
+      <div class="ref-admin-topo">
+        <strong>#${i + 1}</strong>
+        <button type="button" class="btn-fantasma btn-mini" data-acao="remover-ref">Remover</button>
+      </div>
+      <div class="ref-admin-grid">
+        <label>Título da referência<input data-ref="titulo" value="${esc(r.titulo || "")}" placeholder="Ex.: Entrevista com Mano Brown"></label>
+        <label>Link<input data-ref="url" value="${esc(r.url || "")}" placeholder="https://..."></label>
+        <label>Autoria<input data-ref="autoria" value="${esc(r.autoria || "")}" placeholder="Ex.: Revista Caros Amigos"></label>
+        <label>Ano<input data-ref="ano" value="${esc(r.ano || "")}" placeholder="1998"></label>
+      </div>
+      <label>Descrição do conteúdo utilizado
+        <textarea data-ref="descricao" class="textarea-editorial" rows="2" placeholder="O que foi usado desta referência…">${esc(r.descricao || "")}</textarea>
+      </label>`;
+    c.appendChild(d);
+  });
+}
+
+$("add-referencia").addEventListener("click", () => {
+  const a = alb();
+  if (!a) return;
+  a.referencias = a.referencias || [];
+  a.referencias.push({ titulo: "", url: "", autoria: "", ano: "", descricao: "" });
+  marcarSujo();
+  renderReferencias();
+});
+
+$("referencias").addEventListener("input", e => {
+  const d = e.target.closest(".ref-admin");
+  if (!d || !e.target.dataset.ref) return;
+  const a = alb();
+  if (!a || !a.referencias) return;
+  const r = a.referencias[parseInt(d.dataset.r, 10)];
+  if (!r) return;
+  r[e.target.dataset.ref] = e.target.value;
+  marcarSujo();
+});
+
+$("referencias").addEventListener("click", e => {
+  const btn = e.target.closest("button[data-acao='remover-ref']");
+  if (!btn) return;
+  const i = parseInt(btn.closest(".ref-admin").dataset.r, 10);
+  alb().referencias.splice(i, 1);
+  marcarSujo();
+  renderReferencias();
 });
 
 /* ---------- faixas ---------- */
@@ -1306,7 +1438,9 @@ $("faixas").addEventListener("input", e => {
   const f = a.faixas[i];
   const c = el.dataset.c;
 
-  if (c === "notas") {
+  if (c === "letra") {
+    ultimoTecladoTextoTs = Date.now();
+  } else if (c === "notas") {
     f.notas = parseNotas(el.value);
     atualizarIndicadoresNotas(d, f);
     marcarSujo();
@@ -1454,7 +1588,7 @@ $("faixas").addEventListener("click", e => {
     const t = f.linhas[k].t;
     if (t != null && playerAdmin && playerPronto && playerAdmin.seekTo) {
       playerAdmin.seekTo(t, true);
-      setTimeout(atualizarDestaqueAdmin, 60);
+      setTimeout(() => atualizarDestaqueAdmin(true), 60);
     }
   } else if (acao === "ir-texto") {
     const k = parseInt(btn.closest(".tempo-linha").dataset.k, 10);
@@ -1617,8 +1751,12 @@ async function gravarNoGitHub(modo) {
     atualizarCabecalhoEditor();
   } else if (a && modo === "publicar") {
     a.rascunho = false;
+    if (!a.publicadoEm) a.publicadoEm = new Date().toISOString();
     atualizarCabecalhoEditor();
   }
+  albuns.forEach(item => {
+    if (!item.rascunho && !item.publicadoEm) item.publicadoEm = new Date().toISOString();
+  });
 
   const erros = validar();
   if (erros.length) { msg(erros[0], true); alert(erros.join("\n")); return; }
@@ -1670,7 +1808,11 @@ $("salvar-rascunho").addEventListener("click", () => gravarNoGitHub("rascunho"))
 $("publicar").addEventListener("click", () => gravarNoGitHub(alb() ? "publicar" : "geral"));
 
 window.addEventListener("resize", () => {
-  if (atual >= 0) ajustarTamanhoPreviaTitulo();
+  if (atual >= 0) {
+    ajustarTamanhoPreviaTitulo();
+    const boxArt = $("previa-artista");
+    if (boxArt && !boxArt.hidden) aplicarFaixaVazada(boxArt);
+  }
 });
 
 /* ---------- início ---------- */

@@ -417,6 +417,104 @@ main{
   font-weight:700;
 }
 
+/* barra discreta de pesquisa e ordenação na página inicial */
+.home-controles{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  flex-wrap:wrap;
+  margin:0 0 22px;
+  padding:8px 12px;
+  border-radius:16px;
+  background:rgba(255,255,255,.035);
+  border:1px solid rgba(255,255,255,.09);
+}
+.home-busca-wrap{
+  position:relative;
+  flex:1;
+  min-width:200px;
+  max-width:340px;
+  display:flex;
+  align-items:center;
+}
+.home-busca-ico{
+  position:absolute;
+  left:12px;
+  width:14px;
+  height:14px;
+  color:var(--texto-fraco);
+  pointer-events:none;
+}
+.home-busca{
+  width:100%;
+  font:inherit;
+  font-size:13px;
+  color:var(--texto);
+  background:rgba(255,255,255,.04);
+  border:1px solid rgba(255,255,255,.10);
+  border-radius:999px;
+  padding:7px 14px 7px 34px;
+  outline:none;
+  transition:border-color .2s ease,background .2s ease;
+}
+.home-busca::placeholder{color:var(--texto-fraco)}
+.home-busca:focus{
+  border-color:rgba(255,255,255,.28);
+  background:rgba(255,255,255,.07);
+}
+.home-ordem-wrap{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  flex-wrap:wrap;
+}
+.home-ordem-rot{
+  font-family:"Outfit",system-ui,sans-serif;
+  font-size:11px;
+  font-weight:700;
+  text-transform:uppercase;
+  letter-spacing:.08em;
+  color:var(--texto-fraco);
+}
+.home-select{
+  font:inherit;
+  font-size:12.5px;
+  color:var(--texto);
+  background:rgba(255,255,255,.05);
+  border:1px solid rgba(255,255,255,.12);
+  border-radius:999px;
+  padding:6px 12px;
+  outline:none;
+  cursor:pointer;
+  transition:border-color .2s ease,background .2s ease;
+}
+.home-select:hover,.home-select:focus{
+  border-color:rgba(255,255,255,.28);
+  background:rgba(255,255,255,.08);
+}
+.home-select option{background:#141414;color:#fff}
+.btn-ordem-dir{
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  font:inherit;
+  font-size:12px;
+  font-weight:600;
+  color:var(--texto-suave);
+  background:rgba(255,255,255,.05);
+  border:1px solid rgba(255,255,255,.12);
+  border-radius:999px;
+  padding:6px 11px;
+  cursor:pointer;
+  transition:border-color .2s ease,background .2s ease,color .2s ease;
+}
+.btn-ordem-dir:hover{
+  border-color:rgba(255,255,255,.28);
+  background:rgba(255,255,255,.1);
+  color:var(--texto);
+}
+
 .grade{
   display:grid;
   grid-template-columns:repeat(3,minmax(0,1fr));
@@ -526,6 +624,7 @@ main{
   gap:14px;
 }
 .artista-faixa{
+  position:relative;
   background:var(--acc);
   color:var(--acc-texto);
   font-family:"Outfit",system-ui,sans-serif;
@@ -536,6 +635,30 @@ main{
   padding:9px 16px;
   border-radius:8px;
   line-height:1.15;
+  overflow:hidden;
+}
+.artista-faixa .artista-texto-real{
+  position:relative;
+  z-index:1;
+  display:block;
+}
+.artista-faixa .artista-svg{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  display:block;
+  pointer-events:none;
+}
+.artista-faixa.vazada{
+  background:transparent;
+}
+.artista-faixa.vazada .artista-texto-real{
+  color:transparent;
+}
+.artista-faixa.vazada .artista-texto-real::selection{
+  background:rgba(255,255,255,.28);
+  color:transparent;
 }
 .album-origem{
   display:flex;
@@ -636,6 +759,109 @@ main{
   color:var(--texto-suave);
   font-size:13px;
   text-align:right;
+}
+
+/* bloco expandível de referências bibliográficas */
+.bloco-refs{
+  padding:0;
+  overflow:hidden;
+}
+.refs-toggle{
+  width:100%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:14px;
+  padding:22px 28px;
+  background:transparent;
+  border:0;
+  color:inherit;
+  font:inherit;
+  cursor:pointer;
+  text-align:left;
+  transition:background .2s ease;
+}
+.refs-toggle:hover{background:var(--hover-suave)}
+.refs-titulo-grupo{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+}
+.refs-toggle h2{margin:0}
+.refs-cont{
+  font-family:"Outfit",system-ui,sans-serif;
+  font-size:11.5px;
+  font-weight:700;
+  color:var(--texto-suave);
+  background:var(--btn-fantasma-bg);
+  border:1px solid var(--btn-fantasma-borda);
+  border-radius:999px;
+  padding:2px 9px;
+}
+.refs-seta{
+  width:20px;
+  height:20px;
+  color:var(--acc);
+  flex-shrink:0;
+  transition:transform .3s cubic-bezier(.22,1,.36,1);
+}
+.bloco-refs.aberto .refs-seta{
+  transform:rotate(180deg);
+}
+.refs-painel{
+  display:grid;
+  grid-template-rows:0fr;
+  transition:grid-template-rows .35s cubic-bezier(.22,1,.36,1);
+}
+.bloco-refs.aberto .refs-painel{
+  grid-template-rows:1fr;
+}
+.refs-painel-inner{
+  min-height:0;
+  overflow:hidden;
+}
+.refs-lista{
+  list-style:none;
+  margin:0;
+  padding:4px 28px 26px;
+  border-top:1px solid var(--linha-sutil);
+  display:flex;
+  flex-direction:column;
+  gap:16px;
+}
+.ref-item{
+  display:grid;
+  grid-template-columns:28px minmax(0,1fr);
+  gap:10px;
+  align-items:baseline;
+  padding-top:14px;
+  border-top:1px solid var(--linha-sutil);
+}
+.ref-item:first-child{border-top:0}
+.ref-num{
+  font-family:"Outfit",system-ui,sans-serif;
+  font-size:13.5px;
+  font-weight:700;
+  color:var(--acc);
+  font-variant-numeric:tabular-nums;
+}
+.ref-cabeca{
+  font-size:14.5px;
+  line-height:1.55;
+  color:var(--texto);
+}
+.ref-titulo{
+  font-weight:600;
+}
+.ref-meta{
+  color:var(--texto-suave);
+  font-weight:400;
+}
+.ref-desc{
+  margin:5px 0 0;
+  font-size:13.5px;
+  line-height:1.65;
+  color:var(--texto-suave);
 }
 
 /* =========================================================
@@ -1217,11 +1443,11 @@ body.pagina-faixa main{
   margin:14px 0;
 }
 
-/* pré-visualização unificada: título do álbum à esquerda + capa quadrada à direita */
+/* pré-visualização fiel ao cabeçalho da página pública do álbum */
 .previa-titulo-cartao{
   margin:4px 0 18px;
-  padding:16px 20px 18px;
-  border-radius:16px;
+  padding:16px 20px 20px;
+  border-radius:18px;
   background:var(--bg);
   border:1px solid var(--glass-borda);
   transition:background-color .35s ease,border-color .35s ease;
@@ -1236,11 +1462,27 @@ body.pagina-faixa main{
   color:var(--texto-suave);
   margin-bottom:12px;
 }
+.previa-album-glass{
+  padding:24px 26px;
+  border-radius:20px;
+}
 .previa-album-grid{
   display:grid;
-  grid-template-columns:minmax(0,1fr) 148px;
-  gap:24px;
-  align-items:end;
+  grid-template-columns:minmax(0,1fr) minmax(220px,280px);
+  gap:28px;
+  align-items:stretch;
+}
+.previa-info-col{
+  display:flex;
+  flex-direction:column;
+  justify-content:flex-end;
+  min-width:0;
+  gap:20px;
+}
+.previa-rodape-info{
+  display:flex;
+  flex-direction:column;
+  gap:12px;
 }
 .previa-titulo-palco{
   width:100%;
@@ -1253,9 +1495,9 @@ body.pagina-faixa main{
   color:var(--acc);
 }
 .previa-capa-palco{
-  width:148px;
+  width:100%;
   aspect-ratio:1;
-  border-radius:14px;
+  border-radius:16px;
   overflow:hidden;
   background:var(--capa-bg);
   border:1px solid var(--glass-borda);
@@ -1496,6 +1738,32 @@ body.pagina-faixa main{
 .badge-nota-vazio{display:none}
 
 .ficha-linha{display:grid;grid-template-columns:1fr 1fr 1.4fr auto;gap:8px;align-items:end;margin-bottom:10px}
+.ref-admin{
+  padding:14px 16px;
+  border-radius:16px;
+  background:rgba(255,255,255,.04);
+  border:1px solid rgba(255,255,255,.1);
+  margin-bottom:12px;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+.ref-admin-topo{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+}
+.ref-admin-topo strong{
+  font-family:"Outfit",system-ui,sans-serif;
+  font-size:13px;
+  color:var(--acc);
+}
+.ref-admin-grid{
+  display:grid;
+  grid-template-columns:1.5fr 1.4fr 1.1fr 90px;
+  gap:10px;
+}
 .barra{position:sticky;bottom:16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 18px;z-index:4}
 .barra #status{flex:1;font-size:13.5px;color:var(--texto-suave);min-width:200px}
 
@@ -1622,8 +1890,14 @@ body.pagina-faixa main{
   .player-admin{width:240px}
   .ficha-linha{grid-template-columns:1fr}
   .grid-album-meta{grid-template-columns:1fr}
-  .previa-album-grid{grid-template-columns:1fr;gap:14px}
-  .previa-capa-palco{width:116px}
+  .previa-album-glass{padding:18px 16px}
+  .previa-album-grid{grid-template-columns:1fr;gap:18px}
+  .previa-capa-palco{order:-1;max-width:220px;margin:0 auto}
+  .ref-admin-grid{grid-template-columns:1fr}
+  .home-controles{padding:10px}
+  .home-busca-wrap{max-width:none;width:100%}
+  .refs-toggle{padding:18px 20px}
+  .refs-lista{padding:4px 20px 22px}
   .tempo-linha{grid-template-columns:26px minmax(0,1fr) auto;row-gap:6px}
   .tempo-linha input{grid-column:1 / span 2}
 }

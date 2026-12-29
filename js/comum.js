@@ -120,6 +120,132 @@ function urlImagemValida(url) {
   return /^(https?:\/\/|\/?imagens\/)[^\s"'<>]+$/i.test(u);
 }
 
+// Aceita links externos http(s) para referências bibliográficas.
+function urlLinkValida(url) {
+  const u = String(url || "").trim();
+  return /^https?:\/\/[^\s"'<>]+$/i.test(u);
+}
+
+// Recorta o nome do artista na barra colorida usando SVG <mask>, deixando o fundo real aparecer através das letras.
+let _contadorMaskArtista = 0;
+function aplicarFaixaVazada(el) {
+  if (!el) return;
+  const span = el.querySelector(".artista-texto-real");
+  if (!span) return;
+  const textoBruto = (span.textContent || "").trim();
+  if (!textoBruto) {
+    el.classList.remove("vazada");
+    const antigo = el.querySelector(".artista-svg");
+    if (antigo) antigo.remove();
+    return;
+  }
+
+  const boxRect = el.getBoundingClientRect();
+  const w = Math.ceil(boxRect.width);
+  const h = Math.ceil(boxRect.height);
+  if (!w || !h) return;
+
+  const cs = getComputedStyle(el);
+  const fontSize = parseFloat(cs.fontSize) || 22;
+  const padLeft = parseFloat(cs.paddingLeft) || 16;
+  const padTop = parseFloat(cs.paddingTop) || 9;
+  const lineH = parseFloat(cs.lineHeight) || (fontSize * 1.15);
+  const radius = parseFloat(cs.borderTopLeftRadius) || 8;
+  const letterSpacing = cs.letterSpacing && cs.letterSpacing !== "normal" ? cs.letterSpacing : "0.05em";
+
+  // Detecta exatamente as linhas visuais do texto (suporta 1 ou mais linhas no mobile)
+  const linhas = [];
+  const textNode = span.firstChild;
+  if (textNode && textNode.nodeType === 3) {
+    const palavras = textoBruto.split(/(\s+)/);
+    const range = document.createRange();
+    let offset = 0;
+    let linhaAtual = null;
+
+    for (const parte of palavras) {
+      const len = parte.length;
+      if (!len) continue;
+      if (!parte.trim()) {
+        if (linhaAtual) linhaAtual.texto += parte;
+        offset += len;
+        continue;
+      }
+      const start = Math.min(offset, textNode.length);
+      const end = Math.min(offset + len, textNode.length);
+      range.setStart(textNode, start);
+      range.setEnd(textNode, end);
+      const rects = range.getClientRects();
+      const r = rects.length ? rects[0] : range.getBoundingClientRect();
+
+      if (!linhaAtual || Math.abs(r.top - linhaAtual.top) > fontSize * 0.45) {
+        linhaAtual = {
+          texto: parte,
+          top: r.top,
+          bottom: r.bottom,
+          left: r.left,
+          height: r.height || lineH
+        };
+        linhas.push(linhaAtual);
+      } else {
+        linhaAtual.texto += parte;
+        linhaAtual.bottom = Math.max(linhaAtual.bottom, r.bottom);
+        linhaAtual.height = Math.max(linhaAtual.height, r.height || lineH);
+      }
+      offset += len;
+    }
+  }
+
+  if (!linhas.length) {
+    linhas.push({
+      texto: textoBruto,
+      top: boxRect.top + padTop,
+      left: boxRect.left + padLeft,
+      height: h - padTop * 2
+    });
+  }
+
+  if (!el.dataset.maskId) {
+    _contadorMaskArtista++;
+    el.dataset.maskId = "mask-artista-" + _contadorMaskArtista;
+  }
+  const maskId = el.dataset.maskId;
+  const ns = "http://www.w3.org/2000/svg";
+
+  let svg = el.querySelector(".artista-svg");
+  if (!svg) {
+    svg = document.createElementNS(ns, "svg");
+    svg.setAttribute("class", "artista-svg");
+    svg.setAttribute("aria-hidden", "true");
+    el.prepend(svg);
+  }
+  svg.setAttribute("viewBox", `0 0 ${w} ${h}`);
+  svg.setAttribute("width", String(w));
+  svg.setAttribute("height", String(h));
+
+  const linhasSvg = linhas.map((ln, idx) => {
+    const txtUpper = ln.texto.trim().toUpperCase();
+    const x = padLeft;
+    const y = linhas.length === 1
+      ? (h / 2) + (fontSize * 0.03)
+      : (ln.top - boxRect.top) + (ln.height / 2) + (fontSize * 0.03);
+    return `<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" fill="#000000" ` +
+      `font-family="Outfit, system-ui, sans-serif" font-weight="800" ` +
+      `font-size="${fontSize.toFixed(2)}" letter-spacing="${esc(letterSpacing)}" ` +
+      `dominant-baseline="central" text-rendering="geometricPrecision">${esc(txtUpper)}</text>`;
+  }).join("");
+
+  svg.innerHTML =
+    `<defs>` +
+      `<mask id="${maskId}" maskUnits="userSpaceOnUse" x="0" y="0" width="${w}" height="${h}">` +
+        `<rect x="0" y="0" width="${w}" height="${h}" fill="#ffffff"/>` +
+        linhasSvg +
+      `</mask>` +
+    `</defs>` +
+    `<rect x="0" y="0" width="${w}" height="${h}" rx="${radius}" ry="${radius}" fill="var(--acc)" mask="url(#${maskId})"/>`;
+
+  el.classList.add("vazada");
+}
+
 // Atributo de segurança/compatibilidade para imagens externas (evita bloqueio por Referer)
 function attrsImagem(url, lazy = true) {
   const externa = /^https?:\/\//i.test(String(url || "").trim());

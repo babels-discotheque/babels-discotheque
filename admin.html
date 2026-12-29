@@ -114,13 +114,25 @@
 
       <div class="previa-titulo-cartao" id="previa-titulo-cartao">
         <span class="previa-titulo-rot">Pré-visualização</span>
-        <div class="previa-album-grid">
-          <div class="previa-titulo-palco">
-            <div id="previa-fonte" class="previa-titulo-texto">Babel's Discotheque</div>
-          </div>
-          <div class="previa-capa-palco" id="previa-capa-palco">
-            <img id="previa-capa" alt="" referrerpolicy="no-referrer" hidden>
-            <span class="previa-capa-vazio" id="previa-capa-vazio">Sem capa</span>
+        <div class="previa-album-glass glass">
+          <div class="previa-album-grid">
+            <div class="previa-info-col">
+              <div class="previa-titulo-palco">
+                <div id="previa-fonte" class="previa-titulo-texto">Babel's Discotheque</div>
+              </div>
+              <div class="previa-rodape-info">
+                <div class="artista-faixa" id="previa-artista" hidden><span class="artista-texto-real"></span></div>
+                <div class="album-origem" id="previa-origem" hidden>
+                  <span class="origem-local" id="previa-local"></span>
+                  <span class="origem-linha" id="previa-linha" aria-hidden="true"></span>
+                  <span class="origem-ano" id="previa-ano"></span>
+                </div>
+              </div>
+            </div>
+            <div class="previa-capa-palco" id="previa-capa-palco">
+              <img id="previa-capa" alt="" referrerpolicy="no-referrer" hidden>
+              <span class="previa-capa-vazio" id="previa-capa-vazio">Sem capa</span>
+            </div>
           </div>
         </div>
       </div>
@@ -155,6 +167,17 @@
         Você pode digitar qualquer grupo ou função, mesmo que não esteja na lista. A gravadora aparece automaticamente nesta seção.
       </p>
       <div id="ficha"></div>
+    </section>
+
+    <section class="glass bloco">
+      <div class="cabeca">
+        <h2>Referências</h2>
+        <button type="button" class="btn-fantasma" id="add-referencia">Adicionar referência</button>
+      </div>
+      <p class="ajuda" style="margin-bottom:14px">
+        Bibliografia utilizada na tradução e no texto introdutório. Aparece em um bloco expandível ao fim da página do álbum.
+      </p>
+      <div id="referencias"></div>
     </section>
 
     <section class="glass bloco">
@@ -196,7 +219,7 @@
   <div class="player-admin-topo">
     <span id="player-admin-titulo">Player</span>
     <div class="player-admin-acoes">
-      <button type="button" class="player-admin-seguir" id="btn-seguir-video" title="Rolar automaticamente até o trecho que está tocando">Seguir</button>
+      <button type="button" class="player-admin-seguir ativo" id="btn-seguir-video" title="Rolar automaticamente até o trecho que está tocando">Seguir</button>
       <button type="button" class="player-admin-fechar" id="fechar-player-admin" title="Fechar player">×</button>
     </div>
   </div>

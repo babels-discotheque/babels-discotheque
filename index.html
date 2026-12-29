@@ -17,6 +17,29 @@
     <p>The <strong>Babel’s Discotheque</strong> is a sound propulsion project aimed at breaking down geographical and linguistic barriers. Our mission is to make exceptional non-English music accessible and popular.</p>
   </section>
 
+  <div id="home-controles" class="home-controles" hidden>
+    <div class="home-busca-wrap">
+      <svg class="home-busca-ico" viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/>
+        <line x1="16.5" y1="16.5" x2="21" y2="21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+      <input type="search" id="home-busca" class="home-busca" placeholder="Search albums or artists..." aria-label="Search albums or artists">
+    </div>
+    <div class="home-ordem-wrap">
+      <label class="home-ordem-rot" for="home-ordem">Sort</label>
+      <select id="home-ordem" class="home-select" aria-label="Sort albums by">
+        <option value="published">Date published</option>
+        <option value="album">Album</option>
+        <option value="artist">Artist</option>
+        <option value="year">Release year</option>
+      </select>
+      <button type="button" id="home-dir" class="btn-ordem-dir" aria-label="Toggle sort order" title="Descending order (click to invert)">
+        <span id="home-dir-seta" aria-hidden="true">↓</span>
+        <span id="home-dir-texto">Desc</span>
+      </button>
+    </div>
+  </div>
+
   <div id="grade" class="grade"></div>
   <p id="vazio" class="vazio" hidden>No albums added yet.</p>
 
@@ -39,23 +62,122 @@
 <script>
   carregarFontes();
 
-  (async () => {
-    const albuns = await carregarAlbuns();
+  (() => {
+    let listaBase = [];
+    let termo = "";
+    let criterio = "published";
+    let direcao = "desc"; // "asc" | "desc"
+
     const grade = document.getElementById("grade");
-    if (!albuns.length) {
-      document.getElementById("vazio").hidden = false;
-      return;
+    const vazio = document.getElementById("vazio");
+    const controles = document.getElementById("home-controles");
+    const inputBusca = document.getElementById("home-busca");
+    const selectOrdem = document.getElementById("home-ordem");
+    const btnDir = document.getElementById("home-dir");
+    const dirSeta = document.getElementById("home-dir-seta");
+    const dirTexto = document.getElementById("home-dir-texto");
+
+    function norm(s) {
+      return String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
     }
-    albuns.forEach(a => {
-      const el = document.createElement("a");
-      el.href = "album.html?id=" + encodeURIComponent(a.id);
-      el.className = "card-album glass";
-      el.innerHTML = `
-        <div class="capa">${a.capa ? `<img src="${esc(a.capa)}" alt="Cover of ${esc(a.titulo)}">` : ""}</div>
-        <h2>${esc(a.titulo)}</h2>
-        <p>${esc(a.artista || "")}${a.ano ? " · " + esc(a.ano) : ""}</p>`;
-      grade.appendChild(el);
+
+    function anoNumerico(a) {
+      const m = String(a.ano || "").match(/\d{4}/);
+      return m ? parseInt(m[0], 10) : 0;
+    }
+
+    function timestampPublicacao(item) {
+      const ts = item.a.publicadoEm ? Date.parse(item.a.publicadoEm) : NaN;
+      if (!isNaN(ts)) return ts;
+      // Fallback para álbuns publicados antes do campo publicadoEm: respeita ordem original de cadastro
+      return item.idx;
+    }
+
+    function atualizarBotaoDir() {
+      const asc = direcao === "asc";
+      dirSeta.textContent = asc ? "↑" : "↓";
+      dirTexto.textContent = asc ? "Asc" : "Desc";
+      btnDir.title = asc ? "Ascending order (click to invert)" : "Descending order (click to invert)";
+    }
+
+    function renderizar() {
+      grade.innerHTML = "";
+      if (!listaBase.length) {
+        vazio.textContent = "No albums added yet.";
+        vazio.hidden = false;
+        return;
+      }
+
+      const q = norm(termo.trim());
+      let filtrados = listaBase.filter(({ a }) => {
+        if (!q) return true;
+        return norm(`${a.titulo || ""} ${a.artista || ""} ${a.ano || ""}`).includes(q);
+      });
+
+      const mult = direcao === "asc" ? 1 : -1;
+      filtrados.sort((x, y) => {
+        let cmp = 0;
+        if (criterio === "album") {
+          cmp = String(x.a.titulo || "").localeCompare(String(y.a.titulo || ""), "en", { sensitivity: "base" });
+        } else if (criterio === "artist") {
+          cmp = String(x.a.artista || "").localeCompare(String(y.a.artista || ""), "en", { sensitivity: "base" });
+          if (cmp === 0) cmp = String(x.a.titulo || "").localeCompare(String(y.a.titulo || ""), "en", { sensitivity: "base" });
+        } else if (criterio === "year") {
+          cmp = anoNumerico(x.a) - anoNumerico(y.a);
+          if (cmp === 0) cmp = String(x.a.titulo || "").localeCompare(String(y.a.titulo || ""), "en", { sensitivity: "base" });
+        } else {
+          cmp = timestampPublicacao(x) - timestampPublicacao(y);
+        }
+        return cmp * mult;
+      });
+
+      if (!filtrados.length) {
+        vazio.textContent = "No albums match your search.";
+        vazio.hidden = false;
+        return;
+      }
+
+      vazio.hidden = true;
+      filtrados.forEach(({ a }) => {
+        const el = document.createElement("a");
+        el.href = "album.html?id=" + encodeURIComponent(a.id);
+        el.className = "card-album glass";
+        el.innerHTML = `
+          <div class="capa">${a.capa ? `<img src="${esc(a.capa)}" alt="Cover of ${esc(a.titulo)}" referrerpolicy="no-referrer">` : ""}</div>
+          <h2>${esc(a.titulo)}</h2>
+          <p>${esc(a.artista || "")}${a.ano ? " · " + esc(a.ano) : ""}</p>`;
+        grade.appendChild(el);
+      });
+    }
+
+    inputBusca.addEventListener("input", () => {
+      termo = inputBusca.value;
+      renderizar();
     });
+
+    selectOrdem.addEventListener("change", () => {
+      criterio = selectOrdem.value;
+      // Padrão intuitivo ao trocar critério (A-Z para texto, mais recente primeiro para datas), livremente invertível na seta
+      direcao = (criterio === "album" || criterio === "artist") ? "asc" : "desc";
+      atualizarBotaoDir();
+      renderizar();
+    });
+
+    btnDir.addEventListener("click", () => {
+      direcao = direcao === "asc" ? "desc" : "asc";
+      atualizarBotaoDir();
+      renderizar();
+    });
+
+    (async () => {
+      const albuns = await carregarAlbuns();
+      listaBase = albuns.map((a, idx) => ({ a, idx }));
+      if (listaBase.length) {
+        controles.hidden = false;
+      }
+      atualizarBotaoDir();
+      renderizar();
+    })();
   })();
 
   // E-mail só aparece quando o visitante clica no botão

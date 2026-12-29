@@ -131,10 +131,9 @@
     // Faixas: prontas desde que tenham vídeo no YouTube (inclusive faixas instrumentais sem letra)
     const faixas = (a.faixas || []).map((f, i) => {
       const pronta = Boolean(f && f.youtubeId);
-      const instrumental = pronta && !(f.linhas && f.linhas.some(l => !ehLinhaPausa(l)));
       const href = pronta ? `faixa.html?album=${encodeURIComponent(a.id)}&faixa=${i}${sufixoPreview}` : "#";
       return `<a class="faixa ${pronta ? "" : "fora"}" href="${href}">
-                <span class="faixa-nome">${i + 1}. ${esc(f.titulo)}${instrumental ? '<em class="faixa-tag">Instrumental</em>' : ""}</span>
+                <span class="faixa-nome">${i + 1}. ${esc(f.titulo)}</span>
                 <small>${esc(f.duracao || "")}</small>
               </a>`;
     }).join("");
@@ -168,6 +167,29 @@
         </div>
       </div>` : "";
 
+    // Referências bibliográficas
+    const refsValidas = (a.referencias || []).filter(r => r && (r.titulo || r.autoria || r.descricao));
+    const refsHtml = refsValidas.map((r, idx) => {
+      const tituloTxt = esc(r.titulo || "Untitled reference");
+      const tituloEl = urlLinkValida(r.url)
+        ? `<a href="${esc(r.url.trim())}" target="_blank" rel="noopener" class="ref-titulo">${tituloTxt}</a>`
+        : `<span class="ref-titulo">${tituloTxt}</span>`;
+      const autoria = (r.autoria || "").trim();
+      const ano = (r.ano || "").trim();
+      const parteMeta = [autoria, ano ? `(${ano})` : ""].filter(Boolean).join(" ");
+      const metaEl = parteMeta ? `<span class="ref-meta"> — ${esc(parteMeta)}</span>` : "";
+      const desc = (r.descricao || "").trim();
+      const descEl = desc ? `<p class="ref-desc">${renderInline(desc)}</p>` : "";
+      return `
+        <li class="ref-item">
+          <span class="ref-num">${idx + 1}.</span>
+          <div class="ref-corpo">
+            <div class="ref-cabeca">${tituloEl}${metaEl}</div>
+            ${descEl}
+          </div>
+        </li>`;
+    }).join("");
+
     main.innerHTML = `
       <section class="album glass">
         <div class="album-topo">
@@ -176,7 +198,7 @@
               <h1 id="titulo-album" class="album-titulo">${esc(a.titulo)}</h1>
             </div>
             <div class="album-rodape-info">
-              ${a.artista ? `<div class="artista-faixa">${esc(a.artista)}</div>` : ""}
+              ${a.artista ? `<div class="artista-faixa" id="artista-faixa"><span class="artista-texto-real">${esc(a.artista)}</span></div>` : ""}
               ${(local || a.ano) ? `
                 <div class="album-origem">
                   ${local ? `<span class="origem-local">${esc(local)}</span>` : ""}
@@ -207,6 +229,24 @@
         <h2>Credits</h2>
         ${ficha}
         ${blocoGravadora}
+      </section>` : ""}
+
+      ${refsHtml ? `
+      <section class="glass bloco bloco-refs" id="bloco-refs">
+        <button type="button" class="refs-toggle" id="refs-toggle" aria-expanded="false" aria-controls="refs-painel">
+          <span class="refs-titulo-grupo">
+            <h2>References</h2>
+            <span class="refs-cont">${refsValidas.length}</span>
+          </span>
+          <svg class="refs-seta" viewBox="0 0 24 24" aria-hidden="true">
+            <polyline points="6 9 12 15 18 9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+        <div class="refs-painel" id="refs-painel">
+          <div class="refs-painel-inner">
+            <ol class="refs-lista inline">${refsHtml}</ol>
+          </div>
+        </div>
       </section>` : ""}`;
 
     const introCorpo = document.getElementById("intro-corpo");
@@ -225,8 +265,18 @@
       });
     }
 
+    const blocoRefs = document.getElementById("bloco-refs");
+    const btnRefs = document.getElementById("refs-toggle");
+    if (blocoRefs && btnRefs) {
+      btnRefs.addEventListener("click", () => {
+        const aberto = blocoRefs.classList.toggle("aberto");
+        btnRefs.setAttribute("aria-expanded", aberto ? "true" : "false");
+      });
+    }
+
     const recalcularLayout = () => {
       ajustarTituloAlbum();
+      aplicarFaixaVazada(document.getElementById("artista-faixa"));
       atualizarRecolhimentoIntro();
     };
 
