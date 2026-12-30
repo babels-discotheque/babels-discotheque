@@ -6081,6 +6081,788 @@
         "youtubeId": "z866JlZpoT0",
         "linhas": [],
         "notas": []
+      },
+      {
+        "titulo": "Diário de um Detento",
+        "tituloTraduzido": "Diary of a Detainee",
+        "autores": "Jocemir Prado, Mano Brown",
+        "intro": "The original lyrics was written by **Josemir Prado**, an inmate at **Carandiru Penitentiary**, who **Mano Brown** [met on a visit in 1996](https://www.youtube.com/watch?v=v49hOpCIEpQ&ab_channel=V%C3%ADdeosRarosDoRapNacional). As one of the few literate individuals in the prison, he became known for writing letters so other inmates could communicate with their families. One of his writings was this poem, based on testimonies from cellmates who lived through the massacre (since he was arrested after, in 1994). Brown adapted the poem to turn it into this song.\n\n![Mano Brown and Josemir Prado, after leaving prison.](https://outraspalavras.nyc3.cdn.digitaloceanspaces.com/media/2020/10/1381779_673873415970544_2080456887_n.jpg)",
+        "introPosicao": "fim",
+        "introTempo": 438,
+        "duracao": "07:31",
+        "youtubeId": "dGFxdmuDA4A",
+        "linhas": [
+          {
+            "t": 0.1,
+            "pt": "São Paulo, dia 1º de outubro de 1992",
+            "en": "São Paulo, October 1st, 1992"
+          },
+          {
+            "t": 5.4,
+            "pt": "Oito horas da manhã",
+            "en": "Eight in the morning"
+          },
+          {
+            "t": 7.45,
+            "pt": "Aqui estou, mais um dia",
+            "en": "Here I am, one more day"
+          },
+          {
+            "t": 9.7,
+            "pt": "Sob o olhar sanguinário do vigia",
+            "en": "Under the bloodthirsty gaze of the watchman"
+          },
+          {
+            "t": 12.5,
+            "pt": "Você não sabe como é caminhar",
+            "en": "You don’t know what it’s like to walk around"
+          },
+          {
+            "t": 14.6,
+            "pt": "Com a cabeça na mira de uma HK",
+            "en": "With a HK pointed at your head"
+          },
+          {
+            "t": 17.81,
+            "pt": "Metralhadora alemã ou de Israel",
+            "en": "Machine gun made on Germany or Israel"
+          },
+          {
+            "t": 21,
+            "pt": "Estraçalha ladrão que nem papel",
+            "en": "Rips a thief apart as if he were paper"
+          },
+          {
+            "t": 24.1,
+            "pt": "Na muralha, em pé",
+            "en": "Standing on the wall"
+          },
+          {
+            "t": 26.48,
+            "pt": "Mais um cidadão José",
+            "en": "Another citizen Joe"
+          },
+          {
+            "t": 28.6,
+            "pt": "Servindo o Estado, um PM bom",
+            "en": "Working for the State, a good cop"
+          },
+          {
+            "t": 31.2,
+            "pt": "Passa fome, metido a Charles Bronson",
+            "en": "He goes hungry, acting like Charles Bronson"
+          },
+          {
+            "t": 34.05,
+            "pt": "Ele sabe o que eu desejo, sabe o que eu penso",
+            "en": "He knows what I want, knows what I think"
+          },
+          {
+            "t": 36.9,
+            "pt": "O dia tá chuvoso, o clima tá tenso",
+            "en": "The day is rainy, the mood is tense"
+          },
+          {
+            "t": 39.8,
+            "pt": "Vários tentaram fugir, eu também quero",
+            "en": "Many tried to escape, I want to as well"
+          },
+          {
+            "t": 42.5,
+            "pt": "Mas de um a cem, a minha chance é zero",
+            "en": "But from one to a hundred, my chance is zero"
+          },
+          {
+            "t": 45.4,
+            "pt": "Será que Deus ouviu minha oração?",
+            "en": "Did God hear my prayer?"
+          },
+          {
+            "t": 47.8,
+            "pt": "Será que o juiz aceitou a apelação?",
+            "en": "Did the judge accept the appeal?"
+          },
+          {
+            "t": 50.91,
+            "pt": "Mando um recado lá pro meu irmão",
+            "en": "I send a message to my brother there"
+          },
+          {
+            "t": 53.34,
+            "pt": "\"Se tiver usando droga, tá ruim na minha mão\"",
+            "en": "\"If you're using drugs, you're fucked\""
+          },
+          {
+            "t": 56.48,
+            "pt": "Ele ainda tá com aquela mina?",
+            "en": "Is he still with that girl?"
+          },
+          {
+            "t": 59.44,
+            "pt": "Pode crer, moleque é gente fina",
+            "en": "Sure, he's a good kid"
+          },
+          {
+            "t": 62.01,
+            "pt": "Tirei um dia a menos ou um dia a mais?",
+            "en": "Did I get one day less or one day more?"
+          },
+          {
+            "t": 64.28,
+            "pt": "Sei lá, tanto faz, os dias são iguais",
+            "en": "I don't know, whatever, the days are all the same"
+          },
+          {
+            "t": 67.6,
+            "pt": "Acendo um cigarro e vejo o dia passar",
+            "en": "I light a cigarette and watch the day go by"
+          },
+          {
+            "t": 70.48,
+            "pt": "Mato o tempo pra ele não me matar",
+            "en": "I kill time so it doesn't kill me"
+          },
+          {
+            "t": 72.78999999999999,
+            "pt": "Homem é homem, mulher é mulher",
+            "en": "A man is a man, a woman is a woman"
+          },
+          {
+            "t": 75.97,
+            "pt": "Estuprador é diferente, né?",
+            "en": "A rapist is different, right?"
+          },
+          {
+            "t": 78.28999999999999,
+            "pt": "Toma soco toda hora, ajoelha e beija os pés",
+            "en": "Gets beaten up all the time, kneels and kisses feet"
+          },
+          {
+            "t": 81.58,
+            "pt": "E sangra até morrer na Rua 10",
+            "en": "And bleeds to death on 10th Street"
+          },
+          {
+            "t": 84.12,
+            "pt": "Cada detento uma mãe, uma crença",
+            "en": "Each prisoner has a mother, a belief"
+          },
+          {
+            "t": 87.03,
+            "pt": "Cada crime uma sentença",
+            "en": "Each crime, a sentence"
+          },
+          {
+            "t": 89.59,
+            "pt": "Cada sentença um motivo, uma história",
+            "en": "Each sentence, a reason, a story"
+          },
+          {
+            "t": 92.14,
+            "pt": "De lágrima, sangue, vidas inglórias",
+            "en": "Of tears, blood, inglorious lives"
+          },
+          {
+            "t": 94.78999999999999,
+            "pt": "Abandono, miséria, ódio, sofrimento",
+            "en": "Abandonment, misery, hate, suffering"
+          },
+          {
+            "t": 97.63,
+            "pt": "Desprezo, desilusão, ação do tempo",
+            "en": "Contempt, disillusionment, the passage of time"
+          },
+          {
+            "t": 100.64,
+            "pt": "Misture bem essa química, pronto",
+            "en": "Mix this chemistry well, and that's it"
+          },
+          {
+            "t": 103.58,
+            "pt": "Eis um novo detento",
+            "en": "Here's a new detainee"
+          },
+          {
+            "t": 105.75,
+            "pt": "Lamentos no corredor, na cela, no pátio",
+            "en": "Laments in the corridor, in the cell, in the yard"
+          },
+          {
+            "t": 108.78999999999999,
+            "pt": "Ao redor do campo, em todos os cantos",
+            "en": "Around the yard, in every corner"
+          },
+          {
+            "t": 111.56,
+            "pt": "Mas eu conheço o sistema, meu irmão",
+            "en": "But I know the system, bro"
+          },
+          {
+            "t": 114.91,
+            "pt": "Hã, aqui não tem santo",
+            "en": "Huh, there's no saint here"
+          },
+          {
+            "t": 116.95,
+            "pt": "Rá-tá-tá-tá, preciso evitar",
+            "en": "Rat-a-tat-tat, I need to avoid"
+          },
+          {
+            "t": 119.65,
+            "pt": "Que um safado faça minha mãe chorar",
+            "en": "That some bastard makes my mother cry"
+          },
+          {
+            "t": 122.32,
+            "pt": "Minha palavra de honra me protege",
+            "en": "My word of honor protects me"
+          },
+          {
+            "t": 125.14,
+            "pt": "Pra viver no país das calças bege",
+            "en": "To live in the land of beige pants"
+          },
+          {
+            "t": 128.11,
+            "pt": "Tic-tac, ainda é nove e quarenta",
+            "en": "Tick-tock, it's still nine forty"
+          },
+          {
+            "t": 130.8,
+            "pt": "O relógio na cadeia anda em câmera lenta",
+            "en": "The clock in jail runs in slow motion"
+          },
+          {
+            "t": 134.02,
+            "pt": "",
+            "en": ""
+          },
+          {
+            "t": 155.65,
+            "pt": "Rá-tá-tá-tá, mais um metrô vai passar",
+            "en": "Rat-a-tat-tat, another subway will pass"
+          },
+          {
+            "t": 158.25,
+            "pt": "Com gente de bem, apressada, Católica",
+            "en": "With good people, hurried, Catholic"
+          },
+          {
+            "t": 161.23,
+            "pt": "Lendo jornal, satisfeita, hipócrita",
+            "en": "Reading the newspaper, satisfied, hypocritical"
+          },
+          {
+            "t": 163.72,
+            "pt": "Com raiva por dentro, a caminho do Centro",
+            "en": "With anger inside, on their way downtown"
+          },
+          {
+            "t": 166.77,
+            "pt": "Olhando pra cá, curiosos, é lógico",
+            "en": "Looking this way, curious, obviously"
+          },
+          {
+            "t": 169.4,
+            "pt": "Não, não é não, não é o zoológico",
+            "en": "No, no, it's not, it's not a zoo"
+          },
+          {
+            "t": 172.3,
+            "pt": "Minha vida não tem tanto valor",
+            "en": "My life isn't worth as much"
+          },
+          {
+            "t": 174.48,
+            "pt": "Quanto seu celular, seu computador",
+            "en": "As your cell phone, your computer"
+          },
+          {
+            "t": 177.66,
+            "pt": "Hoje, tá difícil, não saiu o sol",
+            "en": "It's tough today, the sun didn't come out"
+          },
+          {
+            "t": 180.33,
+            "pt": "Hoje não tem visita, não tem futebol",
+            "en": "No visitors today, no football"
+          },
+          {
+            "t": 183.24,
+            "pt": "Alguns companheiros têm a mente mais fraca",
+            "en": "Some mates have weaker minds"
+          },
+          {
+            "t": 185.73,
+            "pt": "Não suportam o tédio, arruma quiaca",
+            "en": "They can't stand boredom, they seek trouble"
+          },
+          {
+            "t": 188.97,
+            "pt": "Graças a Deus e à Virgem Maria",
+            "en": "Thank God and the Virgin Mary"
+          },
+          {
+            "t": 191.28,
+            "pt": "Faltam só um ano, três meses e uns dias",
+            "en": "Only one year, three months, and a few days left"
+          },
+          {
+            "t": 194.5,
+            "pt": "Tem uma cela lá em cima fechada",
+            "en": "There's a locked cell upstairs"
+          },
+          {
+            "t": 197,
+            "pt": "Desde terça-feira ninguém abre pra nada",
+            "en": "Since Tuesday, no one has opened it for any reason"
+          },
+          {
+            "t": 200.06,
+            "pt": "Só o cheiro de morte e Pinho Sol",
+            "en": "Only the smell of death and Pinho Sol"
+          },
+          {
+            "t": 203.17000000000002,
+            "pt": "Um preso se enforcou com o lençol",
+            "en": "An inmate hanged himself with the sheet"
+          },
+          {
+            "t": 205.51,
+            "pt": "Qual que foi? Quem sabe? Não conta",
+            "en": "What happened? Who knows? No one tells"
+          },
+          {
+            "t": 207.84,
+            "pt": "Ia tirar mais uns seis de ponta a ponta",
+            "en": "He would have six more years straight"
+          },
+          {
+            "t": 211.09,
+            "pt": "Nada deixa um homem mais doente",
+            "en": "Nothing makes a man sicker"
+          },
+          {
+            "t": 213.99,
+            "pt": "Que o abandono dos parentes",
+            "en": "Than family abandonment"
+          },
+          {
+            "t": 215.93,
+            "pt": "Aí, moleque, me diz, então: cê quer o quê?",
+            "en": "Hey, kid, tell me then: what do you want?"
+          },
+          {
+            "t": 219.01,
+            "pt": "A vaga tá lá esperando você",
+            "en": "The spot is there waiting for you"
+          },
+          {
+            "t": 221.7,
+            "pt": "Pega todos seus artigos importados",
+            "en": "Take all your imported shit"
+          },
+          {
+            "t": 224.45,
+            "pt": "Seu currículo no crime e limpa o rabo",
+            "en": "Your criminal record and wipe your ass"
+          },
+          {
+            "t": 227.21,
+            "pt": "A vida bandida é sem futuro",
+            "en": "Thug life has no future"
+          },
+          {
+            "t": 229.89,
+            "pt": "Sua cara fica branca desse lado do muro",
+            "en": "Your face turns pale on this side of the wall"
+          },
+          {
+            "t": 232.66,
+            "pt": "Já ouviu falar de Lúcifer?",
+            "en": "Have you ever heard of Lucifer?"
+          },
+          {
+            "t": 235.22,
+            "pt": "Que veio do Inferno com moral um dia",
+            "en": "Who came from hell with fame one day"
+          },
+          {
+            "t": 238.42000000000002,
+            "pt": "No Carandiru, não, ele é só mais um",
+            "en": "In Carandiru, no, he's just another one"
+          },
+          {
+            "t": 241.08,
+            "pt": "Comendo rango azedo com pneumonia",
+            "en": "Eating sour food with pneumonia"
+          },
+          {
+            "t": 243.65,
+            "pt": "Aqui tem mano de Osasco, do Jardim D'Abril",
+            "en": "There are dudes here from Osasco, Jardim D'Abril"
+          },
+          {
+            "t": 246.54,
+            "pt": "Parelheiros, Mogi, Jardim Brasil",
+            "en": "Parelheiros, Mogi, Jardim Brasil"
+          },
+          {
+            "t": 249.22,
+            "pt": "Bela Vista, Jardim Ângela, Heliópolis",
+            "en": "Bela Vista, Jardim Ângela, Heliópolis"
+          },
+          {
+            "t": 252.51,
+            "pt": "Itapevi, Paraisópolis",
+            "en": "Itapevi, Paraisópolis"
+          },
+          {
+            "t": 254.95,
+            "pt": "Ladrão sangue bom tem moral na quebrada",
+            "en": "Nice thugs have fame in their hoods"
+          },
+          {
+            "t": 258.02,
+            "pt": "Mas pro Estado é só um número, mais nada",
+            "en": "But it's just a number for the State, nothing else"
+          },
+          {
+            "t": 260.45,
+            "pt": "Nove pavilhões, sete mil homens",
+            "en": "Nine pavilions, seven thousand men"
+          },
+          {
+            "t": 262.95,
+            "pt": "Que custam trezentos reais por mês, cada",
+            "en": "That cost three hundred reais per month each"
+          },
+          {
+            "t": 265.92,
+            "pt": "Na última visita, o neguinho veio aí",
+            "en": "On the last visit, that nigga came here"
+          },
+          {
+            "t": 268.95,
+            "pt": "Trouxe umas frutas, Marlboro, Free",
+            "en": "Brought some fruit, Marlboro, Free"
+          },
+          {
+            "t": 271.37,
+            "pt": "Ligou que um pilantra lá da área voltou",
+            "en": "He called to say that a crook from the hood had returned"
+          },
+          {
+            "t": 274.1,
+            "pt": "Com Kadett vermelho, placa de Salvador",
+            "en": "With a red Kadett, plate from Salvador"
+          },
+          {
+            "t": 276.8,
+            "pt": "Pagando de gatão, ele xinga, ele abusa",
+            "en": "Acting cocky, trash-talking, he abuses"
+          },
+          {
+            "t": 279.45,
+            "pt": "Com uma nove milímetros embaixo da blusa",
+            "en": "With a nine-millimeter pistol under his shirt"
+          },
+          {
+            "t": 282.31,
+            "pt": "\"Aí, neguinho, vem cá, e os manos onde é que tá?",
+            "en": "\"Yo, nigga, come here, where are the dudes?"
+          },
+          {
+            "t": 284.93,
+            "pt": "Lembra desse cururu que tentou me matar?\"",
+            "en": "Remember that guy who tried to kill me?\""
+          },
+          {
+            "t": 287.95,
+            "pt": "\"Aquele puta é ganso, pilantra, corno manso",
+            "en": "\"That fucker is a junkie, a crook, a cuck"
+          },
+          {
+            "t": 290.55,
+            "pt": "Ficava muito doido e deixava a mina só",
+            "en": "He used to get really high and leave his girl alone"
+          },
+          {
+            "t": 293.5,
+            "pt": "A mina era virgem e ainda era menor",
+            "en": "The girl was a virgin and underage"
+          },
+          {
+            "t": 296.3,
+            "pt": "Agora faz chupeta em troca de pó!\"",
+            "en": "Now she gives blowjobs to get coke!\""
+          },
+          {
+            "t": 299.01,
+            "pt": "\"Esses papos me incomoda, se eu tô na rua é foda\"",
+            "en": "\"That kind of talk annoys me; if I'm out there, it's trouble\""
+          },
+          {
+            "t": 301.75,
+            "pt": "\"É, o mundo roda, ele pode vir pra cá\"",
+            "en": "\"Yeah, the world turns, he may come here\""
+          },
+          {
+            "t": 304.7,
+            "pt": "\"Não, já, já, meu processo tá aí",
+            "en": "\"No, soon, my case will be coming up"
+          },
+          {
+            "t": 307.14,
+            "pt": "Eu quero mudar, eu quero sair",
+            "en": "I want to change, I want to get out"
+          },
+          {
+            "t": 309.96,
+            "pt": "Se eu trombo esse fulano, não tem pá, não tem pum",
+            "en": "If I bump into this dude, there won't be a way out"
+          },
+          {
+            "t": 312.72,
+            "pt": "Vou ter que assinar um 121\"",
+            "en": "And I'll have to sign a 121\""
+          },
+          {
+            "t": 315.65,
+            "pt": "Amanheceu com sol, 2 de outubro",
+            "en": "The sun rose, October 2nd"
+          },
+          {
+            "t": 318.24,
+            "pt": "Tudo funcionando, limpeza, jumbo",
+            "en": "Everything working, cleaning, food"
+          },
+          {
+            "t": 321.44,
+            "pt": "De madrugada eu senti um calafrio",
+            "en": "In the middle of the night, I felt a chill"
+          },
+          {
+            "t": 323.95,
+            "pt": "E não era do vento, não era do frio",
+            "en": "It wasn't the wind, it wasn't the cold"
+          },
+          {
+            "t": 326.48,
+            "pt": "Acertos de conta tem quase todo dia",
+            "en": "Settling of accounts happens almost every day"
+          },
+          {
+            "t": 329.12,
+            "pt": "Tem outra logo mais, hã, eu sabia",
+            "en": "There was another one coming soon, huh, I knew it"
+          },
+          {
+            "t": 332.47,
+            "pt": "Lealdade é o que todo preso tenta",
+            "en": "Loyalty is what every inmate tries"
+          },
+          {
+            "t": 334.9,
+            "pt": "Conseguir a paz de forma violenta",
+            "en": "To achieve peace in a violent way"
+          },
+          {
+            "t": 337.78,
+            "pt": "Se um salafrário sacanear alguém",
+            "en": "If a joker messes with someone"
+          },
+          {
+            "t": 340.42,
+            "pt": "Leva ponto na cara igual Frankenstein",
+            "en": "Gets stitches in the face like Frankenstein"
+          },
+          {
+            "t": 343.24,
+            "pt": "Fumaça na janela, tem fogo na cela",
+            "en": "Smoke at the window, there's fire in the cell"
+          },
+          {
+            "t": 345.75,
+            "pt": "Fudeu, foi além, e se pã, tem refém",
+            "en": "Shit, it went too far; there may be hostages"
+          },
+          {
+            "t": 348.82,
+            "pt": "A maioria se deixou envolver",
+            "en": "Most of them got involved"
+          },
+          {
+            "t": 351.49,
+            "pt": "Por uns cinco ou seis que não têm nada a perder",
+            "en": "Because of five or six who have nothing to lose"
+          },
+          {
+            "t": 354.06,
+            "pt": "Dois ladrões considerados passaram a discutir",
+            "en": "Two well-known thugs started arguing"
+          },
+          {
+            "t": 356.92,
+            "pt": "Mas não imaginavam o que estaria por vir",
+            "en": "But they couldn't imagine what was about to come"
+          },
+          {
+            "t": 359.56,
+            "pt": "Traficantes, homicidas, estelionatários",
+            "en": "Drug dealers, murderers, swindlers"
+          },
+          {
+            "t": 362.5,
+            "pt": "E uma maioria de moleque primário",
+            "en": "And a majority of elementary school kids"
+          },
+          {
+            "t": 365.53,
+            "pt": "Era a brecha que o sistema queria",
+            "en": "It was the gap that the system wanted"
+          },
+          {
+            "t": 367.74,
+            "pt": "Avise o IML, chegou o grande dia",
+            "en": "Call the IML, the big day has come"
+          },
+          {
+            "t": 370.69,
+            "pt": "Depende do \"sim\" ou \"não\" de um só homem",
+            "en": "It depends on the \"yes\" or \"no\" of a single man"
+          },
+          {
+            "t": 373.61,
+            "pt": "Que prefere ser neutro pelo telefone",
+            "en": "Who prefers to be neutral over the telephone"
+          },
+          {
+            "t": 376.45,
+            "pt": "Ra-tá-tá-tá, caviar e champanhe",
+            "en": "Rat-a-tat-tat, caviar and champagne"
+          },
+          {
+            "t": 379.05,
+            "pt": "Fleury foi almoçar, que se foda a minha mãe",
+            "en": "Fleury went to lunch, fuck my mother"
+          },
+          {
+            "t": 381.91,
+            "pt": "Cachorros assassinos, gás lacrimogêneo",
+            "en": "Killer dogs, tear gas"
+          },
+          {
+            "t": 384.45,
+            "pt": "Quem mata mais ladrão ganha medalha de prêmio",
+            "en": "Whoever kills more thugs wins an award medal"
+          },
+          {
+            "t": 387.58,
+            "pt": "O ser humano é descartável no Brasil",
+            "en": "The human being is disposable in Brazil"
+          },
+          {
+            "t": 390.54,
+            "pt": "Como Modess usado ou Bombril",
+            "en": "Like used Modess or Bombril"
+          },
+          {
+            "t": 392.97,
+            "pt": "Cadeia? Guarda o sistema não quis",
+            "en": "Jail keeps what the system didn't want"
+          },
+          {
+            "t": 395.86,
+            "pt": "Esconde o que a novela não diz",
+            "en": "It hides what the soap opera doesn't say"
+          },
+          {
+            "t": 398.5,
+            "pt": "Ra-tá-tá-tá, sangue jorra como água",
+            "en": "Rat-a-tat-tat, blood pours like water"
+          },
+          {
+            "t": 401.38,
+            "pt": "Do ouvido, da boca e nariz",
+            "en": "From the ears, mouth, and nose"
+          },
+          {
+            "t": 403.7,
+            "pt": "\"O Senhor é meu pastor\", perdoe o que seu filho fez",
+            "en": "\"The Lord is my shepherd,\" forgive what your son has done"
+          },
+          {
+            "t": 406.93,
+            "pt": "Morreu de bruços no Salmo 23",
+            "en": "He died face down on Psalm 23"
+          },
+          {
+            "t": 409.3,
+            "pt": "Sem padre, sem repórter, sem arma, sem socorro",
+            "en": "No priest, no reporter, no gun, no help"
+          },
+          {
+            "t": 412.03,
+            "pt": "Vai pegar HIV na boca do cachorro",
+            "en": "You'll get HIV from a dog's mouth"
+          },
+          {
+            "t": 414.82,
+            "pt": "Cadáveres no poço, no pátio interno",
+            "en": "Dead bodies in the pit, in the inner yard"
+          },
+          {
+            "t": 417.63,
+            "pt": "Adolf Hitler sorri no inferno",
+            "en": "Adolf Hitler smiles in hell"
+          },
+          {
+            "t": 420.62,
+            "pt": "O Robocop do governo é frio, não sente pena",
+            "en": "The government's Robocop is cold; he feels no pity"
+          },
+          {
+            "t": 422.91,
+            "pt": "Só ódio e ri como a hiena",
+            "en": "Only hatred, and he laughs like a hyena"
+          },
+          {
+            "t": 425.91,
+            "pt": "Ra-tá-tá-tá, Fleury e sua gangue",
+            "en": "Rat-a-tat-tat, Fleury and his gang"
+          },
+          {
+            "t": 428.9,
+            "pt": "Vão nadar numa piscina de sangue",
+            "en": "Will swim in a pool of blood"
+          },
+          {
+            "t": 431.31,
+            "pt": "Mas quem vai acreditar no meu depoimento?",
+            "en": "But who's going to believe my testimony?"
+          },
+          {
+            "t": 433.8,
+            "pt": "Dia 3 de outubro, diário de um detento",
+            "en": "October 3rd, diary of a detainee"
+          },
+          {
+            "t": 437.27,
+            "pt": "",
+            "en": ""
+          }
+        ],
+        "notas": [
+          {
+            "linha": 0,
+            "texto": "The day before the [**Carandiru Massacre**](https://en.wikipedia.org/wiki/Carandiru_massacre), when a Military Police (PM) intervention, which had the objective of containing a riot in the [**Carandiru Penitentiary**](https://en.wikipedia.org/wiki/Carandiru_Penitentiary), in São Paulo, murdered — at least — 111 prisoners. Of those executed, only 26 were found outside their cells. To this day, the [trial was never concluded](https://www.brasildefato.com.br/2021/06/09/stj-revalida-condenacao-de-pms-do-massacre-do-carandiru-mas-73-reus-continuam-soltos) and none of the officers convicted have served their sentences."
+          },
+          {
+            "linha": 5,
+            "texto": "[Heckler & Koch MP5](https://en.wikipedia.org/wiki/Heckler_%26_Koch_MP5) is a German submachine gun."
+          }
+        ]
       }
     ],
     "rascunho": true,
