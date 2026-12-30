@@ -5386,6 +5386,50 @@
       }
     ],
     "rascunho": true,
-    "tituloLinha": "estreita"
+    "tituloLinha": "estreita",
+    "referencias": [
+      {
+        "titulo": "Racionais MC’s Interview",
+        "url": "https://www.youtube.com/watch?v=aqx8TyV85Ic&ab_channel=JornalOBah",
+        "autoria": "RBMASP",
+        "ano": "2017",
+        "descricao": "Interview carried out during the Red Bull Academy Festival, in São Paulo."
+      },
+      {
+        "titulo": "Largo São Bento, o berço do Hip-Hop brasileiro",
+        "url": "https://patiosaobento.com.br/largo-sao-bento-berco-do-hip-hop-brasileiro/?doing_wp_cron=1708875893.2412569522857666015625",
+        "autoria": "Pátio Metro São Bento",
+        "ano": "2018",
+        "descricao": "Article not signed."
+      },
+      {
+        "titulo": "Sobrevivendo no Inferno",
+        "url": "https://www.companhiadasletras.com.br/livro/9788535931730/sobrevivendo-no-inferno",
+        "autoria": "Racionais MC's",
+        "ano": "",
+        "descricao": "2018 book, released by Companhia das Letras."
+      },
+      {
+        "titulo": "Sobrevivendo no Inferno",
+        "url": "https://podcasts.google.com/feed/aHR0cHM6Ly93d3cub21ueWNvbnRlbnQuY29tL2QvcGxheWxpc3QvZjdmODZmNmEtMmZiZC00YWM3LWFiNTMtYjAxOTAwZTVkMTg3LzE4NWI4ODc4LTQ5ZDUtNGM3OC1iNTI0LWIwMjIwMTY3ZDQxOC9lODYyNTRhYS02ZTY3LTRmNTctYjBiNi1iMDIyMDE2N2Q0MzQvcG9kY2FzdC5yc3M/episode/MjkxZGYyMDUtM2Y4Mi00N2VhLWFkNTYtYWRiMDAwZGY4NDIx?sa=X&ved=0CAUQkfYCahcKEwj4_vyGmKuFAxUAAAAAHQAAAAAQVg&hl=pt-br",
+        "autoria": "Discoteca Básica",
+        "ano": "2021",
+        "descricao": "Podcast episode, presented by Ricardo Alexandre."
+      },
+      {
+        "titulo": "Racionais: Das Ruas de São Paulo Pro Mundo",
+        "url": "https://www.netflix.com/br/title/81082516",
+        "autoria": "Netflix",
+        "ano": "2022",
+        "descricao": "Documentary, directed by Juliana Vicente."
+      },
+      {
+        "titulo": "Carandiru: 30 anos do massacre que ainda não acabou",
+        "url": "https://www.brasildefato.com.br/2022/09/30/carandiru-30-anos-do-massacre-que-ainda-nao-acabou",
+        "autoria": "Brasil de Fato",
+        "ano": "2022",
+        "descricao": "Article written by Ariadne Natal, Marcos César Alvarez and Maria Gorete Marques de Jesus."
+      }
+    ]
   }
 ]
