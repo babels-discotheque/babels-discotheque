@@ -5388,7 +5388,7 @@
         "titulo": "Rapaz Comum",
         "tituloTraduzido": "Common Boy",
         "autores": "Edi Rock",
-        "intro": "**Audio description:** Some men watching a football game on TV, cheering for [Santos FC](https://en.wikipedia.org/wiki/Santos_FC) (the favorite football club of the group), when the doorbell rings and someone comes to answer. Then, the sound of gun shootings and a car squealing tires.",
+        "intro": "This track opens with some men watching a football game on TV, cheering for [Santos FC](https://en.wikipedia.org/wiki/Santos_FC) (the favorite football club of the group), when the doorbell rings and someone comes to answer. Then, the sound of gun shootings and a car squealing tires.",
         "introPosicao": "inicio",
         "introTempo": null,
         "duracao": "06:19",
@@ -5451,13 +5451,8 @@
           },
           {
             "t": 49.07,
-            "pt": "Quem me fodeu?",
-            "en": "Who fucked me?"
-          },
-          {
-            "t": 50,
-            "pt": "Eu tô tentando me lembrar",
-            "en": "I’m trying to remember"
+            "pt": "Quem me fodeu? Eu tô tentando me lembrar",
+            "en": "Who fucked me? I’m trying to remember"
           },
           {
             "t": 52.07,
